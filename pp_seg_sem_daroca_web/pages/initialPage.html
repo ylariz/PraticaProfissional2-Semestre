@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaRoça</title>
+    <link rel="stylesheet" href="/pages/style/initialPageStyle.css">
+</head>
+<body>
+    <!-- menu bar Head component -->
+    <!-- 
+    Estou seguindo a seguinte lógica para nomear as classes:
+      - primeiro onde ela pertence (cabeçalho | corpo | rodapé).
+      - depois o que ela é (cartão | botão | texto| imagem | outros/componente ).
+      - por ultimo o nome dela (nomeDoObjeto) tudo junto apenas com letras maiúsculas na
+        troca de palavras, como em uma variável.
+      Tudo em inglês OK!
+    -->
+    <!--
+    Estou seguindo a seguinte lógica para nomear os IDs:
+        onde ela pertence, o que ela é e nome tudo junto apenas com letras maiúsculas na
+        troca de palavras, como em uma variável.
+    -->
+
+    <!-- Barra de menu no cabeçalho -->
+    <div class="head_component_menubar">
+        <!--logo-->
+        <h1 class="head_text_logoInTextFormat">Da Roça</h1>
+        <!--menu-->        
+        <ul class="head_list_menuOptions">
+            <!--link para a pagina inicial-->
+            <li class="head_text_homeOption">
+                <a href="#" class="head_link_homeLink">Inicio</a>
+            </li>
+            <!--link para a pagina de categorias-->
+            <li class="head_text_categoryOption">
+                <a href="#" class="head_link_categoryLink">Categorias</a>
+            </li>
+            <!--link para a pagina de mais vendidos-->
+            <li class="head_text_bestsellersOption">
+                <a href="#" class="head_link_bestslellersLink">Mais Vendidos</a>
+            </li>
+            <!--link para a pagina sobre a empresa-->
+            <li class="head_text_aboutOption">
+                <a href="#" class="head_link_aboutLink">Sobre</a>
+            </li>
+        </ul>
+
+        <!--barra de pesquisa-->
+        <div class="head_component_searchBar">
+            <img src="#" alt="Lupa" class="head_image_researchIcon">
+            <input type="text" name="sei lá 1" id="headInputTextSearchInputText" class="head_inputText_searchInputText">
+        </div>
+
+        <!-- icone perfil -->
+         <div class="head_button_perfilMenu">
+            <button class="head_button_perfilbtn">
+                <img src="#" alt="Perfil" class="head_image_perfilIcon">
+            </button>
+         </div>
+
+        <!-- icone cesta de compras -->
+         <div class="head_button_shoppingBasket">
+            <a href="#" class="head_link_shoppingBasketLink">
+                <img src="#" alt="cesta de compras" class="head_image_shoppingBasketIcon">
+            </a>
+         </div>
+    </div>
+</body>
+</html>
