@@ -25,46 +25,79 @@
     <!-- Barra de menu no cabeçalho -->
     <div class="head_component_menubar">
         <!--logo-->
-        <h1 class="head_text_logoInTextFormat">Da Roça</h1>
+        <h1 class="head_menubar_text_logoInTextFormat">Da Roça</h1>
         <!--menu-->        
-        <ul class="head_list_menuOptions">
+        <ul class="head_menubar_list_menuOptions">
             <!--link para a pagina inicial-->
-            <li class="head_text_homeOption">
-                <a href="#" class="head_link_homeLink">Inicio</a>
+            <li class="head_menubar_menuOptions_text_homeOption">
+                <a href="#" class="head_menubar_menuOptions_homeOption_link_homeLink">Inicio</a>
             </li>
             <!--link para a pagina de categorias-->
-            <li class="head_text_categoryOption">
-                <a href="#" class="head_link_categoryLink">Categorias</a>
+            <li class="head_menubar_menuOptions_text_categoryOption">
+                <a href="#" class="head_menubar_menuOptions_homeOption_link_categoryLink">Categorias</a>
             </li>
             <!--link para a pagina de mais vendidos-->
-            <li class="head_text_bestsellersOption">
-                <a href="#" class="head_link_bestslellersLink">Mais Vendidos</a>
+            <li class="head_menubar_menuOptions_text_bestsellersOption">
+                <a href="#" class="head_menubar_menuOptions_homeOption_link_bestslellersLink">Mais Vendidos</a>
             </li>
             <!--link para a pagina sobre a empresa-->
-            <li class="head_text_aboutOption">
-                <a href="#" class="head_link_aboutLink">Sobre</a>
+            <li class="head_menubar_menuOptions_text_aboutOption">
+                <a href="#" class="head_menubar_menuOptions_homeOption_link_aboutLink">Sobre</a>
             </li>
         </ul>
 
         <!--barra de pesquisa-->
-        <div class="head_component_searchBar">
-            <img src="#" alt="Lupa" class="head_image_researchIcon">
-            <input type="text" name="sei lá 1" id="headInputTextSearchInputText" class="head_inputText_searchInputText">
+        <div class="head_menubar_component_searchBar">
+            <img src="#" alt="Lupa" class="head_menubar_searchBar_image_researchIcon">
+            <input type="text" name="sei lá 1" id="headInputTextSearchInputText" class="head_menubar_searchBar_inputText_searchInputText">
         </div>
 
         <!-- icone perfil -->
-         <div class="head_button_perfilMenu">
-            <button class="head_button_perfilbtn">
-                <img src="#" alt="Perfil" class="head_image_perfilIcon">
+        <div class="head_menubar_button_perfilMenu">
+            <button class="head_menubar_perfilMenu_button_perfilbtn">
+                <img src="#" alt="Perfil" class="head_menubar_perfilMenu_perfilbtn_image_perfilIcon">
             </button>
-         </div>
+        </div>
 
         <!-- icone cesta de compras -->
-         <div class="head_button_shoppingBasket">
-            <a href="#" class="head_link_shoppingBasketLink">
-                <img src="#" alt="cesta de compras" class="head_image_shoppingBasketIcon">
+        <div class="head_menubar_button_shoppingBasket">
+            <a href="#" class="head_menubar_shoppingBasket_link_shoppingBasketLink">
+                <img src="#" alt="cesta de compras" class="head_menubar_shoppingBasket_shoppingBasketLink_image_shoppingBasketIcon">
             </a>
-         </div>
+        </div>
+    </div>
+
+    <!-- Linha de produtos -->
+    <div class="body_component_rowOfProducts">
+        
+        <!-- Cartão de produto -->
+        <div class="body_rowOfProducts_component_productCard" id="card1">
+
+            <img src="#" alt="imagem do produto" class="body_rowOfProducts_productCard_image_productCardImage">
+
+            <div class="body_rowOfProducts_productCard_component_backGrowndOfProductTitle">
+
+                <h2 class="body_rowOfProducts_productCard_backGrowndOfProductTitle_text_productCardCoin">R$</h2>
+                <h2 class="body_rowOfProducts_productCard_backGrowndOfProductTitle_text_productCardTitle">000,00</h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Linha de categorias -->
+    <div class="body_component_rowOfCategories">
+
+        <!-- Cartão de categoria -->
+        <div class="body_rowOfCategories_component_categoryCard">
+
+            <img src="#" alt="imagem da categoria" class="body_rowOfCategories_categoryCard_image_categoryImage">
+
+            <div class="body_rowOfCategories_categoryCard_component_backgroundOfCategoryTitle">
+                
+                <h2 class="body_rowOfCategories_categoryCard_text_categoryTitle">Categoria</h2>
+            </div>
+        </div>
     </div>
 </body>
 </html>
