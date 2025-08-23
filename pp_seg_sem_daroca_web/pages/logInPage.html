@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logar</title>
+    <link rel="stylesheet" href="./style/logInPageStyle.css">
+</head>
+<body>
+    <!-- 
+        Estou seguindo a seguinte lógica para nomear as classes:
+            - primeiro onde ela pertence (cabeçalho | corpo | rodapé).
+            - depois o que ela é (cartão | botão | texto| imagem | outros/componente ).
+            - por ultimo o nome dela (nomeDoObjeto) tudo junto apenas com letras maiúsculas na
+            troca de palavras, como em uma variável.
+            Tudo em inglês OK!
+    -->
+    <!--
+        Estou seguindo a seguinte lógica para nomear os IDs:
+            onde ela pertence, o que ela é e nome tudo junto apenas com letras maiúsculas na
+            troca de palavras, como em uma variável.
+    -->
+
+    <!-- Barra de menu no cabeçalho -->
+    <div class="head_component_menubar">
+        <!--logo-->
+        <h1 class="head_menubar_text_logoInTextFormat">Da Roça</h1>
+    </div>
+    <!--botão de voltar-->
+    <button type="button" class="body_button_backButton" id="bodyButtonBackButton">
+        ← voltar
+    </button>
+
+    <div class="body_container_containsText">
+        <h1 class="body_containsText_text_title">Bem-vindo(a) de volta!</h1>
+        <h2 class="body_containsText_text_subtitle">faça o login para acessar sua conta</h2>
+    </div>
+
+    <!--formulário de login-->
+    <div class="body_container_containsForm">
+        <form action="#" method="post" class="body_containsForm_form_loginForm" id="bodyContainsFormFormloginForm">
+            <label for="emailInput" class="body_containsForm_form_loginForm_label_emailLabel">Email</label>
+            <input type="email" name="emailInput" id="bodyContainsFormFormLoginFormInputEmailInput" class="body_containsForm_form_loginForm_input_emailInput" placeholder="Digite seu email" required>
+    
+            <label for="passwordInput" class="body_containsForm_form_loginForm_label_passwordLabel">Senha</label>
+            <input type="password" name="passwordInput" id="bodyContainsFormFormLoginFormInputPasswordInput" class="body_containsForm_form_loginForm_input_passwordInput" placeholder="Digite sua senha" required>
+    
+            <button type="submit" class="body_containsForm_form_loginForm_button_submitButton">Entrar</button>
+        </form>
+
+        <div class="body_containsForm_component_lineDiv"></div>
+        <p class="body_containsForm_text_registerText">
+            É novo(a) por aqui? <a href="#" class="body_containsForm_link_registerPageLink">Crie sua conta agora!</a> 
+        </p>
+
+    </div>
+
+    <!-- Rodapé -->
+    <div class="foot_component_footer">
+        <p class="foot_footer_text_copyrightText">© 2024 Da Roça. Todos os direitos reservados.</p>
+    </div>
+
+</body>
+</html>
