@@ -7,6 +7,79 @@
     <link rel="stylesheet" href="./style/registerPageStyle.css">
 </head>
 <body>
+    <!--
+        Estou seguindo a seguinte lógica para nomear as classes:
+            - primeiro onde ela pertence (cabeçalho | corpo | rodapé).
+            - depois o que ela é (cartão | botão | texto| imagem | outros/componente ).
+            - por ultimo o nome dela (nomeDoObjeto) tudo junto apenas com letras maiúsculas na
+            troca de palavras, como em uma variável.
+            Tudo em inglês OK!
+    -->
+    <!--
+        Estou seguindo a seguinte lógica para nomear os IDs:
+            onde ela pertence, o que ela é e nome tudo junto apenas com letras maiúsculas na
+            troca de palavras, como em uma variável.
+    -->
+
+    <!--coluna esquerda-->
+    <div class="body_container_LeftcolunmDiv">
+
+        <!--linha divisória-->
+        <div class="body_component_lineDiv">--</div>
+
+        <!--título-->
+        <div class="body_container_containsTitle">
+            <h1 class="body_containsTitle_text_titleRegisterPage">Bem-vindo(a) ao <section class="body_containsTitle_titleRegisterPage_text_titleSection">daroça!</section></h1>
+            <p class="body_containsTitle_text_subtitle">Cadastre-se e aproveite o melhor do DaRoça!</p>
+        </div>
+
+        <!--linha divisória-->
+        <div class="body_component_lineDiv">--</div>
+
+        <!--texto do rodapé-->
+        <p class="body_text_footerText">Cuidamos da sua privacidade - Privacidade - Condições</p>
+
+    </div>
+
+    <!--coluna direita-->
+    <div class="body_container_RigthcolunmDiv">
+
+        <!--formulário de cadastro-->
+        <div class="body_container_containsForm">
+            <!--Formulário-->
+            <form action="#" method="post" class="body_containsForm_form_registerForm" id="bodyContainsFormFormRegisterForm">
+                <label for="CPFInput" class="body_containsForm_form_registerForm_label_CPFLabel">CPF</label>
+                <input type="text" name="CPFInput" id="bodyContainsFormFormRegisterFormInputCPFInput" class="body_containsForm_form_registerForm_input_CPFInput" placeholder="Digite seu CPF" required>
     
+                <label for="nameInput" class="body_containsForm_form_registerForm_label_nameLabel">Nome</label>
+                <input type="text" name="nameInput" id="bodyContainsFormFormRegisterFormInputNameInput" class="body_containsForm_form_registerForm_input_nameInput" placeholder="Digite seu nome completo" required>
+                
+                <label for="birthInput" class="body_containsForm_form_registerForm_label_birthLabel">Data de nascimento</label>
+                <input type="date" name="birthInput" id="bodyContainsFormFormRegisterFormInputBirthInput" class="body_containsForm_form_registerForm_input_birthInput" required>
+                
+                <label for="phoneInput" class="body_containsForm_form_registerForm_label_phoneLabel">Celular</label>
+                <input type="tel" name="phoneInput" id="bodyContainsFormFormRegisterFormInputPhoneInput" class="body_containsForm_form_registerForm_input_phoneInput" required>
+    
+                <h3 class="body_containsForm_text_newsection">Informações de Acesso</h3>
+    
+                <label for="emailInput" class="body_containsForm_form_registerForm_label_emailLabel">Email</label>
+                <input type="email" name="emailInput" id="bodyContainsFormFormRegisterFormInputEmailInput" class="body_containsForm_form_registerForm_input_emailInput" placeholder="Digite seu email" required>
+        
+                <label for="passwordInput" class="body_containsForm_form_registerForm_label_passwordLabel">Senha</label>
+                <input type="password" name="passwordInput" id="bodyContainsFormFormRegisterFormInputPasswordInput" class="body_containsForm_form_registerForm_input_passwordInput" placeholder="Crie uma senha segura" required>
+        
+                <button type="submit" class="body_containsForm_form_registerForm_button_submitButton">Criar conta</button>
+            </form>
+    
+            <!--linha divisória-->
+            <div class="body_containsForm_component_lineDiv">--</div>
+            
+            <!--link para a página de login-->
+            <p class="body_containsForm_text_loginText">
+                Já tem uma conta? <a href="#" class="body_containsForm_link_logInPageLink">Faça login aqui!</a> 
+            </p>
+        </div>
+            
+    </div>
 </body>
 </html>
