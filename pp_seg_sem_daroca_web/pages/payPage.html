@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento</title>
+</head>
+<body>
+    <!-- 
+    Estou seguindo a seguinte lógica para nomear as classes:
+      - primeiro onde ela pertence (cabeçalho | corpo | rodapé).
+      - depois o que ela é (cartão | botão | texto| imagem | outros/componente ).
+      - por ultimo o nome dela (nomeDoObjeto) tudo junto apenas com letras maiúsculas na
+        troca de palavras, como em uma variável.
+      Tudo em inglês OK!
+    -->
+    <!--
+    Estou seguindo a seguinte lógica para nomear os IDs:
+        onde ela pertence, o que ela é e nome tudo junto apenas com letras maiúsculas na
+        troca de palavras, como em uma variável.
+    -->
+
+    <!-- Barra de menu no cabeçalho -->
+    <div class="head_component_menubar">
+        <!--logo-->
+        <h1 class="head_menubar_text_logoInTextFormat">Da Roça</h1>
+    </div>
+
+    <div class="body_container_bodyContainer">
+        <button type="button" class="body_bodyContainer">← voltar</button>
+
+        <div class="body_bodyContainer_container_leftColumn">
+
+            <h1 class="body_bodyContainer_leftColumn_text_confirmtitle">Confira a forma de entrega</h1>
+            <div class="body_bodyContainer_leftColumn_container_confirmBackground">
+                <div class="body_bodyContainer_leftColumn_confirmBackground_component_point">.</div>
+                <h4 class="body_bodyContainer_leftColumn_confirmBackground_text_myAdressTitle">ENVIAR NO MEU ENDEREÇO</h4>
+                <p class="body_bodyContainer_leftColumn_confirmBackground_text_myAdressText">Rua Culto a Ciência 177 - Botafogo Campinas SP - CEP 13020-061</p>
+                <div class="body_bodyContainer_leftColumn_confirmBackground_component_divLine">---</div>
+                <h4 class="body_bodyContainer_leftColumn_confirmBackground_text_myAdressTitle">Alterar ou escolher outro endereço</h4>
+            </div>
+
+        </div>
+
+        <div class="body_bodyContainer_container_rightColumn">
+            <h1 class="body_bodyContainer_rightColumn_text_choicePayment">Formas de Pagamento</h1>
+
+            <div class="body_bodyContainer_rightColumn_container_backgroundPaymentOptions">
+
+                <div class="body_bodyContainer_rightColumn_backgroundPaymentOptions_component_point">.</div>
+                <h4 class="body_bodyContainer_rightColumn_backgroundPaymentOptions_text_creditCardTitle">CARTÃO DE CRÉDITO</h4>
+                <p class="body_bodyContainer_rightColumn_backgroundPaymentOptions_text_creditCardText">Visa, MasterCard, Elo, American Express</p>
+                <div class="body_bodyContainer_rightColumn_backgroundPaymentOptions_component_divLine">---</div>
+                <h4 class="body_bodyContainer_rightColumn_backgroundPaymentOptions_text_pixTitle">PIX</h4>
+                <p class="body_bodyContainer_rightColumn_backgroundPaymentOptions_text_pixText">Pague com o QR Code ou copie o código</p>
+                <div class="body_bodyContainer_rightColumn_backgroundPaymentOptions_component_divLine">---</div>
+                <h4 class="body_bodyContainer_rightColumn_backgroundPaymentOptions_text_billetTitle">BOLETO BANCÁRIO</h4>
+                <p class="body_bodyContainer_rightColumn_backgroundPaymentOptions_text_billetText">Válido por 3 dias úteis após a emissão</p>
+
+            </div>
+
+            <button type="button" class="body_bodyContainer_rightColumn_buttom_confirmPayment">Continuar</button>
+
+        </div>
+
+        <div class="footer"></div>
+    </div>
+</body>
+</html>
