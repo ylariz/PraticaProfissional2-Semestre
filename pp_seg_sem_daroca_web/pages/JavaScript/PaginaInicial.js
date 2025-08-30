@@ -13,7 +13,7 @@ const produtosJSON = [
     },
     {
         "id": "4",
-        "nome": "Agriao", "imagem": "agriao.jpg", "valor": 7, "descricao": "Agrião", "categoria": 3
+        "nome": "Agrião", "imagem": "agriao.jpg", "valor": 7, "descricao": "Agrião", "categoria": 3
     },
     {
         "id": "5",
