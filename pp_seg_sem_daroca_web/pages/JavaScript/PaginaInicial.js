@@ -42,5 +42,5 @@ for(var i=0; i < produtosJSON.length; i++){
     `;
 }
 
-// AQUI FORA DO LOOP, FINALMENTE COLOCAMOS o HTML no contêiner
+
 document.querySelector('.produtos').innerHTML = resultado;
