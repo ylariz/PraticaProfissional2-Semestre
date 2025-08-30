@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
-/* Reset básico e fonte */
 * {
     padding: 0;
     margin: 0;
@@ -61,7 +60,7 @@ header {
 .icones .material-symbols-outlined {
     color: white;
     font-size: 24px;
-     font-size: 45px; /* Aumenta o tamanho dos ícones */
+     font-size: 45px; 
    
 }
 
