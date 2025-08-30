@@ -24,7 +24,7 @@ const produtosJSON = [
 let resultado = "";
 
 for(var i=0; i < produtosJSON.length; i++){
-    var produto = produtosJSON[i];
+    var produto = produtosJSON[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  <h3>${produto[i].nome}</h3> Apenas o nome em que está no CONST
     
     resultado += `
         <div class="cardProdutos">
