@@ -20,9 +20,35 @@
             <div class="nav-list">
                 <ul id="nav-list">
                     <li class="nav-item"><a href="#">Inicio</a></li>
-                    <li class="nav-item"><a href="#">Categorias</a></li>
-                    <li class="nav-item"><a href="#">Mais Vendidos</a></li>
+                    <li class="nav-item" id="dropdown">
+                        <a href="#">Categorias</a>
+                        <div class="dropdown-menu">
+                            <a href="#">Frutas</a>
+                            <a href="#">Legumes</a>
+                            <a href="#">Verduras</a>
+
+
+                        </div>
+
+
+
+                    </li>
                     <li class="nav-item"><a href="#">Sobre</a></li>
+                    <li class="nav-item"><a href="#">Contato</a>
+
+                        <div class="contato">
+                            <div id="popup">
+                                <h1>Entre em contato conosco!</h1>
+                                <p></p>
+                                <!-- terminar o resto do popUp de contato-->
+                            </div>
+
+                        </div>
+
+
+
+
+                    </li>
                 </ul>
             </div>
 
@@ -32,8 +58,13 @@
                 </label>
                 <input type="text" id="searchInput" placeholder="Pesquise aqui o produto desejado">
 
-                <span class="material-symbols-outlined">
+                <span class="material-symbols-outlined" id="dropdown">
                     account_circle
+                    <div class="dropdown-menu">
+                        <a href="#">Minhas Compras</a>
+                        <a href="#">Meu Perfil</a>
+
+                    </div>
                 </span>
 
                 <span class="material-symbols-outlined">
@@ -48,7 +79,13 @@
     </header>
     <div class="produtos">
 
-</div>
+    </div>
+
+
+
+    <footer>
+        <p>&copy; Cuidamos da sua privacidade - Privacidade - Condições</p>
+    </footer>
 
 
 
@@ -56,12 +93,7 @@
 
 
 
-
-
-
-
-
-<script src="./JavaScript/PaginaInicial.js"></script>
+    <script src="./JavaScript/PaginaInicial.js"></script>
 
 
 

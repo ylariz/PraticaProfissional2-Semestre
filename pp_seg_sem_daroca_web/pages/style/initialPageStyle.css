@@ -73,10 +73,6 @@ header {
     width: 460px;
 }
 
-
-
-/* Adicionar o restante do css (Cards, Rodapé)  */
-
 .produtos {
     display: flex;
     gap: 30px;
@@ -101,4 +97,43 @@ header {
     width: 100%;
     height: 250px;
     border-radius: 10px;
+}
+
+.dropdown-menu {
+    position: absolute;
+    border: 1px solid rgb(0, 0, 0);
+    display: none;
+    list-style: none;
+    background-color: #ffd900;
+    width: auto;
+    margin-top: 11px;
+}
+
+
+.dropdown-menu a {
+    display: block;
+    color: #000000;
+    text-decoration: none;
+    font-size: 19px;
+}
+.dropdown-menu a:hover {
+  
+    background-color: #FF560D;
+}
+
+#dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+footer {
+    background-color: #548b8b;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    margin-top: 300px;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
 }
