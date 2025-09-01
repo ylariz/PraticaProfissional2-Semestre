@@ -14,9 +14,10 @@ body {
 }
 
 header {
-    background-color: #FF560D;
+    background-color: #f59e4c;
+    /*fa6c2f, fc8d26*/
     padding: 5px;
-    box-shadow: 0 3px 10px #000;
+    box-shadow: 0 0.15px 10px #000;
     font-family: 'inter', sans-serif;
 }
 
@@ -49,7 +50,7 @@ header {
 
 .nav-item a {
     text-decoration: none;
-    color: white;
+    color: #fff;
     font-weight: 500;
 }
 
@@ -75,7 +76,7 @@ header {
     padding: 8px 12px;
     border-radius: 20px;
     border: none;
-    width: 460px;
+    width: 330px;
 }
 
 .produtos {
@@ -86,21 +87,21 @@ header {
 }
 
 .cardprodutos {
-    width: 250px;
-    height: 350px;
+    width: 290px;
+    padding: 10px;
     border-radius: 15px;
-    box-shadow: 0px 4px 10px #000;
+    box-shadow: 2px 2px 10px #000;
     display: flex;
     flex-direction: column;
-    background-color: #013C31;
-    color: #fff;
+    background-color: #D8E4D8;
+    color: #000000;
     text-align: center;
-
+    border: 1px solid #fff;
 }
 
 .cardprodutos img {
     width: 100%;
-    height: 250px;
+    height: 230px;
     border-radius: 10px;
 }
 
@@ -134,9 +135,10 @@ header {
 footer {
     background-color: #548b8b;
     color: #fff;
-    padding: 20px;
+    padding: 25px;
     text-align: center;
-    margin-top: 300px;
+    margin-top: 50px;
+
 }
 
 footer p {
@@ -149,11 +151,12 @@ footer p {
     justify-content: space-around;
     margin-top: 30px;
     font-family: "Averia Serif Libre", serif;
-    color: #fff;
+    color: #333;
     font-size: 19px;
-    background-color: #FF560D;
+    background-color: #D8E4D8;
+    /*cor antiga FF560D*/
     padding: 30px;
-    margin: 80px;
+    margin: 60px;
     border-radius: 10px;
 }
 
@@ -162,6 +165,19 @@ footer p {
 .cardsCategorias img {
     width: 500px;
     border: 1px solid #ccc;
-    box-shadow: 0px 4px 10px #000;
     border-radius: 10px;
+}
+
+
+
+button {
+    width: 100px;
+    height: 30px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #5ace77;
 }
