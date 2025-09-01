@@ -1,3 +1,24 @@
+const menuCategoria = [
+    {
+
+        "nome": "Legumes",
+        "imagem2": "fotolegumes.jpg"
+    },
+
+    {
+
+        "nome": "Frutas",
+        "imagem2": "frutasfotos.jpg"
+    },
+
+    {
+
+        "nome": "Ortaliças",
+        "imagem2": "fotoortaliças.jpg"
+    }
+
+];
+
 const produtosJSON = [
     {
         "id": "1",
@@ -22,6 +43,22 @@ const produtosJSON = [
 ];
 
 let resultado = "";
+let categorias = "";
+
+
+for (var i = 0; i < menuCategoria.length; i++) {
+    var produto2 = menuCategoria[i];
+
+    categorias += `<div class="cardsCategorias">
+        <h1>${produto2.nome}</h1>
+<img src="imagens/${produto2.imagem2}">      
+  </div>`
+
+}
+
+
+document.querySelector('.menuCategoria').innerHTML = categorias;
+
 
 for (var i = 0; i < produtosJSON.length; i++) {
     var produto = produtosJSON[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  <h3>${produto[i].nome}</h3> Apenas o nome em que está no CONST
