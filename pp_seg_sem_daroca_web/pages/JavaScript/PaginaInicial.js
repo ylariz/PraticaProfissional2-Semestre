@@ -51,8 +51,9 @@ for (var i = 0; i < menuCategoria.length; i++) {
 
     categorias += `<div class="cardsCategorias">
         <h1>${produto2.nome}</h1>
+        <p></p>
 <img src="imagens/${produto2.imagem2}">      
-  </div>`
+ </div>`
 
 }
 
