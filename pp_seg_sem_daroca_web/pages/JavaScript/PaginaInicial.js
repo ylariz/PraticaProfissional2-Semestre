@@ -2,19 +2,19 @@ const menuCategoria = [
     {
 
         "nome": "Legumes",
-        "imagem2": "fotolegumes.jpg"
+        "imagem2": "batata.png"
     },
 
     {
 
         "nome": "Frutas",
-        "imagem2": "frutasfotos.jpg"
+        "imagem2": "abacatee.png"
     },
 
     {
 
         "nome": "Ortaliças",
-        "imagem2": "fotoortaliças.jpg"
+        "imagem2": "cenoura.png"
     }
 
 ];
@@ -22,23 +22,23 @@ const menuCategoria = [
 const produtosJSON = [
     {
         "id": "1",
-        "nome": "Banana", "imagem": "banana.png", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1
+        "nome": "Banana", "imagem": "banana.jpg", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1
     },
     {
         "id": "2",
-        "nome": "Maça Fuji", "imagem": "macaFuji.jpeg", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1
+        "nome": "Maça Fuji", "imagem": "maca.jpg", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1
     },
     {
         "id": "3",
-        "nome": "Alface Crespa", "imagem": "alfaceCrespa.jpeg", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3
+        "nome": "Alface Crespa", "imagem": "alface.png", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3
     },
     {
         "id": "4",
-        "nome": "Agrião", "imagem": "agriao.jpg", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3
+        "nome": "Agrião", "imagem": "agriao.png", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3
     },
     {
         "id": "5",
-        "nome": "Alface", "imagem": "alfaceLisa.jpg", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3
+        "nome": "Alface", "imagem": "alfacecrespa.png", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3
     }
 ];
 
@@ -53,7 +53,8 @@ for (var i = 0; i < produtosJSON.length; i++) {
     var produto = produtosJSON[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  <h3>${produto[i].nome}</h3> Apenas o nome em que está no CONST
 
     resultado += `
-        <div class="cardprodutos">
+          <div class="cardprodutos">
+      
             <img src="imagens/${produto.imagem}">
             
             <div class="info-produto">
@@ -83,8 +84,8 @@ for (var i = 0; i < menuCategoria.length; i++) {
     categorias += `<div class="cardsCategorias">
         <h1>${produto2.nome}</h1>
         <p></p>
-<img src="imagens/${produto2.imagem2}">      
- </div>`
+        <img src="imagens/${produto2.imagem2}">      
+        </div>`
 
 }
 

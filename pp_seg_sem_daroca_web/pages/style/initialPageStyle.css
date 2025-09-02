@@ -10,7 +10,7 @@
 }
 
 body {
-    background-color: #e4e4e4;
+    background-color: #e4e4e4; /*e4e4e4*/
 }
 
 header {
@@ -148,7 +148,8 @@ footer p {
 
 .menuCategoria {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 100px;
     margin-top: 30px;
     font-family: "Averia Serif Libre", serif;
     color: #333;
@@ -163,10 +164,25 @@ footer p {
 
 
 .cardsCategorias img {
-    width: 500px;
+    width: 200px;
+    height: 180px;
     border: 1px solid #ccc;
-    border-radius: 10px;
+    border-radius: 3px;
+    margin-bottom: 0;
+    border: none;
+    background-color: #fff;
 }
+
+.cardsCategorias{
+    background-color: #fff;
+    padding: 8px;
+    padding-bottom: 0;
+    font-size: 14px;
+    text-align: center;
+    border-radius: 3px;
+
+}
+
 
 
 
@@ -180,4 +196,10 @@ button {
 
 button:hover {
     background-color: #5ace77;
+}
+
+#cesta{
+    display: flex;
+    justify-content: center;
+    background-color: #fff1e1;
 }
