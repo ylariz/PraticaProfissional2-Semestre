@@ -25,24 +25,27 @@
     <!-- Barra de menu no cabeçalho -->
     <div class="head_component_menubar">
         <!--logo-->
-        <h1 class="head_menubar_text_logoInTextFormat">Da Roça</h1>
+        <div class="head_menubar_container_backgroundOfLogo">
+            <img class="head_menubar_text_logo" src="./imagens/logoopcao2.png" alt="Da Roça">
+
+        </div>
         <!--menu-->        
         <ul class="head_menubar_list_menuOptions">
             <!--link para a pagina inicial-->
-            <li class="head_menubar_menuOptions_text_homeOption">
-                <a href="#" class="head_menubar_menuOptions_homeOption_link_homeLink">Inicio</a>
+            <li id="headMenubarMenuOptionsTextHomeOption" class="head_menubar_menuOptions_text_Option">
+                <a href="#" id="headMenubarMenuOptionsHomeOptionLinkHomeLink" class="head_menubar_menuOptions_link">Inicio</a>
             </li>
             <!--link para a pagina de categorias-->
-            <li class="head_menubar_menuOptions_text_categoryOption">
-                <a href="#" class="head_menubar_menuOptions_homeOption_link_categoryLink">Categorias</a>
+            <li id="head_menubar_menuOptions_text_categoryOption" class="head_menubar_menuOptions_text_Option">
+                <a href="#" id="headMenubarMenuOptionsHomeOptionLinkCategoryLink" class="head_menubar_menuOptions_link">Categorias</a>
             </li>
             <!--link para a pagina de mais vendidos-->
-            <li class="head_menubar_menuOptions_text_bestsellersOption">
-                <a href="#" class="head_menubar_menuOptions_homeOption_link_bestslellersLink">Mais Vendidos</a>
+            <li id="head_menubar_menuOptions_text_bestsellersOption" class="head_menubar_menuOptions_text_Option">
+                <a href="#" id="headMenubarMenuOptionsHomeOptionLinkBestslellersLink" class="head_menubar_menuOptions_link">Mais Vendidos</a>
             </li>
             <!--link para a pagina sobre a empresa-->
-            <li class="head_menubar_menuOptions_text_aboutOption">
-                <a href="#" class="head_menubar_menuOptions_homeOption_link_aboutLink">Sobre</a>
+            <li id="headMenubarMenuOptionsTextAboutOption" class="head_menubar_menuOptions_text_Option">
+                <a href="#" id="headMenubarMenuOptionsHomeOptionLinkAboutLink" class="head_menubar_menuOptions_link">Sobre</a>
             </li>
         </ul>
 
@@ -52,19 +55,24 @@
             <input type="text" name="sei lá 1" id="headInputTextSearchInputText" class="head_menubar_searchBar_inputText_searchInputText">
         </div>
 
-        <!-- icone perfil -->
-        <div class="head_menubar_button_perfilMenu">
-            <button class="head_menubar_perfilMenu_button_perfilbtn">
-                <img src="#" alt="Perfil" class="head_menubar_perfilMenu_perfilbtn_image_perfilIcon">
-            </button>
+        <div class="head_menubar_contaier_icons">
+            
+            <!-- icone perfil -->
+            <div id="headMenubarButtonPerfilMenu" class="head_menubar_icons_contaier">
+                <button id="headMenubarPerfilMenuButtonPerfilbtn" class="head_menubar_icons_button">
+                    <img src="#" alt="Perfil" id="headMenubarPerfilMenuPerfilbtnImagePerfilIcon">
+                </button>
+            </div>
+    
+            <!-- icone cesta de compras -->
+            <div id="headMenubarButtonShoppingBasket" class="head_menubar_icons_contaier">
+                <a href="#" id="headMenubarShoppingBasketLinkShoppingBasketLink" class="head_menubar_icons_link">
+                    <img src="#" alt="cesta de compras" id="headMenubarShoppingBasketShoppingBasketLinkImageShoppingBasketIcon">
+                </a>
+            </div>
+
         </div>
 
-        <!-- icone cesta de compras -->
-        <div class="head_menubar_button_shoppingBasket">
-            <a href="#" class="head_menubar_shoppingBasket_link_shoppingBasketLink">
-                <img src="#" alt="cesta de compras" class="head_menubar_shoppingBasket_shoppingBasketLink_image_shoppingBasketIcon">
-            </a>
-        </div>
     </div>
 
     <!-- Linha de produtos -->
