@@ -1,0 +1,58 @@
+:root{
+    --color-primary: #E0832C;
+    --color-secundary: #628C84;
+    --color-ternary: #013C31;
+
+    --color-default: #ffffff;
+    --color-dark: #000000;
+
+    --color-success: #5ACE77;
+    --color-warning: #E0A800;
+    --color-error: #DC3545;
+    --color-info: #17A2B8;
+        
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-decoration: none;
+    list-style: none;
+    border: none;
+    outline: none;
+    color: var(--color-dark);
+}
+
+
+body{
+    background-color: var(--color-default);
+}
+
+.barnavigation{
+    width: 100%;
+    max-height: 80px;
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+
+    background-color: var(--color-primary);
+    padding: 10px 0;
+    box-shadow: 0 0.15px 10px #000;
+}
+
+.logo {
+    padding: 0px 10px;
+    height: 80px;
+    border: var(--color-info) 1px solid;
+}
+.logoImage{
+    border: #DC3545 1px solid;
+    width: 90px;
+    height: 140px;
+
+    object-fit: cover;
+}

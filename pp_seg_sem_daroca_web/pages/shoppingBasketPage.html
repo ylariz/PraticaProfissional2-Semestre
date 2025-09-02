@@ -3,27 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cesta de Compras</title
+    <title>Cesta de Compras</title>
+    <link rel="stylesheet" href="./style/shoppingbasketStyle.css">
+    <script src="https://kit.fontawesome.com/6ca9c50dde.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <!-- 
-    Estou seguindo a seguinte lógica para nomear as classes:
-      - primeiro onde ela pertence (cabeçalho | corpo | rodapé).
-      - depois o que ela é (cartão | botão | texto| imagem | outros/componente ).
-      - por ultimo o nome dela (nomeDoObjeto) tudo junto apenas com letras maiúsculas na
-        troca de palavras, como em uma variável.
-      Tudo em inglês OK!
-    -->
-    <!--
-    Estou seguindo a seguinte lógica para nomear os IDs:
-        onde ela pertence, o que ela é e nome tudo junto apenas com letras maiúsculas na
-        troca de palavras, como em uma variável.
-    -->
-
     <!-- Barra de menu no cabeçalho -->
-    <div class="head_component_menubar">
+    <nav class="barnavigation">
+        <div class="logo">
+            <img src="./imagens/logoopcao2.png" alt="DaRoça" class="logoImage">
+        </div>
+        <div class="ShoppingBasketIcon">
+            <i class="fa-solid fa-basket-shopping" style="color: #ffffff; font-size: 50px;"></i>
+        </div>
+    </nav>
+
+    <div class="header">
         <!--logo-->
-        <h1 class="head_menubar_text_logoInTextFormat">Da Roça</h1>
+        <div class="logo"></div>
 
         <!-- icone cesta de compras -->
         <div class="head_menubar_button_shoppingBasket">
