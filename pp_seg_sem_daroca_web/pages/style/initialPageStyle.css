@@ -113,6 +113,7 @@ header {
     background-color: #ffd900;
     width: auto;
     margin-top: 11px;
+    padding: 30px;
 }
 
 
@@ -125,7 +126,7 @@ header {
 
 .dropdown-menu a:hover {
 
-    background-color: #FF560D;
+color: #FF560D;
 }
 
 #dropdown:hover .dropdown-menu {
