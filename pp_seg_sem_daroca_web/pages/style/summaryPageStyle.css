@@ -1,0 +1,200 @@
+:root{
+    --color-primary: #E0832C;
+    --color-secundary: #628C84;
+    --color-ternary: #013C31;
+
+    --color-default: #ffffff;
+    --color-dark: #000000;
+
+    --color-success: #5ACE77;
+    --color-warning: #E0A800;
+    --color-error: #DC3545;
+    --color-info: #17A2B8;
+        
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-decoration: none;
+    list-style: none;
+    border: none;
+    outline: none;
+    color: var(--color-dark);
+}
+
+
+body{
+    background-color: var(--color-default);
+}
+
+.barnavigation{
+    width: 100%;
+    max-height: 50px;
+
+    display: flex;
+    justify-content:space-around;
+    align-items: start;
+    text-align: center;
+
+    gap: 20px;
+
+    background-color: var(--color-primary);
+    padding: 0;
+    box-shadow: 0 0.15px 10px #000;
+}
+
+.logo {
+    padding: 0px 10px;
+    height: 90px;
+
+    background-color: var(--color-ternary);
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 0.15px 10px #000;
+
+}
+.logoImage{
+    width: 70px;
+    height: 90px;
+    object-fit:contain;
+}
+
+.ShoppingBasketIcon{
+    width: 100%;
+    height: 50px;
+
+    background-color: var(--color-primary);
+
+
+    text-align: center;
+    align-items: start;
+    justify-content: center;
+    display: flex;
+
+}
+
+.backgroundShoppingBasket{
+    background-color: var(--color-ternary);
+    padding: 20px;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 0.15px 10px #000;
+
+    height: 90px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.totalPrice{
+    color: var(--color-default);
+}
+.totalPrice .coin{
+    color: var(--color-default);
+    font-weight: 300;
+    font-size: 20px;
+}
+.PerfilIcon{
+    width: 9.5%;
+    height: 50px;
+    position: relative;
+    right: 0px;
+
+    text-align: center;
+    align-content: center;
+    
+}
+
+.backbtn{
+    position: relative;
+
+    top: 60px;
+    left: 20px;
+
+    width: auto;
+    height: auto;
+
+    padding: 10px 20px;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+
+    background-color: var(--color-ternary);
+
+    text-align: center;
+    align-items: start;
+    justify-content: center;
+    display: flex;
+
+    color: var(--color-default);
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.contentOfPage{
+    width: 100%;
+    height: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    gap: 20px;
+
+    padding: 50px 20px 20px 20px;
+}
+
+.productline{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    text-align: center;
+    width: 80%;
+
+    padding: 10px;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+
+}
+
+.productImage{
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    
+    
+}
+
+.productDetails{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    text-align: center;
+
+    gap: 20px;
+
+    padding: 10px;
+
+    width: 100%;
+}
+
+.productPrice{
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.footer{
+    background-color: var(--color-secundary);
+    width: 100%;
+    height: 60px;
+    
+    align-content: center;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+}   
