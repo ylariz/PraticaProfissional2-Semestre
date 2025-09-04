@@ -188,6 +188,21 @@ body{
     font-size: 20px;
 }
 
+.finalizeOrder{
+    background-color: var(--color-ternary);
+    color: var(--color-default);
+    font-weight: bold;
+    font-size: 20px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+    cursor: pointer;
+
+    position: absolute;
+    bottom: 70px;
+    right: 50px;
+}
+
 .footer{
     background-color: var(--color-secundary);
     width: 100%;
