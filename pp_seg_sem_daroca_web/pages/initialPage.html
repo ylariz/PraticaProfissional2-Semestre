@@ -1,115 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DaRoça</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="stylesheet" href="./style/initialPageStyle.css">
-</head>
-<body>
-    <!-- menu bar Head component -->
-    <!-- 
-    Estou seguindo a seguinte lógica para nomear as classes:
-      - primeiro onde ela pertence (cabeçalho | corpo | rodapé).
-      - depois o que ela é (cartão | botão | texto| imagem | outros/componente ).
-      - por ultimo o nome dela (nomeDoObjeto) tudo junto apenas com letras maiúsculas na
-        troca de palavras, como em uma variável.
-      Tudo em inglês OK!
-    -->
-    <!--
-    Estou seguindo a seguinte lógica para nomear os IDs:
-        onde ela pertence, o que ela é e nome tudo junto apenas com letras maiúsculas na
-        troca de palavras, como em uma variável.
-    -->
-
-    <!-- Barra de menu no cabeçalho -->
-    <div class="head_component_menubar">
-        <!--logo-->
-        <div class="head_menubar_container_backgroundOfLogo">
-            <img class="head_menubar_text_logo" src="./imagens/logoopcao2.png" alt="Da Roça">
-
-        </div>
-        <!--menu-->        
-        <ul class="head_menubar_list_menuOptions">
-            <!--link para a pagina inicial-->
-            <li id="headMenubarMenuOptionsTextHomeOption" class="head_menubar_menuOptions_text_Option">
-                <a href="#" id="headMenubarMenuOptionsHomeOptionLinkHomeLink" class="head_menubar_menuOptions_link">Inicio</a>
-            </li>
-            <!--link para a pagina de categorias-->
-            <li id="head_menubar_menuOptions_text_categoryOption" class="head_menubar_menuOptions_text_Option">
-                <a href="#" id="headMenubarMenuOptionsHomeOptionLinkCategoryLink" class="head_menubar_menuOptions_link">Categorias</a>
-            </li>
-            <!--link para a pagina de mais vendidos-->
-            <li id="head_menubar_menuOptions_text_bestsellersOption" class="head_menubar_menuOptions_text_Option">
-                <a href="#" id="headMenubarMenuOptionsHomeOptionLinkBestslellersLink" class="head_menubar_menuOptions_link">Mais Vendidos</a>
-            </li>
-            <!--link para a pagina sobre a empresa-->
-            <li id="headMenubarMenuOptionsTextAboutOption" class="head_menubar_menuOptions_text_Option">
-                <a href="#" id="headMenubarMenuOptionsHomeOptionLinkAboutLink" class="head_menubar_menuOptions_link">Sobre</a>
-            </li>
-        </ul>
-
-        <!--barra de pesquisa-->
-        <div class="head_menubar_component_searchBar">
-            <img src="#" alt="Lupa" class="head_menubar_searchBar_image_researchIcon">
-            <input type="text" name="sei lá 1" id="headInputTextSearchInputText" class="head_menubar_searchBar_inputText_searchInputText">
-        </div>
-
-        <div class="head_menubar_contaier_icons">
-            
-            <!-- icone perfil -->
-            <div id="headMenubarButtonPerfilMenu" class="head_menubar_icons_contaier">
-                <button id="headMenubarPerfilMenuButtonPerfilbtn" class="head_menubar_icons_button">
-                    <img src="#" alt="Perfil" id="headMenubarPerfilMenuPerfilbtnImagePerfilIcon">
-                </button>
-            </div>
+    <title>Pagina Inicial</title>
     
-            <!-- icone cesta de compras -->
-            <div id="headMenubarButtonShoppingBasket" class="head_menubar_icons_contaier">
-                <a href="#" id="headMenubarShoppingBasketLinkShoppingBasketLink" class="head_menubar_icons_link">
-                    <img src="#" alt="cesta de compras" id="headMenubarShoppingBasketShoppingBasketLinkImageShoppingBasketIcon">
-                </a>
+</head>
+
+<body>
+    <header>
+        <nav class="nav-bar">
+            <div id="logo">
+                <img src="./imagens/LogoArrumada.png">
             </div>
 
-        </div>
+            <div class="nav-list">
+                <ul id="nav-list">
+                    <li class="nav-item"><a href="#">Inicio</a></li>
+                    <li class="nav-item" id="dropdown">
+                        <a href="#">Categorias</a>
+                        <div class="dropdown-menu">
+                            <a href="#">Frutas</a>
+                            <a href="#">Legumes</a>
+                            <a href="#">Verduras</a>
 
-    </div>
 
-    <!-- Linha de produtos -->
-    <div class="body_component_rowOfProducts">
-        
-        <!-- Cartão de produto -->
-        <div class="body_rowOfProducts_component_productCard" id="card1">
+                        </div>
 
-            <img src="#" alt="imagem do produto" class="body_rowOfProducts_productCard_image_productCardImage">
 
-            <div class="body_rowOfProducts_productCard_component_backGrowndOfProductTitle">
 
-                <h2 class="body_rowOfProducts_productCard_backGrowndOfProductTitle_text_productCardCoin">R$</h2>
-                <h2 class="body_rowOfProducts_productCard_backGrowndOfProductTitle_text_productCardTitle">000,00</h2>
+                    </li>
+                    <li class="nav-item"><a onclick="window.location.href='paginasobre.html'">Sobre</a></li>
+                    <li class="nav-item"><a href="#">Contato</a>
 
+                        <div class="contato">
+                            <div id="popup">
+                                <h1>Entre em contato conosco!</h1>
+                                <p></p>
+                                <!-- terminar o resto do popUp de contato-->
+                            </div>
+
+                        </div>
+
+
+
+
+                    </li>
+                </ul>
             </div>
-        </div>
 
-    </div>
+            <div class="icones">
+                <label for="searchInput">
+                    <span class="material-symbols-outlined">search</span>
+                </label>
+                <input type="text" id="searchInput" placeholder="Pesquise aqui o produto desejado">
 
-    <!-- Linha de categorias -->
-    <div class="body_component_rowOfCategories">
+                <span class="material-symbols-outlined" id="dropdown">
+                    account_circle
+                    <div class="dropdown-menu">
+                        <a href="#">Minhas Compras</a>
+                        <a href="#">Meu Perfil</a>
 
-        <!-- Cartão de categoria -->
-        <div class="body_rowOfCategories_component_categoryCard">
+                    </div>
+                </span>
 
-            <img src="#" alt="imagem da categoria" class="body_rowOfCategories_categoryCard_image_categoryImage">
-
-            <div class="body_rowOfCategories_categoryCard_component_backgroundOfCategoryTitle">
-                
-                <h2 class="body_rowOfCategories_categoryCard_text_categoryTitle">Categoria</h2>
+                <span class="material-symbols-outlined">
+                    shopping_bag
+                </span>
             </div>
-        </div>
+
+        </nav>
+
+
+
+    </header>
+
+    <div id="cesta">
+        <img src="./imagens/imagemCesta.png">
     </div>
-    <!-- Rodapé -->
-    <div class="foot_component_footer">
-        <p class="foot_footer_text_copyrightText">© 2024 Da Roça. Todos os direitos reservados.</p>
+
+
+    <div class="menuCategoria">
+
     </div>
+
+    <div class="produtos">
+
+    </div>
+
+
+
+    <footer>
+        <p>&copy; Cuidamos da sua privacidade - Privacidade - Condições</p>
+    </footer>
+
+
+
+
+
+
+
+    <script src="./JavaScript/PaginaInicial.js"></script>
+
+
+
 </body>
+
 </html>
