@@ -7,21 +7,61 @@
     <link rel="stylesheet" href="./style/registerPageStyle.css">
 </head>
 <body>
+    <div class="corpoBemVindo">
+        <hr>
+        <h1>Bem-vindo(a) ao </h1>
+        <h1 id="daroca">daRoça!</h1>
+        <h2>Cadastre-se e aproveite o melhor do DaRoça!</h2>
+        <hr>
+    </div>
 <div id="corpoFormulario">
     <div class="formularioInformacoesPessoais">
+
         <h2>Informações Pessoais</h2>
+
         <label for="cpf">cpf *</label>
         <input type="text" name="cpf" id="cpf" placeholder="Digite seu CPF">
+
+        <label for="nome">Nome Completo*</label>
+        <input type="text" name="nome" id="nome" placeholder="Digite seu nome completo">
+
+        <label for="dataNascimento">Data de Nascimento*</label>
+        <input type="date" name="dataNascimento" id="dataNascimento" ">
+
+        <label for="celular">Celular(DDD + Telefone)</label>
+        <input type="text" name="celular" id="celular" placeholder="(__) ____-____">
+
         
+
     </div>
     <div class="formularioInformacoesdeAcesso">
 
+       <h2>Informações de Acesso</h2>
+
+       <label for="email">E-mail *</label>
+       <input type="email" name="email" id="email" placeholder="Digite seu E-mail">
+
+       <label for="senha">Senha *</label>
+       <input type="password" name="senha" id="senha" placeholder="Digite sua senha">
+
+        <label for="ConfirmarSenha">Confirme sua senha *</label>
+        <input type="password" name="ConfirmarSenha" id="ConfirmarSenha" placeholder="Digite novamente sua senha">
+
+        
+
+
+    </div>
+    <div class="fazerLogin">
+       <hr> 
+       <p> Já tem uma conta? <a href="#">Faça seu login aqui!</a> </p>
     </div>
     <div class="formularioBotao">
-
+        <button id="botaoCriarConta">Criar Conta</button>
     </div>
 </div>
-
+<footer>
+    <p>Cuidamos da sua privacidade - <a href="#">privacidade</a> - <a href="#">Condições</a></p>
+</footer>
   
 </body>
 </html>
