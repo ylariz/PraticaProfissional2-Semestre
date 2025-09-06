@@ -4,7 +4,7 @@
 
 :root {
     --color-primary: #E0832C;
-    --color-secundary: #628C84;
+    --color-secundary: #628c71;
     --color-ternary: #013C31;
     --color-verde: #D8E4D8;
     --color-default: #ffffff;
@@ -27,7 +27,7 @@
 
 body {
 
-    background-color: var(--color-verde);
+    background: linear-gradient(#082e15, var(--color-secundary));
 }
 
 header {
@@ -187,7 +187,7 @@ ul#nav-list {
 }
 
 footer {
-    background-color: #548b8b;
+    background-color: var(--color-secundary);
     color: #fff;
     padding: 25px;
     text-align: center;
@@ -217,17 +217,18 @@ footer p {
 
 
 .cardsCategorias img {
-    width: 40%;
+    width: 80%;
     height: auto;
     border: 1px solid #ccc;
     border-radius: 3px;
     margin-bottom: 0;
     border: none;
-    background-color: #fff;
 }
 
 .cardsCategorias {
-    background-color: #fff;
+    border: 1px solid green;
+
+    background-color: var(--color-default);
     padding: 8px;
     padding-bottom: 0;
     font-size: 14px;

@@ -127,3 +127,15 @@ for (var i = 0; i < menuCategoria.length; i++) {
 //     <button>Comprar</button>
 // </div>
 document.querySelector('.menuCategoria').innerHTML = categorias;
+
+
+
+const navBar = document.getElementById("navBar");
+fetch("./components/nav-bar.html")
+    .then(resp => {
+        return resp.text();
+    })
+    .then(arq => {
+        navBar.innerHTML = arq;
+
+    })

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logar</title>
     <link rel="stylesheet" href="./style/logInPageStyle.css">
+    <script src="https://kit.fontawesome.com/6ca9c50dde.js" crossorigin="anonymous"></script>
 </head>
 <body>
     <!-- teste rebeca //
@@ -22,37 +23,41 @@
     -->
 
     <!-- Barra de menu no cabeçalho -->
-    <div class="head_component_menubar">
+    <div class="head-bar">
         <!--logo-->
-        <h1 class="head_menubar_text_logoInTextFormat">Da Roça</h1>
+        <div class="logoContainer">
+          <img src="./imagens/LogoArrumada.png" alt="DaRoça" class="logoImg">
+        </div>
     </div>
+
     <!--botão de voltar-->
-    <button type="button" class="body_button_backButton" id="bodyButtonBackButton">
-        ← voltar
-    </button>
+    <button class="backbtn" onclick="window.location.href='initialPage.html'"><i class="fa-solid fa-arrow-left" style="color: #ffffff;"></i></button>
 
-    <div class="body_container_containsText">
-        <h1 class="body_containsText_text_title">Bem-vindo(a) de volta!</h1>
-        <h2 class="body_containsText_text_subtitle">faça o login para acessar sua conta</h2>
-    </div>
+    <div class="columncontainer">
 
-    <!--formulário de login-->
-    <div class="body_container_containsForm">
-        <form action="#" method="post" class="body_containsForm_form_loginForm" id="bodyContainsFormFormloginForm">
-            <label for="emailInput" class="body_containsForm_form_loginForm_label_emailLabel">Email</label>
-            <input type="email" name="emailInput" id="bodyContainsFormFormLoginFormInputEmailInput" class="body_containsForm_form_loginForm_input_emailInput" placeholder="Digite seu email" required>
+        <div class="titleContainer">
+            <h1 class="body_containsText_text_title">Bem-vindo(a) de volta!</h1>
+            <h2 class="body_containsText_text_subtitle">faça o login para acessar sua conta</h2>
+        </div>
     
-            <label for="passwordInput" class="body_containsForm_form_loginForm_label_passwordLabel">Senha</label>
-            <input type="password" name="passwordInput" id="bodyContainsFormFormLoginFormInputPasswordInput" class="body_containsForm_form_loginForm_input_passwordInput" placeholder="Digite sua senha" required>
+        <!--formulário de login-->
+        <div class="formContainer">
+            <form action="#" method="post" class="loginForm" id="bodyContainsFormFormloginForm">
+                <label for="emailInput" class="inputLabel">Email</label>
+                <input type="email" name="emailInput" id="bodyContainsFormFormLoginFormInputEmailInput" class="input" placeholder="Digite seu email" required>
+        
+                <label for="passwordInput" class="inputLabel">Senha</label>
+                <input type="password" name="passwordInput" id="bodyContainsFormFormLoginFormInputPasswordInput" class="input" placeholder="Digite sua senha" required>
+        
+                <button type="submit" class="sendBtn">Entrar</button>
+            </form>
     
-            <button type="submit" class="body_containsForm_form_loginForm_button_submitButton">Entrar</button>
-        </form>
-
-        <div class="body_containsForm_component_lineDiv"></div>
-        <p class="body_containsForm_text_registerText">
-            É novo(a) por aqui? <a href="#" class="body_containsForm_link_registerPageLink">Crie sua conta agora!</a> 
-        </p>
-
+            <div class="lineDiv"></div>
+            <p class="registerText">
+                É novo(a) por aqui? <a href="./registerPage.html" id="registerPageLink">Crie sua conta agora!</a> 
+            </p>
+    
+        </div>
     </div>
 
     <!-- Rodapé -->
@@ -61,4 +66,6 @@
     </div>
 
 </body>
+
+    <script src="./JavaScript/loginPage.js"></script>
 </html>
