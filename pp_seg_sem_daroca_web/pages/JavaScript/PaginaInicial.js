@@ -45,38 +45,72 @@ const produtosJSON = [
 let resultado = "";
 let categorias = "";
 
-
-
-
-
-for (var i = 0; i < produtosJSON.length; i++) {
-    var produto = produtosJSON[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  <h3>${produto[i].nome}</h3> Apenas o nome em que está no CONST
+for (let i = 0; i < produtosJSON.length; i++) {
+    const produto = produtosJSON[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  
 
     resultado += `
-          <div class="cardprodutos">
-      
+        <div onclick='addCarrinho(${i});' class="cardprodutos" id='${i}produtoteste'>
             <img src="imagens/${produto.imagem}">
-            
             <div class="info-produto">
                 <h3>${produto.nome}</h3>
                 <p>${produto.descricao}</p>
             </div>
-            
             <div class="preco-container">
                 R$ ${produto.valor}.00
             </div>
-
-            <div id="botao">
-                <button>Comprar</button>
-            </div>
-
         </div>
     `;
 }
 
+let quantidade = 0;
+function addCarrinho(produtoIndex) {
+    const produto = produtosJSON[produtoIndex];
+
+    document.getElementById('test').innerHTML =
+        `<div class='produtoPop' id="produtoPop">
+        <img src="imagens/${produto.imagem}">
+        <h1>${produto.nome}</h1>
+        <h1 id="produtoValor">R$ ${produto.valor}</h1>
+        <div class="qtdProduto">
+       <button onclick="substrair(${produtoIndex});"  class='qtdbotao' id='vermelho'>-</button> 
+        <h1 id='qtdnum'>${quantidade}</h1>
+        <button onclick="adicionar(${produtoIndex});" class='qtdbotao'>+</i></button>
+        </div>
+        <div id="Voltar">
+
+        <button onclick="voltar();" id='btn-voltar'>Voltar</button>
+        <button onclick="addCarrinho(${produtoIndex});" id='addCarrinho'> Adicionar ao Cesto</button>
+    </div>
+    </div>
+    `;
+}
+
+function adicionar(produtoIndex) {
+    quantidade += 1;
+    document.getElementById('qtdnum').innerText = quantidade;
+    incrementarValor(produtoIndex);
+}
+
+function substrair(produtoIndex) {
+    if (quantidade > 0) {
+        quantidade -= 1;
+    }
+    document.getElementById('qtdnum').innerText = quantidade;
+    incrementarValor(produtoIndex);
+}
+
+function voltar() {
+    document.getElementById('produtoPop').remove();
+}
+
+function incrementarValor(produtoIndex) {
+    const produto = produtosJSON[produtoIndex];
+    document.getElementById('produtoValor').innerText = "R$" +produto.valor * quantidade;
+
+}
+
 
 document.querySelector('.produtos').innerHTML = resultado;
-
 
 for (var i = 0; i < menuCategoria.length; i++) {
     var produto2 = menuCategoria[i];
@@ -86,8 +120,22 @@ for (var i = 0; i < menuCategoria.length; i++) {
         <p></p>
         <img src="imagens/${produto2.imagem2}">      
         </div>`
-
 }
 
-
+//BOTA UTILIZAR DPS
+// <div id="botao">
+//     <button>Comprar</button>
+// </div>
 document.querySelector('.menuCategoria').innerHTML = categorias;
+
+
+
+const navBar = document.getElementById("navBar");
+fetch("./components/nav-bar.html")
+    .then(resp => {
+        return resp.text();
+    })
+    .then(arq => {
+        navBar.innerHTML = arq;
+
+    })

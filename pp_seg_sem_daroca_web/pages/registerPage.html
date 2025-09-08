@@ -1,67 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar-se</title>
     <link rel="stylesheet" href="./style/registerPageStyle.css">
+    <script src="https://kit.fontawesome.com/6ca9c50dde.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inspiration&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inspiration&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
-    <div class="corpoBemVindo">
-        <hr>
-        <h1>Bem-vindo(a) ao </h1>
-        <h1 id="daroca">daRoça!</h1>
-        <h2>Cadastre-se e aproveite o melhor do DaRoça!</h2>
-        <hr>
+    <div class="corpoPrincipal">
+        <button class="backbtn" onclick="window.location.href='initialPage.html'"><i class="fa-solid fa-arrow-left"
+                style="color: #ffffff;"></i></button>
+        <div class="corpoBemVindo">
+            <hr>
+            <div class="textoBemVindo">
+                <h1>Bem-vindo(a) ao </h1>
+                <h1 id="daroca">daroça!</h1>
+                <h3>Cadastre-se e aproveite o melhor do DaRoça!</h3>
+            </div>
+            <hr>
+        </div>
+        <div class="corpoFormulario">
+            <div class="formularioInformacoesPessoais">
+                <h2>Informações Pessoais</h2>
+                <div class="inputCPF">
+                    <label for="cpf">CPF completo *</label>
+                    <input type="text" name="cpf" id="cpf" placeholder="Digite seu CPF">
+                </div>
+
+                <div class="inputNome"><label for="nome">Nome Completo*</label>
+                    <input type="text" name="nome" id="nome" placeholder="Digite seu nome completo">
+                </div>
+
+                <div class="inputData"> <label for="dataNascimento">Data de Nascimento*</label>
+                    <input type="date" name="dataNascimento" id="dataNascimento" ">
+            </div>
+         
+            <div class=" inputCelular">
+                    <label for="celular">Celular(DDD + Telefone) *</label>
+                    <input type="text" name="celular" id="celular" placeholder="(__) ____-____">
+                </div>
+
+
+
+            </div>
+            <div class="formularioInformacoesdeAcesso">
+                <h2>Informações de Acesso</h2>
+                <div class="input-box">
+                    <label for="email">E-mail *</label>
+                    <input type="email" name="email" id="email" placeholder="Digite seu E-mail">
+                </div>
+                <div class="input-box">
+
+                    <label for="senha">Senha *</label>
+                    <input type="password" name="senha" id="senha" placeholder="Digite sua senha">
+                </div>
+                <div class="input-box">
+                    <label for="ConfirmarSenha">Confirme sua senha *</label>
+                    <input type="password" name="ConfirmarSenha" id="ConfirmarSenha"
+                        placeholder="Digite novamente sua senha">
+                </div>
+
+
+
+
+            </div>
+            <div class="fazerLogin">
+                <hr>
+                <p> Já tem uma conta? <a href="#">Faça seu login aqui!</a> </p>
+            </div>
+            <div class="formularioBotao">
+                <button id="botaoCriarConta">Criar Conta</button>
+            </div>
+        </div>
     </div>
-<div id="corpoFormulario">
-    <div class="formularioInformacoesPessoais">
+    <footer>
+        <p>Cuidamos da sua privacidade - <a href="#">privacidade</a> - <a href="#">Condições</a></p>
+    </footer>
 
-        <h2>Informações Pessoais</h2>
-
-        <label for="cpf">cpf *</label>
-        <input type="text" name="cpf" id="cpf" placeholder="Digite seu CPF">
-
-        <label for="nome">Nome Completo*</label>
-        <input type="text" name="nome" id="nome" placeholder="Digite seu nome completo">
-
-        <label for="dataNascimento">Data de Nascimento*</label>
-        <input type="date" name="dataNascimento" id="dataNascimento" ">
-
-        <label for="celular">Celular(DDD + Telefone)</label>
-        <input type="text" name="celular" id="celular" placeholder="(__) ____-____">
-
-        
-
-    </div>
-    <div class="formularioInformacoesdeAcesso">
-
-       <h2>Informações de Acesso</h2>
-
-       <label for="email">E-mail *</label>
-       <input type="email" name="email" id="email" placeholder="Digite seu E-mail">
-
-       <label for="senha">Senha *</label>
-       <input type="password" name="senha" id="senha" placeholder="Digite sua senha">
-
-        <label for="ConfirmarSenha">Confirme sua senha *</label>
-        <input type="password" name="ConfirmarSenha" id="ConfirmarSenha" placeholder="Digite novamente sua senha">
-
-        
-
-
-    </div>
-    <div class="fazerLogin">
-       <hr> 
-       <p> Já tem uma conta? <a href="#">Faça seu login aqui!</a> </p>
-    </div>
-    <div class="formularioBotao">
-        <button id="botaoCriarConta">Criar Conta</button>
-    </div>
-</div>
-<footer>
-    <p>Cuidamos da sua privacidade - <a href="#">privacidade</a> - <a href="#">Condições</a></p>
-</footer>
-  
 </body>
+
 </html>

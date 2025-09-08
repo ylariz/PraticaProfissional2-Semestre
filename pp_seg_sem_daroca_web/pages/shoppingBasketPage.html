@@ -9,7 +9,10 @@
 </head>
 <body>
     <!-- Barra de menu no cabeçalho -->
-    <nav class="barnavigation">
+
+    <div id="nav-bar"></div>
+
+    <!-- <nav class="barnavigation">
         <div class="logo">
             <img src="./imagens/LogoArrumada.png" alt="DaRoça" class="logoImage">
         </div>
@@ -22,7 +25,7 @@
             <i class="fa-solid fa-user" style="color: #ffffff; font-size: 35px;"></i>
 
         </div>
-    </nav>
+    </nav> -->
 
     
     <button class="backbtn"><i class="fa-solid fa-arrow-left" style="color: #ffffff;"></i></button>
@@ -37,4 +40,18 @@
         <p class="foot_footer_text_copyrightText">© 2024 Da Roça. Todos os direitos reservados.</p>
     </div>
 </body>
+
+
+<script>
+    let navBar = document.getElementById("nav-bar");
+
+    fetch("./components/nav-bar.html")
+        .then(resp => {
+            return resp.text();
+        })
+        .then(arq => {
+            navBar.innerHTML = arq;
+
+        })
+</script>
 </html>

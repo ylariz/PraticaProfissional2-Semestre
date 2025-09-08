@@ -11,85 +11,129 @@
 </head>
 
 <body>
-    <header>
-        <nav class="nav-bar">
-            <div id="logo">
-                <img src="./imagens/LogoArrumada.png">
+
+    <div class="nav">
+
+        <div id="header">
+            <h1>Sobre Nós</h1>
+            <p>Levamos natureza fresca e saúdavel diretamente do campo para a sua mesa</p>
+        </div>
+
+        <div class="avalie">
+
+        </div>
+
+
+        <div class="sessaoMissao">
+            <div class="missao">
+                <h1>Nossa Missão</h1>
+                <p>Conectar produtores locais aos consumidores conscientes, oferecendo alimentos vegetais frescos,
+                    orgânicos
+                    e de alta qualidade. Acreditamos que uma alimentação saudável é a base para uma vida plena.
+                    Trabalhamos para construir um futuro mais sustentável, apoiando a agricultura familiar e promovendo
+                    práticas que respeitam o meio ambiente.</p>
+            </div>
+            <div class="missaoCards">
+                <div id="card1">
+                    icone de planta
+                </div>
+                <div id="card2">
+                    icone coração
+                </div>
+                <div id="card3">
+                    icone planta2
+                </div>
+                <div id="card4">
+                    icone medalha
+                </div>
+            </div>
+        </div>
+
+        <div class="sessaovalores">
+            <div id="titulo">
+                <h1>Nossos Valores</h1>
             </div>
 
-            <div class="nav-list">
-                <ul id="nav-list">
-                    <li class="nav-item"><a href="#">Inicio</a></li>
-                    <li class="nav-item" id="dropdown">
-                        <a href="#">Categorias</a>
-                        <div class="dropdown-menu">
-                            <a href="#">Frutas</a>
-                            <a href="#">Legumes</a>
-                            <a href="#">Verduras</a>
+            <div class="valores">
+                <div class="valor">
 
-
-                        </div>
-
-
-
-                    </li>
-                    <li class="nav-item"><a href="#">Sobre</a></li>
-                    <li class="nav-item"><a href="#">Contato</a>
-
-                        <div class="contato">
-                            <div id="popup">
-                                <h1>Entre em contato conosco!</h1>
-                                <p></p>
-                                <!-- terminar o resto do popUp de contato-->
-                            </div>
-
-                        </div>
-
-
-
-
-                    </li>
-                </ul>
-            </div>
-
-            <div class="icones">
-                <label for="searchInput">
-                    <span class="material-symbols-outlined">search</span>
-                </label>
-                <input type="text" id="searchInput" placeholder="Pesquise aqui o produto desejado">
-
-                <span class="material-symbols-outlined" id="dropdown">
-                    account_circle
-                    <div class="dropdown-menu">
-                        <a href="#">Minhas Compras</a>
-                        <a href="#">Meu Perfil</a>
-
+                    <div class="iconeValor">
+                        Icone planta
                     </div>
-                </span>
 
-                <span class="material-symbols-outlined">
-                    shopping_bag
-                </span>
+                    <h2 class="titulovalor">
+                        Sustentabilidade
+                    </h2>
+
+                    <p class="paraValor">Comprometidos com práticas sustentáveis e responsabilidade ambiental em toda
+                        nossa cadeia
+                        produtiva.</p>
+                </div>
+                <div class="valor">
+                    <div class="iconeValor">
+                        Icone coração
+                    </div>
+
+                    <h2 class="titulovalor">
+                        Qualidade Premium
+                    </h2>
+
+                    <p class="paraValor">
+                        Selecionamos cuidadosamente cada produto para garantir frescor e qualidade superior em sua mesa.
+                    </p>
+                </div>
+                <div class="valor">
+                    <div class="iconeValor">
+                        icone planta2
+                    </div>
+
+                    <h2 class="titulovalor">
+                        Origem confiavel
+                    </h2>
+
+                    <p class="paraValor">
+                        Trabalhamos diretamente com produtores locais, garantindo procedência e apoiando a agricultura
+                        familiar.
+                    </p>
+                </div>
             </div>
 
-        </nav>
+            <div class="historia">
+                <div id="icon">
+                    <img src="./imagens/pergaminhoIcon.png">
+                </div>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ullam distinctio alias quisquam aperiam
+                    veniam natus dicta officia amet nesciunt? Totam voluptas eaque culpa at error, vitae incidunt atque?
+                    Temporibus, cumque!</p>
+
+            </div>
+
+        </div>
+
+        <footer>
+            <button>Conheça Nossos Produtos</button>
+            <p>&copy; Cuidamos da sua privacidade - Privacidade - Condições</p>
+        </footer>
 
 
 
-    </header>
-
-   
-    <footer>
-        <p>&copy; Cuidamos da sua privacidade - Privacidade - Condições</p>
-    </footer>
 
 
 
 
+        <script src="./JavaScript/paginasobre.js"></script>
 
+        <script>
+            const navBar = document.querySelector(".nav-bar");
 
+            fetch("./components/nav-bar.html")
+                .then(resp => {
+                    return resp.text();
+                })
+                .then(arq => {
+                    navBar.innerHTML = arq;
 
-    <script src="./JavaScript/PaginaInicial.js"></script>
+                })</script>
 
 
 

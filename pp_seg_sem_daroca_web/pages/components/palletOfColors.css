@@ -1,0 +1,13 @@
+:root{    
+    --color-primary: #E0832C;
+    --color-secundary: #628C84;
+    --color-ternary: #013C31;
+    --color-verde: #D8E4D8;
+    --color-default: #ffffff;
+    --color-dark: #000000;
+
+    --color-success: #5ACE77;
+    --color-warning: #E0A800;
+    --color-error: #DC3545;
+    --color-info: #17A2B8;
+}

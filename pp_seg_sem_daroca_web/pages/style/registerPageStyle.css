@@ -1,0 +1,198 @@
+body {
+    background-color: #F5F1EC;
+    position: relative;
+}
+
+.corpoPrincipal {
+    display: flex;
+    gap: 70px;
+    padding-top: 27px;
+    align-items: center;
+    justify-content: center;
+}
+
+.backbtn:hover {
+    background: #4a6d66;
+    transform: translateY(-2px);
+}
+
+.backbtn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #628C84;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+}
+
+.textoBemVindo {
+    padding: 90px 0px;
+}
+
+.corpoBemVindo {
+    color: #504F4F;
+    text-align: center;
+    width: 30%;
+    font-family: "Averia Serif Libre", serif;
+    font-weight: 300;
+    font-style: normal;
+    margin: 0;
+    box-sizing: border-box;
+    font-size: 30px;
+    transform: translateY(30px);
+
+}
+
+.corpoBemVindo hr {
+    border: 0;
+    height: 1px;
+    background: black;
+
+
+}
+
+#daroca {
+    font-family: "Inspiration", cursive;
+    color: #FF560D;
+    font-size: 110px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 0.3;
+    margin: 0;
+    padding: 0;
+}
+
+.corpoFormulario {
+    border-radius: 40px;
+    background-color: #628C84;
+    width: 58%;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    box-shadow: 0 5px 3px rgba(0, 0, 0, 0.2);
+    font-family: "Inter", sans-serif;
+
+
+}
+
+.corpoFormulario h2 {
+    padding: 1px 10px;
+}
+
+.corpoFormulario input {
+    border-radius: 10px;
+    border: solid 1px rgb(119, 119, 119);
+    width: 95%;
+    padding: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+}
+
+.formularioInformacoesPessoais {
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+    font-family: "Inter", sans-serif;
+}
+
+.formularioInformacoesPessoais label {
+    font-size: 20px;
+}
+
+.formularioInformacoesPessoais h2 {
+    font-size: 30px;
+
+}
+
+.inputNome,
+.inputData,
+.inputCPF,
+.inputCelular {
+    margin: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.formularioInformacoesdeAcesso {
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+    margin-top: 1px;
+}
+
+.formularioInformacoesdeAcesso h2 {
+    font-size: 30px;
+
+}
+
+.formularioInformacoesdeAcesso label {
+    font-size: 20px;
+}
+
+.input-box {
+    margin: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.fazerLogin hr {
+    border: 0;
+    height: 1px;
+    background: #013C31;
+
+    width: 80%;
+
+
+}
+
+.fazerLogin {
+    text-align: center;
+    color: #00241d;
+    font-weight: bold;
+}
+
+.fazerLogin a {
+    color: rgb(145, 82, 0);
+}
+
+.fazerLogin a:hover {
+    color: #faaf23;
+}
+
+.formularioBotao {
+    text-align: center;
+    margin: 10px;
+    padding: 10px;
+}
+
+.formularioBotao button {
+    padding: 10px 100px;
+    border-radius: 10px;
+    border: 0px;
+    font-size: 30px;
+    background-color: #013C31;
+    color: white;
+    box-shadow: 5px 5px 3px rgba(0, 0, 0, 0.2);
+}
+
+.formularioBotao button:hover {
+    background-color: #00241d;
+}
+
+footer a {
+    text-decoration: none;
+    color: #bbbbbb;
+}
+
+footer {
+    color: #bbbbbb;
+    padding: 0 20px;
+}
