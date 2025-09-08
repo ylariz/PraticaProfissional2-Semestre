@@ -25,7 +25,7 @@
 }
 
 body {
-    background-color: #e4e4e4;
+    background-color: #e7e7e7;
     /*e4e4e4*/
 }
 
@@ -64,12 +64,35 @@ header {
     margin: 10px;
     border-left: 4px solid var(--color-primary);
     width: 200px;
-    height: 120px;
+    height: 140px;
 }
+
+#verde{
+   color: var(--color-ternary);
+   font-weight: bold;
+   font-size: 22px;
+   margin: 9px;
+}
+
 
 .cardAvalie .material-symbols-outlined {
     font-size: 42px;
 }
+
+
+.missao{
+    background-color: #f7f3ec;
+    padding: 50px;
+}
+
+
+
+
+
+
+
+
+
 
 
 

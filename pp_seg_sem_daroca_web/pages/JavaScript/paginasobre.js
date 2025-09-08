@@ -7,7 +7,7 @@ const iconsHTML = `
   <span class="material-symbols-outlined">
     group
   </span>
-  <p>15k+</p>
+  <p id='verde'>15k+</p>
   <p>Cliente Satisfeitos</p>
 </div>
 
@@ -15,7 +15,7 @@ const iconsHTML = `
   <span class="material-symbols-outlined">
     nest_eco_leaf
   </span>
-  <p>500+</p>
+  <p id='verde'>500+</p>
   <p>Produtos Frescos</p>
 </div>
 
@@ -23,7 +23,7 @@ const iconsHTML = `
   <span class="material-symbols-outlined">
     editor_choice
   </span>
-  <p>98%</p>
+  <p id='verde'>98%</p>
   <p>Qualidade Garantida</p>
 </div>
 
@@ -31,7 +31,7 @@ const iconsHTML = `
   <span class="material-symbols-outlined">
     local_shipping
   </span>
-  <p>24h</p>
+  <p id='verde'>24h</p>
   <p>Entrega Rápida</p>
 </div>
 `;
