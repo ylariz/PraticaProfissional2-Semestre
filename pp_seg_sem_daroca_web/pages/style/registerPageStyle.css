@@ -181,6 +181,7 @@ body {
     background-color: #013C31;
     color: white;
     box-shadow: 5px 5px 3px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
 }
 
 .formularioBotao button:hover {
