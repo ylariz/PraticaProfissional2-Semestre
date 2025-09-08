@@ -1,6 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Atma:wght@300;400;500;600;700&family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Freckle+Face&family=Unkempt:wght@400;700&display=swap');
 
+:root {
+    --color-primary: #E0832C;
+    --color-secundary: #628C84;
+    --color-ternary: #013C31;
+
+    --color-default: #ffffff;
+    --color-dark: #000000;
+
+    --color-success: #5ACE77;
+    --color-warning: #E0A800;
+    --color-error: #DC3545;
+    --color-info: #17A2B8;
+
+}
+
 * {
     padding: 0;
     margin: 0;
@@ -14,13 +29,6 @@ body {
     /*e4e4e4*/
 }
 
-#header {
-    background-color:#2e593c;
-    padding: 100px;
-    font-size: 34px;
-    text-align: center;
-    color: #fff;
-}
 
 header {
     background-color: #4d4339;
@@ -29,6 +37,46 @@ header {
     box-shadow: 0 0.15px 10px #000;
     font-family: 'inter', sans-serif;
 }
+
+#header {
+    background-color: #2e593c;
+    padding: 80px;
+    font-size: 34px;
+    text-align: center;
+    color: #fff;
+}
+
+#sobre {
+    font-size: 21px;
+    margin-top: 10px;
+}
+
+.avalie {
+    display: flex;
+    justify-content: center;
+
+}
+
+.cardAvalie {
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    margin: 10px;
+    border-left: 4px solid var(--color-primary);
+    width: 200px;
+    height: 120px;
+}
+
+.cardAvalie .material-symbols-outlined {
+    font-size: 42px;
+}
+
+
+
+
+
+
+
 
 
 
