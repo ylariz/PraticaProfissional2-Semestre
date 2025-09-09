@@ -87,10 +87,35 @@ header {
     font-weight: bold;
 }
 
+.sessaoMissao{
+    background-color: #f7f3ec;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+}
 
 .missao {
     background-color: #f7f3ec;
     padding: 50px;
+    position: relative;
+    
+}.missao::before{
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-primary);
+    top: -20px;
+    left: 50px;
+}
+
+.missaoCards{
+    width: 50%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
 }
 
 #card1,
@@ -112,10 +137,8 @@ header {
 }
 
 .cardMissao {
-    display: flex;
-    justify-content: center;
-    margin-left: 500px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 3px;
 }
 
@@ -127,6 +150,12 @@ header {
     color: #555353;
     margin: 10px;
 
+}
+
+#nossamissao{
+    color: var(--color-dark);
+    font-size: 18px;
+    line-height: 1.6;
 }
 
 #titulo {
@@ -177,10 +206,9 @@ header {
     background-color: var(--color-default);
 }
 
-.valores .material-symbols-outlined:hover{
+.iconeValor:hover .material-symbols-outlined{
     color: var(--color-ternary);
 }
-
 footer {
     background-color: #548b8b;
     color: #fff;
@@ -206,4 +234,75 @@ button {
 
 button:hover {
     background-color: #5ace77;
+}
+
+
+
+.historia{
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    gap:20px;
+}
+.historia h1{
+    color: var(--color-ternary);
+}
+
+.historia #icon{
+    height: 100px;
+    width: 100px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+img#iconePergaminho{
+    background-color: var(--color-primary);
+    padding: 15px;
+    width: 95px;
+    height: 95px;
+    margin: auto;
+}
+
+#textNossaHistoria{
+    color: var(--color-dark);
+    width: 70%;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+footer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    height: 180px;
+    bottom: 0;
+
+    background-color: var(--color-primary);
+}
+footer button{
+    background-color: var(--color-default);
+    color: var(--color-primary);
+
+    font-weight: bold;
+    font-size: 20px;
+
+    border: none;
+    width: 500px;
+    height: 85px;
+}
+footer button:hover{
+    transition: 0.3s ease;
+    background-color: var(--color-ternary);
+    color: var(--color-default);
+    cursor: pointer;
 }
