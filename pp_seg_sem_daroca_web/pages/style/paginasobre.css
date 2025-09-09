@@ -5,10 +5,10 @@
     --color-primary: #E0832C;
     --color-secundary: #628C84;
     --color-ternary: #013C31;
-
+    --color-four: #a09c9c;
     --color-default: #ffffff;
     --color-dark: #000000;
-
+    --color-header: #2e593c;
     --color-success: #5ACE77;
     --color-warning: #E0A800;
     --color-error: #DC3545;
@@ -54,6 +54,8 @@ header {
 .avalie {
     display: flex;
     justify-content: center;
+    margin-top: 60px;
+    margin-bottom: 90px;
 
 }
 
@@ -63,45 +65,121 @@ header {
     text-align: center;
     margin: 10px;
     border-left: 4px solid var(--color-primary);
-    width: 200px;
-    height: 140px;
+    width: 220px;
+    height: 160px;
 }
 
-#verde{
-   color: var(--color-ternary);
-   font-weight: bold;
-   font-size: 22px;
-   margin: 9px;
+.cardAvalie p {
+    color: var(--color-four);
+}
+
+#verde {
+    color: var(--color-ternary);
+    font-weight: bold;
+    font-size: 22px;
+    margin: 9px;
 }
 
 
 .cardAvalie .material-symbols-outlined {
     font-size: 42px;
+    color: var(--color-ternary);
+    font-weight: bold;
 }
 
 
-.missao{
+.missao {
     background-color: #f7f3ec;
     padding: 50px;
 }
 
+#card1,
+#card4 {
+    background-color: var(--color-ternary);
+    padding: 50px;
 
+}
 
+#card2,
+#card3 {
+    background-color: var(--color-primary);
+    padding: 50px;
+}
 
+.cardMissao .material-symbols-outlined {
+    font-size: 70px;
+    color: var(--color-default);
+}
 
+.cardMissao {
+    display: flex;
+    justify-content: center;
+    margin-left: 500px;
+    flex-wrap: wrap;
+    gap: 3px;
+}
 
+.missao h1 {
+    color: var(--color-ternary);
+}
 
+.missao p {
+    color: #555353;
+    margin: 10px;
 
+}
 
+#titulo {
+    background-color: var(--color-header);
+    color: var(--color-default);
+    text-align: center;
+    padding: 14px;
 
+}
 
+.valores {
+    background-color: var(--color-header);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px;
+    text-align: center;
 
+}
 
+.valores .material-symbols-outlined {
+    font-size: 45px;
+    color: var(--color-default);
+    text-align: center;
 
+}
 
+.titulovalor {
+    color: var(--color-default);
+    margin: 10px;
 
+    
+}
 
+.paraValor {
+    color: #ccc7c7;
+    margin: 10px;
+}
 
+.iconeValor {
+    background-color: var(--color-primary);
+    padding: 15px;
+    width: 80px;
+    margin: auto; 
+}
+
+.iconeValor:hover{
+    background-color: var(--color-default);
+}
+
+.valores .material-symbols-outlined:hover{
+    color: var(--color-ternary);
+}
 
 footer {
     background-color: #548b8b;

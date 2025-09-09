@@ -17,7 +17,7 @@
         <div id="header">
             <h1>Sobre Nós</h1>
             <p id="sobre">Levamos natureza fresca e saúdavel diretamente do campo para a sua<br> mesa</p>
-            
+
         </div>
 
         <div class="avalie"> <!--Feito-->
@@ -30,91 +30,88 @@
                 <h1>Nossa Missão</h1>
                 <p>Conectar produtores locais aos consumidores conscientes,<br> oferecendo alimentos vegetais frescos,
                     orgânicos
-                    e de alta<br> qualidade. Acreditamos que uma alimentação saudável é a base<br> para uma vida plena.<br>
-                    <p>Trabalhamos para construir um futuro mais sustentável, apoiando a<br> agricultura familiar e promovendo
+                    e de alta<br> qualidade. Acreditamos que uma alimentação saudável é a base<br> para uma vida
+                    plena.<br>
+                <p>Trabalhamos para construir um futuro mais sustentável, apoiando a<br> agricultura familiar e
+                    promovendo
                     práticas que respeitam o meio<br> ambiente.</p>
-            </div>
-            <div class="missaoCards">
-                <div id="card1">
-                    icone de planta
-                </div>
-                <div id="card2">
-                    icone coração
-                </div>
-                <div id="card3">
-                    icone planta2
-                </div>
-                <div id="card4">
-                    icone medalha
+                
+                    <div class="missaoCards">
+
+
                 </div>
             </div>
-        </div>
 
-        <div class="sessaovalores">
-            <div id="titulo">
-                <h1>Nossos Valores</h1>
-            </div>
 
-            <div class="valores">
-                <div class="valor">
+            <div class="sessaovalores">
+                <div id="titulo">
+                    <h1>Nossos Valores</h1>
+                </div>
 
-                    <div class="iconeValor">
-                        Icone planta
+                <div class="valores">
+                    <!-- <div class="valor">
+
+                        <div class="iconeValor">
+                            Icone planta
+                        </div>
+
+                        <h2 class="titulovalor">
+                            Sustentabilidade
+                        </h2>
+
+                        <p class="paraValor">Comprometidos com práticas sustentáveis e responsabilidade ambiental em
+                            toda
+                            nossa cadeia
+                            produtiva.</p>
                     </div>
+                    <div class="valor">
+                        <div class="iconeValor">
+                            Icone coração
+                        </div>
 
-                    <h2 class="titulovalor">
-                        Sustentabilidade
-                    </h2>
+                        <h2 class="titulovalor">
+                            Qualidade Premium
+                        </h2>
 
-                    <p class="paraValor">Comprometidos com práticas sustentáveis e responsabilidade ambiental em toda
-                        nossa cadeia
-                        produtiva.</p>
-                </div>
-                <div class="valor">
-                    <div class="iconeValor">
-                        Icone coração
+                        <p class="paraValor">
+                            Selecionamos cuidadosamente cada produto para garantir frescor e qualidade superior em sua
+                            mesa.
+                        </p>
                     </div>
+                    <div class="valor">
+                        <div class="iconeValor">
+                            icone planta2
+                        </div>
 
-                    <h2 class="titulovalor">
-                        Qualidade Premium
-                    </h2>
+                        <h2 class="titulovalor">
+                            Origem confiavel
+                        </h2>
 
-                    <p class="paraValor">
-                        Selecionamos cuidadosamente cada produto para garantir frescor e qualidade superior em sua mesa.
-                    </p>
+                        <p class="paraValor">
+                            Trabalhamos diretamente com produtores locais, garantindo procedência e apoiando a
+                            agricultura
+                            familiar.
+                        </p>
+                    </div> -->
                 </div>
-                <div class="valor">
-                    <div class="iconeValor">
-                        icone planta2
+
+                <div class="historia">
+                    <div id="icon">
+                        <img src="./imagens/pergaminhoIcon.png">
                     </div>
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ullam distinctio alias quisquam aperiam
+                        veniam natus dicta officia amet nesciunt? Totam voluptas eaque culpa at error, vitae incidunt
+                        atque?
+                        Temporibus, cumque!</p>
 
-                    <h2 class="titulovalor">
-                        Origem confiavel
-                    </h2>
-
-                    <p class="paraValor">
-                        Trabalhamos diretamente com produtores locais, garantindo procedência e apoiando a agricultura
-                        familiar.
-                    </p>
                 </div>
-            </div>
-
-            <div class="historia">
-                <div id="icon">
-                    <img src="./imagens/pergaminhoIcon.png">
-                </div>
-                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ullam distinctio alias quisquam aperiam
-                    veniam natus dicta officia amet nesciunt? Totam voluptas eaque culpa at error, vitae incidunt atque?
-                    Temporibus, cumque!</p>
 
             </div>
 
-        </div>
-
-        <footer>
-            <button>Conheça Nossos Produtos</button>
-            <p>&copy; Cuidamos da sua privacidade - Privacidade - Condições</p>
-        </footer>
+            <footer>
+                <button>Conheça Nossos Produtos</button>
+                <p>&copy; Cuidamos da sua privacidade - Privacidade - Condições</p>
+            </footer>
 
 
 
@@ -122,24 +119,22 @@
 
 
 
-        <script src="./JavaScript/paginasobre.js"></script>
+            <script src="./JavaScript/paginasobre.js"></script>
 
-        <script>
-            const navBar = document.querySelector(".nav-bar");
+            <script>
+                const navBar = document.querySelector(".nav-bar");
 
-            fetch("./components/nav-bar.html")
-                .then(resp => {
-                    return resp.text();
-                })
-                .then(arq => {
-                    navBar.innerHTML = arq;
+                fetch("./components/nav-bar.html")
+                    .then(resp => {
+                        return resp.text();
+                    })
+                    .then(arq => {
+                        navBar.innerHTML = arq;
 
-                })</script>
+                    })</script>
 
 
 
 </body>
 
 </html>
-
-
