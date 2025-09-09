@@ -66,7 +66,7 @@ let quantidade = 0;
 function addCarrinho(produtoIndex) {
     const produto = produtosJSON[produtoIndex];
 
-    document.getElementById('test').innerHTML =
+    document.getElementById('comprar').innerHTML =
         `<div class='produtoPop' id="produtoPop">
         <img src="imagens/${produto.imagem}">
         <h1>${produto.nome}</h1>
