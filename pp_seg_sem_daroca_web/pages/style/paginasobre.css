@@ -1,27 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Atma:wght@300;400;500;600;700&family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Freckle+Face&family=Unkempt:wght@400;700&display=swap');
 
-:root {
-    --color-primary: #E0832C;
-    --color-secundary: #628C84;
-    --color-ternary: #013C31;
-    --color-four: #a09c9c;
-    --color-default: #ffffff;
-    --color-dark: #000000;
-    --color-header: #2e593c;
-    --color-success: #5ACE77;
-    --color-warning: #E0A800;
-    --color-error: #DC3545;
-    --color-info: #17A2B8;
 
-}
+@import url('../components/palletOfColors.css');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
 
 * {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
-    font-family: 'inter', sans-serif;
+    font-family: "Montserrat", sans-serif;
 
+}
+
+p{
+    font-family: 'Arial', sans-serif;
 }
 
 body {
@@ -35,7 +29,7 @@ header {
     /*fa6c2f, fc8d26*/
     padding: 5px;
     box-shadow: 0 0.15px 10px #000;
-    font-family: 'inter', sans-serif;
+    font-family: "Montserrat", sans-serif;
 }
 
 #header {
@@ -44,6 +38,12 @@ header {
     font-size: 34px;
     text-align: center;
     color: #fff;
+}
+
+h1{
+    font-size: 50px;
+    font-weight: bold;
+    margin-bottom: 10px;
 }
 
 #sobre {
@@ -163,6 +163,7 @@ header {
     color: var(--color-default);
     text-align: center;
     padding: 14px;
+    padding-top: 80px;
 
 }
 

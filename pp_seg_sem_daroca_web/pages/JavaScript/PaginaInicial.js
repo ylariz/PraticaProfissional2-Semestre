@@ -1,55 +1,44 @@
-const menuCategoria = [
-    {
-
-        "nome": "Legumes",
-        "imagem2": "batata.png"
-    },
-
-    {
-
-        "nome": "Frutas",
-        "imagem2": "abacatee.png"
-    },
-
-    {
-
-        "nome": "Ortaliças",
-        "imagem2": "cenoura.png"
-    }
-
-];
 
 const produtosJSON = [
-    {
-        "id": "1",
-        "nome": "Banana", "imagem": "banana.jpg", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1
-    },
-    {
-        "id": "2",
-        "nome": "Maça Fuji", "imagem": "maca.jpg", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1
-    },
-    {
-        "id": "3",
-        "nome": "Alface Crespa", "imagem": "alface.png", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3
-    },
-    {
-        "id": "4",
-        "nome": "Agrião", "imagem": "agriao.png", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3
-    },
-    {
-        "id": "5",
-        "nome": "Alface", "imagem": "alfacecrespa.png", "valor": 7, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3
-    }
+    { "id": "1",  "nome": "Banana",          "imagem": "../imagens/produtos/banana.jpg",       "valor": 7,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "2",  "nome": "Maçã Fuji",       "imagem": "../imagens/produtos/maca.jpg",         "valor": 7,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "3",  "nome": "Alface Crespa",   "imagem": "../imagens/produtos/alface.jpg",       "valor": 5,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "4",  "nome": "Agrião",          "imagem": "../imagens/produtos/agriao.jpg",       "valor": 4,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "5",  "nome": "Alface Lisa",     "imagem": "../imagens/produtos/alfacecrespa.jpg", "valor": 5,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "6",  "nome": "Laranja Pera",    "imagem": "../imagens/produtos/laranja.jpg",      "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "7",  "nome": "Morango",         "imagem": "../imagens/produtos/morango.jpg",      "valor": 10, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "8",  "nome": "Uva Thompson",    "imagem": "../imagens/produtos/uva.jpg",          "valor": 12, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "9",  "nome": "Pera Williams",   "imagem": "../imagens/produtos/pera.jpg",         "valor": 8,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "10", "nome": "Abacaxi Pérola",  "imagem": "../imagens/produtos/abacaxi.jpg",      "valor": 9,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "11", "nome": "Cenoura",         "imagem": "../imagens/produtos/cenoura.jpg",      "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "12", "nome": "Beterraba",       "imagem": "../imagens/produtos/beterraba.jpg",    "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "13", "nome": "Tomate Italiano", "imagem": "../imagens/produtos/tomate.jpg",       "valor": 7,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "14", "nome": "Cebola Roxa",     "imagem": "../imagens/produtos/cebola.jpg",       "valor": 5,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "15", "nome": "Batata Doce",     "imagem": "../imagens/produtos/batatadoce.jpg",   "valor": 7,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "16", "nome": "Melancia",        "imagem": "../imagens/produtos/melancia.jpg",     "valor": 15, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "17", "nome": "Mamão Papaya",    "imagem": "../imagens/produtos/mamao.jpg",        "valor": 9,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "18", "nome": "Kiwi",            "imagem": "../imagens/produtos/kiwi.jpg",         "valor": 14, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "19", "nome": "Couve",           "imagem": "../imagens/produtos/couve.jpg",        "valor": 5,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "20", "nome": "Espinafre",       "imagem": "../imagens/produtos/espinafre.jpg",    "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "21", "nome": "Brócolis Ninja",  "imagem": "../imagens/produtos/brocolis.jpg",     "valor": 11, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "22", "nome": "Repolho Roxo",    "imagem": "../imagens/produtos/repolho.jpg",      "valor": 7,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "23", "nome": "Pepino Japonês",  "imagem": "../imagens/produtos/pepino.jpg",       "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "24", "nome": "Abobrinha",       "imagem": "../imagens/produtos/abobrinha.jpg",    "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "25", "nome": "Abacate",         "imagem": "../imagens/produtos/abacate.jpg",      "valor": 12, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 }
 ];
 
+
 let resultado = "";
-let categorias = "";
+// let categorias = "";
 
 for (let i = 0; i < produtosJSON.length; i++) {
     const produto = produtosJSON[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  
 
+    grow = 0;
+    if(i%3===0 && i!==0){grow=1}else{grow=0}
+
     resultado += `
-        <div onclick='addCarrinho(${i});' class="cardprodutos" id='${i}produtoteste'>
+        <div onclick='addCarrinho(${i});' class="cardprodutos" id='${i}produtoteste' style='flex-grow: ${grow}'>
             <img src="imagens/${produto.imagem}">
             <div class="info-produto">
                 <h3>${produto.nome}</h3>
@@ -62,27 +51,28 @@ for (let i = 0; i < produtosJSON.length; i++) {
     `;
 }
 
-let quantidade = 0;
+let quantidade = 1;
 function addCarrinho(produtoIndex) {
     const produto = produtosJSON[produtoIndex];
+    quantidade = 1;
 
     document.getElementById('comprar').innerHTML =
         `<div class='produtoPop' id="produtoPop">
-        <img src="imagens/${produto.imagem}">
-        <h1>${produto.nome}</h1>
-        <h1 id="produtoValor">R$ ${produto.valor}</h1>
-        <div class="qtdProduto">
-       <button onclick="substrair(${produtoIndex});"  class='qtdbotao' id='vermelho'>-</button> 
-        <h1 id='qtdnum'>${quantidade}</h1>
-        <button onclick="adicionar(${produtoIndex});" class='qtdbotao'>+</i></button>
-        </div>
-        <div id="Voltar">
+            <img src="imagens/${produto.imagem}">
+            <h1 id="produtoNome">${produto.nome}</h1>
+            <h1 id="produtoValor">R$ ${produto.valor}</h1>
+            <div class="qtdProduto">
+                <button onclick="substrair(${produtoIndex});"  class='qtdbotao' id='vermelho'>-</button> 
+                <h1 id='qtdnum'>${quantidade}</h1>
+                <button onclick="adicionar(${produtoIndex});" class='qtdbotao' id='verde'>+</i></button>
+            </div>
+            <div id="Voltar">
 
-        <button onclick="voltar();" id='btn-voltar'>Voltar</button>
-        <button onclick="addCarrinho(${produtoIndex});" id='addCarrinho'> Adicionar ao Cesto</button>
-    </div>
-    </div>
-    `;
+            <button onclick="voltar();" id='btn-voltar'>Voltar</button>
+            <button onclick="sandToCarrinho(${produtoIndex}, ${quantidade});" id='addCarrinho'>Adicionar ao Cesto</button>
+        </div>
+        </div>
+        `;
 }
 
 function adicionar(produtoIndex) {
@@ -100,6 +90,7 @@ function substrair(produtoIndex) {
 }
 
 function voltar() {
+    quantidade = 1;
     document.getElementById('produtoPop').remove();
 }
 
@@ -112,25 +103,27 @@ function incrementarValor(produtoIndex) {
 
 document.querySelector('.produtos').innerHTML = resultado;
 
-for (var i = 0; i < menuCategoria.length; i++) {
-    var produto2 = menuCategoria[i];
 
-    categorias += `<div class="cardsCategorias">
-        <h1>${produto2.nome}</h1>
-        <p></p>
-        <img src="imagens/${produto2.imagem2}">      
-        </div>`
+
+let carrinho = [];
+
+function sandToCarrinho(produtoIndex, quantidade) {
+    const produto = produtosJSON[produtoIndex];
+
+    const produtoNoCarrinho = {
+        ...produto,
+        quantidade: quantidade
+    };
+    carrinho.push(produtoNoCarrinho);
+    console.log(carrinho);
+    voltar();
+    quantidade = 1;
+
 }
 
-//BOTA UTILIZAR DPS
-// <div id="botao">
-//     <button>Comprar</button>
-// </div>
-document.querySelector('.menuCategoria').innerHTML = categorias;
 
+const navBar = document.getElementById("fetchNavBar");
 
-
-const navBar = document.getElementById("navBar");
 fetch("./components/nav-bar.html")
     .then(resp => {
         return resp.text();
@@ -139,3 +132,49 @@ fetch("./components/nav-bar.html")
         navBar.innerHTML = arq;
 
     })
+
+navBar.style.position = "sticky";
+navBar.style.top = "0";
+navBar.style.zIndex = "1000";
+
+
+
+// const menuCategoria = [
+//     {
+
+//         "nome": "Legumes",
+//         "imagem2": "batata.png"
+//     },
+
+//     {
+
+//         "nome": "Frutas",
+//         "imagem2": "abacatee.png"
+//     },
+
+//     {
+
+//         "nome": "Ortaliças",
+//         "imagem2": "cenoura.png"
+//     }
+
+// ];
+
+
+
+// for (var i = 0; i < menuCategoria.length; i++) {
+//     var produto2 = menuCategoria[i];
+
+//     categorias += `<div class="cardsCategorias">
+//         <h1>${produto2.nome}</h1>
+//         <p></p>
+//         <img src="imagens/${produto2.imagem2}">      
+//         </div>`
+// }
+
+//BOTA UTILIZAR DPS
+// <div id="botao">
+//     <button>Comprar</button>
+// </div>
+// document.querySelector('.menuCategoria').innerHTML = categorias;
+

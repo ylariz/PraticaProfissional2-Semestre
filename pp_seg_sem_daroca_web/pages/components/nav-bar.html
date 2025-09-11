@@ -24,8 +24,10 @@
     }
 
     header{
-      width: 100vw;
+      width: 100%;
       height: 50px;
+
+      padding: 0 10px;
 
       background-color: var(--color-primary);
       box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
@@ -37,15 +39,14 @@
     }
 
     .logoContainer{
-        min-width: 69px;
-        max-width: 112px;
-        height: 150%;
+        max-width: 90px;
+        max-height: 90px;
 
         padding: 10px;
 
         overflow: hidden;
         background-color: var(--color-ternary);
-        border-radius: 0 0 20px 20px;
+        border-radius: 0 0 5px 5px;
         box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
 
         display: flex;
@@ -54,9 +55,10 @@
     }
 
     .logoImg{
-      width: 100%;
-      height: auto;
+      max-width: 90%;
+      max-height: 90%;
       object-fit: contain;
+      aspect-ratio: 1/1;
     }
 
     .nav-bar{
@@ -93,7 +95,7 @@
       width: 75%;
 
       border: none;
-      border-radius: 15px;
+      border-radius: 0px;
       padding: 5px 10px;
 
       text-align: start;
@@ -102,6 +104,7 @@
       transition: .3s ease;
 
       background-color: var(--color-default);
+      border-radius: 2px;
     }
     .searchInput:focus{
       outline: none;
