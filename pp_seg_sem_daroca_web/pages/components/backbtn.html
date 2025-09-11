@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>backbtn</title>
+
+    <link rel="stylesheet" href="https://kit.fontawesome.com/6ca9c50dde.js" crossorigin="anonymous">
+
+    <style>
+        @import url('./palletOfColors.css');
+        .backbtn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--color-ternary);
+            border: none;
+            border-radius: 2px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: .3s ease-in-out;
+
+        }
+        
+        .backbtn:hover {
+            
+            scale: 1.1;
+            
+        }
+
+    </style>
+</head>
+<body>
+
+    <button class="backbtn" onclick="window.location.href='initialPage.html'">
+        <i class="fa-solid fa-arrow-left" style="color: #ffffff;"></i>
+    </button>
+</body>
+</html>

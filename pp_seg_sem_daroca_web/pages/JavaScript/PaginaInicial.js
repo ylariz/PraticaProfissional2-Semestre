@@ -137,7 +137,12 @@ navBar.style.position = "sticky";
 navBar.style.top = "0";
 navBar.style.zIndex = "1000";
 
-
+const footer = document.getElementById("footer");
+fetch('./components/footer.html')
+  .then(response => response.text())
+  .then(html => {
+    document.body.insertAdjacentHTML('beforeend', html);
+  });
 
 // const menuCategoria = [
 //     {
