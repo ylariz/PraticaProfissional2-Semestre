@@ -8,71 +8,16 @@
     font-family: "Montserrat", sans-serif;
 }
 
-.head-bar{
-    width: 100vw;
-    height: 50px;
-
-    background-color: var(--color-primary);
-    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
-
+body{
+    background-color: var(--color-default);
+    color: var(--color-dark);
+    height: 100vh;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
+    flex-direction: column;
 }
 
 
-.logoContainer{
-    min-width: 69px;
-    max-width: 112px;
-    height: 150%;
-
-    padding: 10px;
-
-    overflow: hidden;
-    background-color: var(--color-ternary);
-    border-radius: 0 0 20px 20px;
-    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.logoImg{
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-.backbtn{
-    position: relative;
-
-    top: 20px;
-    left: 10px;
-
-    width: auto;
-    height: auto;
-
-    padding: 10px 20px;
-    border-radius: 10px;
-    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
-
-    background-color: var(--color-ternary);
-
-    text-align: center;
-    align-items: start;
-    justify-content: center;
-    display: flex;
-
-    color: var(--color-default);
-    font-weight: bold;
-    font-size: 12px;
-
-    border: none;
-}
-
-.columncontainer{
+.bodyContainer{
     display: flex;
     flex-direction: row;
     gap:0;
@@ -80,6 +25,7 @@
     align-items: center;
     justify-content: space-between;
 
+    height: 100%;
 }
 
 .titleContainer{
@@ -93,7 +39,7 @@
 }
 
 .formContainer{
-    background-color: #d7d7d7;
+    background: linear-gradient(315deg, var(--color-ternary), var(--color-secundary));
     box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
 
     display: flex;
@@ -103,7 +49,7 @@
     justify-content: center;
     width: 70%;
     height: 370px;
-    border-radius: 12px;
+    border-radius: 2px;
 
     position: relative;
     right: 50px;

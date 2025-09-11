@@ -5,3 +5,11 @@ fetch('./components/backbtn.html')
   .then(html => {
     document.body.insertAdjacentHTML('beforeend', html);
   });
+
+const footer = document.getElementById('footer');
+
+fetch('./components/footer.html')
+  .then(response => response.text())
+  .then(html => {
+    footer.innerHTML = html;
+  });

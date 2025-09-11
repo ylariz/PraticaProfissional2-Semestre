@@ -1,11 +1,17 @@
 @import url('../components/palletOfColors.css');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
 body {
     background-color: var(--color-default);
-    position: relative;
-    margin: 0;
-    padding: 0;
+    display: flex;
+    flex-direction: column;
     font-family: 'Montserrat', sans-serif;
 }
 
@@ -17,6 +23,7 @@ body {
     gap: 10px;
     height: 100%;
     justify-content: center;
+
 }
 
 .corpoBemVindo {
@@ -36,6 +43,11 @@ body {
 
     box-sizing: border-box;
     font-size: 30px;
+    padding: 30px 0;
+
+    position:sticky;
+    top: 50%;
+    translate: 0 -50%;
 
 }
 
@@ -51,6 +63,12 @@ body {
 
 .textoBemVindo {
     font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+
 }.textoBemVindo h1 {
     padding: 0;
     font-size: 40px;
@@ -68,7 +86,7 @@ body {
 
 #daroca {
     font-family: "Inspiration", cursive;
-    color: #FF560D;
+    color: var(--color-primary);
     font-size: 110px;
     font-style: normal;
     font-weight: 400;
@@ -79,18 +97,21 @@ body {
 
 
 .corpoFormulario {
-    border-radius: 0px;
+    border-radius: 2px;
     margin: 20px 0;
     margin-right: 10px;
-    background-color: var(--color-secundary);
+    background: linear-gradient(315deg, var(--color-ternary), var(--color-secundary));
 
     flex: 1 0 500px;
+    gap: 10px;
 
     display: flex;
     flex-direction: column;
     color: white;
     box-shadow: 0 5px 3px rgba(0, 0, 0, 0.2);
+    align-items: center;
 
+    padding: 30px 0;
 
 }
 
@@ -101,18 +122,23 @@ body {
 }
 
 .corpoFormulario input {
-    border-radius: 10px;
-    border: solid 1px rgb(119, 119, 119);
+    border-radius: 2px;
+    border: none;
     width: 95%;
-    padding: 5px;
+    height: 30px;
+    padding: 0 10px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 
+}.corpoFormulario input:focus {
+    outline: none;
+    box-shadow: 0 0 5px var(--color-ternary);
 }
 
-.formularioInformacoesPessoais {
+.formularioInformacoesPessoais, .formularioInformacoesdeAcesso {
     display: flex;
     flex-direction: column;
-    margin: 20px;
+    margin: 0px;
+    width: 90%;
 }
 
 .formularioInformacoesPessoais label {
@@ -127,17 +153,12 @@ body {
 .inputNome,
 .inputData,
 .inputCPF,
-.inputCelular {
-    margin: 10px;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.formularioInformacoesdeAcesso {
+.inputCelular,
+input-box {
     display: flex;
     flex-direction: column;
-    margin: 20px;
-    margin-top: 1px;
+    gap:10px;
+    margin: 10px 0px;
 }
 
 .formularioInformacoesdeAcesso h2 {
@@ -158,9 +179,9 @@ body {
 .fazerLogin hr {
     border: 0;
     height: 1px;
-    background: #013C31;
+    background: var(--color-ternary);
 
-    width: 80%;
+    width: 100%;
 
 
 }
@@ -172,11 +193,13 @@ body {
 }
 
 .fazerLogin a {
-    color: rgb(145, 82, 0);
+    color: var(--color-primary);
+    transition: .3s ease-in-out;
 }
 
 .fazerLogin a:hover {
-    color: #faaf23;
+    color: var(--color-yellow);
+    font-size: calc(1em + 1px);
 }
 
 .formularioBotao {
@@ -187,25 +210,16 @@ body {
 
 .formularioBotao button {
     padding: 10px 100px;
-    border-radius: 10px;
+    border-radius: 2px;
     border: 0px;
     font-size: 30px;
-    background-color: #013C31;
-    color: white;
+    background-color: var(--color-ternary);
+    color: var(--color-default);
     box-shadow: 5px 5px 3px rgba(0, 0, 0, 0.2);
     cursor: pointer;
 }
 
 .formularioBotao button:hover {
-    background-color: #00241d;
+    background-color: var(--color-ternary-dark);
 }
 
-footer a {
-    text-decoration: none;
-    color: #bbbbbb;
-}
-
-footer {
-    color: #bbbbbb;
-    padding: 0 20px;
-}

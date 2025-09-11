@@ -131,7 +131,7 @@ fetch("./components/nav-bar.html")
     .then(arq => {
         navBar.innerHTML = arq;
 
-    })
+    });
 
 navBar.style.position = "sticky";
 navBar.style.top = "0";
