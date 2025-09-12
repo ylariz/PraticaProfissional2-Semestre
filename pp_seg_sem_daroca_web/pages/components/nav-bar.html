@@ -62,7 +62,7 @@
     }
 
     .nav-bar{
-      width: 50%;
+      flex: 1 0 30%;
       height: 100%;
 
       display: flex;
@@ -82,7 +82,7 @@
     }
 
     .searchInputContainer{
-      width: 100%;
+      flex:1 0 40%;
       height: 100%;
 
       display: flex;
@@ -92,7 +92,7 @@
     }
 
     .searchInput{
-      width: 75%;
+      flex:1 1 75%;
 
       border: none;
       border-radius: 0px;
@@ -120,15 +120,15 @@
     }
 
     .clientContainer{
-      width: 20%;
+      flex: 1 2 10%;
       height: 100%;
 
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: flex-end;
+      gap: 20px;
 
-      padding: 0 30px;
+      padding: 0 30px; 
     }
 
   </style>
@@ -152,7 +152,7 @@
 
     <div class="clientContainer">
       <i class="fa-solid fa-user headIcons" onclick="window.location.href='./registerPage.html'"></i>
-      <i class="fa-solid fa-basket-shopping headIcons" onclick="window.location.href='./shoppingBasketPage.html'"></i>
+      <i class="fa-solid fa-basket-shopping headIcons" id="basketIcon" onclick="window.location.href='./shoppingBasketPage.html'"></i>
     </div>
   </header>
 </body>

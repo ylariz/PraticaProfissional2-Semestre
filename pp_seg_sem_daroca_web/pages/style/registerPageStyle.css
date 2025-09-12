@@ -100,7 +100,7 @@ body {
     border-radius: 2px;
     margin: 20px 0;
     margin-right: 10px;
-    background: linear-gradient(315deg, var(--color-ternary), var(--color-secundary));
+    background-color: var(--color-secundary);
 
     flex: 1 0 500px;
     gap: 10px;
@@ -154,7 +154,7 @@ body {
 .inputData,
 .inputCPF,
 .inputCelular,
-input-box {
+.input-box {
     display: flex;
     flex-direction: column;
     gap:10px;
@@ -190,15 +190,15 @@ input-box {
     text-align: center;
     color: #00241d;
     font-weight: bold;
+    font-size: 1em;
 }
 
 .fazerLogin a {
-    color: var(--color-primary);
+    color: var(--color-yellow);
     transition: .3s ease-in-out;
 }
 
 .fazerLogin a:hover {
-    color: var(--color-yellow);
     font-size: calc(1em + 1px);
 }
 
@@ -212,7 +212,8 @@ input-box {
     padding: 10px 100px;
     border-radius: 2px;
     border: 0px;
-    font-size: 30px;
+    font-size: 1em;
+    font-weight: bold;
     background-color: var(--color-ternary);
     color: var(--color-default);
     box-shadow: 5px 5px 3px rgba(0, 0, 0, 0.2);

@@ -1,30 +1,29 @@
-
-const produtosJSON = [
-    { "id": "1",  "nome": "Banana",          "imagem": "../imagens/produtos/banana.jpg",       "valor": 7,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "2",  "nome": "Maçã Fuji",       "imagem": "../imagens/produtos/maca.jpg",         "valor": 7,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "3",  "nome": "Alface Crespa",   "imagem": "../imagens/produtos/alface.jpg",       "valor": 5,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "4",  "nome": "Agrião",          "imagem": "../imagens/produtos/agriao.jpg",       "valor": 4,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "5",  "nome": "Alface Lisa",     "imagem": "../imagens/produtos/alfacecrespa.jpg", "valor": 5,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "6",  "nome": "Laranja Pera",    "imagem": "../imagens/produtos/laranja.jpg",      "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "7",  "nome": "Morango",         "imagem": "../imagens/produtos/morango.jpg",      "valor": 10, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "8",  "nome": "Uva Thompson",    "imagem": "../imagens/produtos/uva.jpg",          "valor": 12, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "9",  "nome": "Pera Williams",   "imagem": "../imagens/produtos/pera.jpg",         "valor": 8,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "10", "nome": "Abacaxi Pérola",  "imagem": "../imagens/produtos/abacaxi.jpg",      "valor": 9,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "11", "nome": "Cenoura",         "imagem": "../imagens/produtos/cenoura.jpg",      "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "12", "nome": "Beterraba",       "imagem": "../imagens/produtos/beterraba.jpg",    "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "13", "nome": "Tomate Italiano", "imagem": "../imagens/produtos/tomate.jpg",       "valor": 7,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "14", "nome": "Cebola Roxa",     "imagem": "../imagens/produtos/cebola.jpg",       "valor": 5,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "15", "nome": "Batata Doce",     "imagem": "../imagens/produtos/batatadoce.jpg",   "valor": 7,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "16", "nome": "Melancia",        "imagem": "../imagens/produtos/melancia.jpg",     "valor": 15, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "17", "nome": "Mamão Papaya",    "imagem": "../imagens/produtos/mamao.jpg",        "valor": 9,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "18", "nome": "Kiwi",            "imagem": "../imagens/produtos/kiwi.jpg",         "valor": 14, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "19", "nome": "Couve",           "imagem": "../imagens/produtos/couve.jpg",        "valor": 5,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "20", "nome": "Espinafre",       "imagem": "../imagens/produtos/espinafre.jpg",    "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "21", "nome": "Brócolis Ninja",  "imagem": "../imagens/produtos/brocolis.jpg",     "valor": 11, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "22", "nome": "Repolho Roxo",    "imagem": "../imagens/produtos/repolho.jpg",      "valor": 7,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "23", "nome": "Pepino Japonês",  "imagem": "../imagens/produtos/pepino.jpg",       "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "24", "nome": "Abobrinha",       "imagem": "../imagens/produtos/abobrinha.jpg",    "valor": 6,  "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "25", "nome": "Abacate",         "imagem": "../imagens/produtos/abacate.jpg",      "valor": 12, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 }
+const produtosJSON = JSON.parse( localStorage.getItem("produtosJSON")) || [
+    { "id": "1",  "nome": "Banana",          "imagem": "../imagens/produtos/banana.jpg",       "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "2",  "nome": "Maçã Fuji",       "imagem": "../imagens/produtos/maca.jpg",         "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "3",  "nome": "Alface Crespa",   "imagem": "../imagens/produtos/alface.jpg",       "valor": 5,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "4",  "nome": "Agrião",          "imagem": "../imagens/produtos/agriao.jpg",       "valor": 4,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "5",  "nome": "Alface Lisa",     "imagem": "../imagens/produtos/alfacecrespa.jpg", "valor": 5,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "6",  "nome": "Laranja Pera",    "imagem": "../imagens/produtos/laranja.jpg",      "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "7",  "nome": "Morango",         "imagem": "../imagens/produtos/morango.jpg",      "valor": 10, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "8",  "nome": "Uva Thompson",    "imagem": "../imagens/produtos/uva.jpg",          "valor": 12, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "9",  "nome": "Pera Williams",   "imagem": "../imagens/produtos/pera.jpg",         "valor": 8,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "10", "nome": "Abacaxi Pérola",  "imagem": "../imagens/produtos/abacaxi.jpg",      "valor": 9,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "11", "nome": "Cenoura",         "imagem": "../imagens/produtos/cenoura.jpg",      "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "12", "nome": "Beterraba",       "imagem": "../imagens/produtos/beterraba.jpg",    "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "13", "nome": "Tomate Italiano", "imagem": "../imagens/produtos/tomate.jpg",       "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "14", "nome": "Cebola Roxa",     "imagem": "../imagens/produtos/cebola.jpg",       "valor": 5,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "15", "nome": "Batata Doce",     "imagem": "../imagens/produtos/batatadoce.jpg",   "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "16", "nome": "Melancia",        "imagem": "../imagens/produtos/melancia.jpg",     "valor": 15, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "17", "nome": "Mamão Papaya",    "imagem": "../imagens/produtos/mamao.jpg",        "valor": 9,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "18", "nome": "Kiwi",            "imagem": "../imagens/produtos/kiwi.jpg",         "valor": 14, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
+    { "id": "19", "nome": "Couve",           "imagem": "../imagens/produtos/couve.jpg",        "valor": 5,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "20", "nome": "Espinafre",       "imagem": "../imagens/produtos/espinafre.jpg",    "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "21", "nome": "Brócolis Ninja",  "imagem": "../imagens/produtos/brocolis.jpg",     "valor": 11, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "22", "nome": "Repolho Roxo",    "imagem": "../imagens/produtos/repolho.jpg",      "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
+    { "id": "23", "nome": "Pepino Japonês",  "imagem": "../imagens/produtos/pepino.jpg",       "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "24", "nome": "Abobrinha",       "imagem": "../imagens/produtos/abobrinha.jpg",    "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
+    { "id": "25", "nome": "Abacate",         "imagem": "../imagens/produtos/abacate.jpg",      "valor": 12, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 }
 ];
 
 
@@ -76,13 +75,15 @@ function addCarrinho(produtoIndex) {
 }
 
 function adicionar(produtoIndex) {
-    quantidade += 1;
+    if(quantidade < 300){
+        quantidade += 1;
+    }
     document.getElementById('qtdnum').innerText = quantidade;
     incrementarValor(produtoIndex);
 }
 
 function substrair(produtoIndex) {
-    if (quantidade > 0) {
+    if (quantidade > 1) {
         quantidade -= 1;
     }
     document.getElementById('qtdnum').innerText = quantidade;
@@ -96,6 +97,7 @@ function voltar() {
 
 function incrementarValor(produtoIndex) {
     const produto = produtosJSON[produtoIndex];
+    produto.quantidade = quantidade;
     document.getElementById('produtoValor').innerText = "R$" +produto.valor * quantidade;
 
 }
@@ -105,20 +107,32 @@ document.querySelector('.produtos').innerHTML = resultado;
 
 
 
-let carrinho = [];
 
-function sandToCarrinho(produtoIndex, quantidade) {
+let produtosCarrinho = JSON.parse(localStorage.getItem("produtosCarrinho")) || [];
+
+function sandToCarrinho(produtoIndex) {
     const produto = produtosJSON[produtoIndex];
 
-    const produtoNoCarrinho = {
-        ...produto,
-        quantidade: quantidade
-    };
-    carrinho.push(produtoNoCarrinho);
-    console.log(carrinho);
+    // Verifica se já existe no carrinho
+    const existente = produtosCarrinho.find(item => item.id === produto.id);
+    if (existente) {
+        if(existente.quantidade<1){
+            alert("nenhum produto adicionado");
+            quantidade = 1;
+            voltar();
+            return;
+        }
+    } else {
+        const produtoNoCarrinho = {
+            ...produto,
+            quantidade: quantidade            
+        };
+        produtosCarrinho.push(produtoNoCarrinho);
+    }
+
+    localStorage.setItem("produtosCarrinho", JSON.stringify(produtosCarrinho));
     voltar();
     quantidade = 1;
-
 }
 
 

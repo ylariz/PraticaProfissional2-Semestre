@@ -9,26 +9,7 @@
 </head>
 <body>
     <!-- Barra de menu no cabeçalho -->
-
     <div id="nav-bar"></div>
-
-    <!-- <nav class="barnavigation">
-        <div class="logo">
-            <img src="./imagens/LogoArrumada.png" alt="DaRoça" class="logoImage">
-        </div>
-        <div class="ShoppingBasketIcon">
-            <div class="backgroundShoppingBasket">
-                <i class="fa-solid fa-basket-shopping" style="color: #ffffff; font-size: 50px;"></i>
-            </div>
-        </div>
-        <div class="PerfilIcon">
-            <i class="fa-solid fa-user" style="color: #ffffff; font-size: 35px;"></i>
-
-        </div>
-    </nav> -->
-
-    
-    <button class="backbtn"><i class="fa-solid fa-arrow-left" style="color: #ffffff;"></i></button>
     
 
     <div class="contentOfPage">
@@ -36,20 +17,11 @@
         <img src="./imagens/cestoVazio.png" alt="Cesto Vazio" class="body_contentOfPage_image_emptyBasketImage">
     </div>
 
+    <!-- Rodapé -->
+    <div id="footer"></div>
     
+    <script src="./JavaScript/shoppingBasketPage.js"></script>
 </body>
 
 
-<script>
-    let navBar = document.getElementById("nav-bar");
-
-    fetch("./components/nav-bar.html")
-        .then(resp => {
-            return resp.text();
-        })
-        .then(arq => {
-            navBar.innerHTML = arq;
-
-        })
-</script>
 </html>

@@ -1,23 +1,13 @@
-:root{
-    --color-primary: #E0832C;
-    --color-secundary: #628C84;
-    --color-ternary: #013C31;
+@import url('../components/palletOfColors.css');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
-    --color-default: #ffffff;
-    --color-dark: #000000;
-
-    --color-success: #5ACE77;
-    --color-warning: #E0A800;
-    --color-error: #DC3545;
-    --color-info: #17A2B8;
-        
-}
 
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Montserrat", sans-serif;
+
     text-decoration: none;
     list-style: none;
     border: none;
@@ -28,127 +18,92 @@
 
 body{
     background-color: var(--color-default);
-}
-
-.barnavigation{
-    width: 100%;
-    max-height: 50px;
-
     display: flex;
-    justify-content:space-around;
-    align-items: start;
-    text-align: center;
-
-    gap: 20px;
-
-    background-color: var(--color-primary);
-    padding: 0;
-    box-shadow: 0 0.15px 10px #000;
+    flex-direction: column;
 }
 
-.logo {
-    padding: 0px 10px;
-    height: 90px;
-
-    background-color: var(--color-ternary);
-    border-radius: 0 0 20px 20px;
-    box-shadow: 0 0.15px 10px #000;
-
-}
-.logoImage{
-    width: 70px;
-    height: 90px;
-    object-fit:contain;
-}
-
-.ShoppingBasketIcon{
-    width: 100%;
-    height: 50px;
-
-    background-color: var(--color-primary);
-
-
-    text-align: center;
-    align-items: start;
-    justify-content: center;
-    display: flex;
-
-}
-
-.backgroundShoppingBasket{
-    background-color: var(--color-ternary);
-    padding: 20px;
-    border-radius: 0 0 20px 20px;
-    box-shadow: 0 0.15px 10px #000;
-
-    height: 90px;
-    
-}
-
-.PerfilIcon{
-    width: 9.5%;
-    height: 50px;
-    position: relative;
-    right: 0px;
-
-    text-align: center;
-    align-content: center;
-    
-}
-
-
-.backbtn{
-    position: relative;
-
-    top: 60px;
-    left: 20px;
-
-    width: auto;
-    height: auto;
-
-    padding: 10px 20px;
-    border-radius: 10px;
-    box-shadow: 0 0.15px 10px #000;
-
-    background-color: var(--color-ternary);
-
-    text-align: center;
-    align-items: start;
-    justify-content: center;
-    display: flex;
-
-    color: var(--color-default);
-    font-weight: bold;
-    font-size: 12px;
+#nav-bar{
+    z-index: 10;
 }
 
 .contentOfPage{
-    width: 100%;
-    height: auto;
+
+    background-color: var(--color-default);
+    margin: 50px 0;
 
     display: flex;
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
     text-align: center;
 
     gap: 20px;
 
-    padding: 50px 20px 20px 20px;
+    min-height: calc(100vh - 50px - 60px);
 }
 
 .contentOfPageTitle{
-    color: #0000008b;
+    color: var(--color-four);
+    font-size: 2rem;
+    margin: 50px;
 }
 
-.footer{
-    background-color: var(--color-secundary);
-    width: 100%;
-    height: 60px;
+
+.productline{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    text-align: center;
+    width: 80%;
+
+    padding: 10px;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+
+}
+
+.productImage{
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
     
-    align-content: center;
+    
+}
+
+.productDetails{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
     text-align: center;
 
-    position: fixed;
-    bottom: 0;
+    gap: 20px;
+
+    padding: 10px;
+
+    width: 100%;
+    color: var(--color-dark);   
+}
+
+.productDescription{
+    color: var(--color-dark);
+}
+.productName{
+    font-weight: bold;
+    color: var(--color-dark);
+}
+
+.productPrice{
+    font-weight: bold;
+    font-size: 20px;
+    color: var(--color-dark);
+}
+.removeButton{
+    background-color: var(--color-secondary);
+    color: var(--color-default);
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }

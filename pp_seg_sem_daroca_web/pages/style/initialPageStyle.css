@@ -22,6 +22,10 @@ body {
     display: flex;
     justify-content: center;
     background-color: #fff;
+    height: 50vh;
+}#cesta img{
+    height: 100%;
+    object-fit: contain;
 }
 
 .secction{
@@ -89,6 +93,9 @@ body {
     color: var(--color-four);
     width: 80%;
     font-size: 12px;
+}
+.preco-container{
+    color: var(--color-dark);
 }
 
 
@@ -228,6 +235,7 @@ font-size: 30px
     margin-bottom: 0;
 
     width: 100%;
+    height: 100vh;
 
     display: flex;
     flex-direction: column;
@@ -250,12 +258,14 @@ font-size: 30px
 
 .centrosDistribuicao .cardsCentros{
     width: 100%;
+    max-height: 70vh;
     
     border-radius: 2px;
 
-    padding: 3px;
+    padding: 0px;
 
     display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
@@ -265,22 +275,28 @@ font-size: 30px
 }
 
 .centrosDistribuicao .cardsCentros img {
-    width: 100%;
-    height: 300px;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: cover;
     aspect-ratio: 1/1;
+    border-radius: 2px;
 }
 
 .cardsCentros .cardCentro{
-    flex: 1 0 400px;
+    flex: 0 0 500px;
+
     background-color: var(--color-secundary);
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 2px;
+
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 3px;
-    justify-content: center;
+    justify-content: start;
     align-items: center;
     text-align: center;
+
+    height: 40%;
 }
 
 .cardCentro .description{
@@ -288,19 +304,3 @@ font-size: 30px
     color: #fff;
     font-size: 14px;
 }
-
-
-/* footer {
-    background-color: var(--color-secundary);
-    color: #fff;
-    padding: 25px;
-    text-align: center;
-    margin-top: 0px;
-
-}
-
-footer p {
-    margin: 0;
-    font-size: 14px;
-} */
-
