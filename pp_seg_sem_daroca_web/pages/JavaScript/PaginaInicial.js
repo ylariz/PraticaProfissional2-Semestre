@@ -1,3 +1,5 @@
+
+
 const produtosJSON = JSON.parse( localStorage.getItem("produtosJSON")) || [
     { "id": "1",  "nome": "Banana",          "imagem": "../imagens/produtos/banana.jpg",       "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
     { "id": "2",  "nome": "Maçã Fuji",       "imagem": "../imagens/produtos/maca.jpg",         "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
@@ -28,16 +30,18 @@ const produtosJSON = JSON.parse( localStorage.getItem("produtosJSON")) || [
 
 
 let resultado = "";
-// let categorias = "";
+ let categorias = "";
 
-for (let i = 0; i < produtosJSON.length; i++) {
-    const produto = produtosJSON[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  
-
-    grow = 0;
-    if(i%3===0 && i!==0){grow=1}else{grow=0}
+function renderizaProdutos(lista){
+    let resultado = "";
+    for (let i = 0; i < lista.length; i++) {
+    const produto = lista[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  
+//for (let i = 0; i < produtosJSON.length; i++) {
+   // const produto = produtosJSON[i];
+    let grow = (i % 3 === 0 && i !== 0) ? 1 : 0;
 
     resultado += `
-        <div onclick='addCarrinho(${i});' class="cardprodutos" id='${i}produtoteste' style='flex-grow: ${grow}'>
+        <div onclick='addCarrinho("${produto.id}");' class="cardprodutos" id='${produto.id}produtoteste' style='flex-grow: ${grow}'>
             <img src="imagens/${produto.imagem}">
             <div class="info-produto">
                 <h3>${produto.nome}</h3>
@@ -48,10 +52,36 @@ for (let i = 0; i < produtosJSON.length; i++) {
             </div>
         </div>
     `;
+       
+}
+document.getElementById('container-produto').innerHTML = resultado;
+
+}
+renderizaProdutos(produtosJSON)
+function filtroCategoria(categoriaId){
+    const filtrados = produtosJSON.filter(p => p.categoria ===categoriaId);
+   renderizaProdutos(filtrados);
 }
 
+var menuItem = document.querySelectorAll('.opcao')
+function selecionar(){
+    menuItem.forEach((item)=>
+    item.classList.remove('ativo')
+    )
+    this.classList.add('ativo')
+}
+
+menuItem.forEach((item)=>
+    item.addEventListener('click', selecionar)
+)
+
+
+
+
 let quantidade = 1;
-function addCarrinho(produtoIndex) {
+function addCarrinho(produtoId) {
+    
+      const produtoIndex = produtosJSON.findIndex(p => p.id === produtoId); //pra achar a posicao correta do produto na array origina
     const produto = produtosJSON[produtoIndex];
     quantidade = 1;
 
@@ -72,6 +102,7 @@ function addCarrinho(produtoIndex) {
         </div>
         </div>
         `;
+       
 }
 
 function adicionar(produtoIndex) {
@@ -197,3 +228,4 @@ fetch('./components/footer.html')
 // </div>
 // document.querySelector('.menuCategoria').innerHTML = categorias;
 
+renderizaProdutos(produtosJSON);

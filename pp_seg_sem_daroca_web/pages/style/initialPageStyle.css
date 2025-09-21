@@ -33,11 +33,13 @@ body {
     justify-content: flex-start;
     align-items: center;
     text-align: center;
-
+    gap: 60px;
     margin-left: 30px;
     margin-top: 25px;
 }
-
+.categorias a{
+    color: rgb(243, 243, 243);
+}
 
 .produtos{
     display: flex;
@@ -56,16 +58,19 @@ body {
     background-color: var(--color-default);
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
     border-radius: 2px;
-
+    cursor: pointer;
     padding: 3px;
-
+   transition: height 0.1s;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
 }
-
+.cardprodutos:hover{
+  
+   height: 210px;
+}
 
 
 
@@ -303,4 +308,23 @@ font-size: 30px
     padding: 20px;
     color: #fff;
     font-size: 14px;
+}
+.opcao:hover{
+    color: chocolate;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.opcao{
+       display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    gap: 10px;
+}
+.categoria:hover{
+    cursor: default;
+}
+.opcao.ativo{
+    color: chocolate;
 }
