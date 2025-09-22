@@ -59,7 +59,7 @@ document.getElementById('container-produto').innerHTML = resultado;
 }
 renderizaProdutos(produtosJSON)
 function filtroCategoria(categoriaId){
-    const filtrados = produtosJSON.filter(p => p.categoria ===categoriaId);
+    const filtrados = produtosJSON.filter(p => p.categoria === categoriaId);
    renderizaProdutos(filtrados);
 }
 
