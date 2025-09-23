@@ -59,8 +59,8 @@ function renderizaProdutos(lista){
     let resultado = "";
     for (let i = 0; i < lista.length; i++) {
     const produto = lista[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  
-//for (let i = 0; i < produtosJSON.length; i++) {
-   // const produto = produtosJSON[i];
+    //for (let i = 0; i < produtosJSON.length; i++) {
+    // const produto = produtosJSON[i];
     let grow = (i % 3 === 0 && i !== 0) ? 1 : 0;
 
     resultado += `
@@ -105,7 +105,7 @@ menuItem.forEach((item)=>
 let quantidade = 1;
 function addCarrinho(produtoId) {
     
-      const produtoIndex = produtosJSON.findIndex(p => p.id === produtoId); //pra achar a posicao correta do produto na array origina
+    const produtoIndex = produtosJSON.findIndex(p => p.id === produtoId); //pra achar a posicao correta do produto na array origina
     const produto = produtosJSON.find(p => p.id === produtoId);
     quantidade = 1;
 

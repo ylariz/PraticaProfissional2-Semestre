@@ -77,7 +77,7 @@ if(carrinho.length === 0){
         corpo += `
             <div class="productline">
                 
-                <img src="imagem/${produto.imagem}" alt="Imagem do Produto" class="productImage">
+                <img src="${produto.imagem}" alt="Imagem do Produto" class="productImage">
                 
                 <div class="productDetails">
                     <div class="productDescription">
