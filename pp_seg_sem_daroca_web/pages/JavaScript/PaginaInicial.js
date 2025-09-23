@@ -1,5 +1,5 @@
 
-
+/*
 const produtosJSON = JSON.parse( localStorage.getItem("produtosJSON")) || [
     { "id": "1",  "nome": "Banana",          "imagem": "../imagens/produtos/banana.jpg",       "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
     { "id": "2",  "nome": "Maçã Fuji",       "imagem": "../imagens/produtos/maca.jpg",         "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
@@ -27,12 +27,35 @@ const produtosJSON = JSON.parse( localStorage.getItem("produtosJSON")) || [
     { "id": "24", "nome": "Abobrinha",       "imagem": "../imagens/produtos/abobrinha.jpg",    "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
     { "id": "25", "nome": "Abacate",         "imagem": "../imagens/produtos/abacate.jpg",      "valor": 12, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 }
 ];
-
-
+*/
+let produtosJSON = [];
 let resultado = "";
  let categorias = "";
+ let quantidades = 1;
+const url = "http://localhost:1211/produtos";
+  fetch(url)
+  .then(resposta => resposta.json())
+  .then(data => {
+      console.log("dados recebidos com sucesso", data);
+
+        produtosJSON = data.map(p => ({
+    id: parseInt(p.COD_PRODUTO) ,
+    nome: p.NOME,
+    descricao: p.DESCRICAO,
+    imagem: p.IMAGEM_URL,
+    valor: parseFloat(p.VALOR),
+    categoria: parseInt(p.CATEGORIA)
+}));
+      renderizaProdutos(produtosJSON); 
+       
+                    
+                    return produtosJSON;
+  })
+
 
 function renderizaProdutos(lista){
+
+    
     let resultado = "";
     for (let i = 0; i < lista.length; i++) {
     const produto = lista[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  
@@ -41,8 +64,8 @@ function renderizaProdutos(lista){
     let grow = (i % 3 === 0 && i !== 0) ? 1 : 0;
 
     resultado += `
-        <div onclick='addCarrinho("${produto.id}");' class="cardprodutos" id='${produto.id}produtoteste' style='flex-grow: ${grow}'>
-            <img src="imagens/${produto.imagem}">
+        <div onclick='addCarrinho(${produto.id});' class="cardprodutos" id='${produto.id}produtoteste' style='flex-grow: ${grow}'>
+            <img src="${produto.imagem}">
             <div class="info-produto">
                 <h3>${produto.nome}</h3>
                 <p>${produto.descricao}</p>
@@ -63,6 +86,7 @@ function filtroCategoria(categoriaId){
    renderizaProdutos(filtrados);
 }
 
+
 var menuItem = document.querySelectorAll('.opcao')
 function selecionar(){
     menuItem.forEach((item)=>
@@ -82,12 +106,12 @@ let quantidade = 1;
 function addCarrinho(produtoId) {
     
       const produtoIndex = produtosJSON.findIndex(p => p.id === produtoId); //pra achar a posicao correta do produto na array origina
-    const produto = produtosJSON[produtoIndex];
+    const produto = produtosJSON.find(p => p.id === produtoId);
     quantidade = 1;
 
     document.getElementById('comprar').innerHTML =
         `<div class='produtoPop' id="produtoPop">
-            <img src="imagens/${produto.imagem}">
+            <img src="${produto.imagem}">
             <h1 id="produtoNome">${produto.nome}</h1>
             <h1 id="produtoValor">R$ ${produto.valor}</h1>
             <div class="qtdProduto">
@@ -134,7 +158,7 @@ function incrementarValor(produtoIndex) {
 }
 
 
-document.querySelector('.produtos').innerHTML = resultado;
+//document.querySelector('.produtos').innerHTML = resultado;
 
 
 
@@ -228,4 +252,3 @@ fetch('./components/footer.html')
 // </div>
 // document.querySelector('.menuCategoria').innerHTML = categorias;
 
-renderizaProdutos(produtosJSON);
