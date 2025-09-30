@@ -105,23 +105,56 @@ app.patch('/produtos/:cod', async (req, res) => {
 // Rota para cadastrar usuário
 app.post("/usuarios", async (req, res) => {
     const { cpf, nome, nascimento, celular, email, senha } = req.body;
+    const novoUsuario = {
+        "cpf": req.body['cpf'],
+        "nome": req.body['nome'],
+        "nascimento": req.body['nascimento'],
+        "celular": req.body['celular'],
+        "email": req.body['email'],
+        "senha": req.body['senha'],
+    }
+
+    if(!cpf || !nome || !nascimento || !celular || !email || !senha){
+        return res.status(400).json({error:'Os campos são obrigatórios.'});
+    }
+    
     try {
         const pool = await mssql.connect(stringSQL);
 
-        await pool.request()
-            .input('cpf', mssql.VarChar, cpf)
-            .input('nome', mssql.VarChar, nome)
-            .input('nascimento', mssql.Date, nascimento)
-            .input('celular', mssql.VarChar, celular)
-            .input('email', mssql.VarChar, email)
-            .input('senha', mssql.VarChar, senha)
-            .query(`
-                INSERT INTO DAROCA.USUARIO (cpf, nome, nascimento, celular, email, senha)
-                VALUES (@cpf, @nome, @nascimento, @celular, @email, @senha)
-            `);
+        // checa se existe um usuário com o cpf a ser inserido
+        const queryExiste = `
+            SELECT 1 
+            FROM DAROCA.USUARIO 
+            WHERE cpf = '${cpf}'
+            FOR XML PATH(''), TYPE
+        `; 
+        const result = await request.query(queryExiste);
+        if (result.recordset.length > 0) {
+            res.status(400).json({message:'Erro ao inserir. Usuário já existente'})
+        }else{
 
-        res.status(201).json({ message: 'Usuário cadastrado com sucesso!' , usuario: novoUsuario});
-        console.log("usuario cadastrado");
+            // checo de novo antes de inserir se existe um usuário com o cpf para não haver duplicados
+            await pool.request()
+                .input('cpf', mssql.VarChar, cpf)
+                .input('nome', mssql.VarChar, nome)
+                .input('nascimento', mssql.Date, nascimento)
+                .input('celular', mssql.VarChar, celular)
+                .input('email', mssql.VarChar, email)
+                .input('senha', mssql.VarChar, senha)
+                .query(`
+                    IF NOT EXISTS (
+                        SELECT 1 FROM DAROCA.USUARIO WHERE cpf = '${cpf}'
+                    )BEGIN
+                        INSERT INTO DAROCA.USUARIO (cpf, nome, nascimento, celular, email, senha)
+                        VALUES (@cpf, @nome, @nascimento, @celular, @email, @senha)
+                    END
+                `);
+    
+            res.status(201).json({ message: 'Usuário cadastrado com sucesso!' , usuario: novoUsuario});
+            console.log("usuario cadastrado");
+
+        }
+
     } catch (error) {
         console.error('Erro ao inserir usuário:', error);
         res.status(500).json({ message: 'Erro ao cadastrar usuário', error: error.message });
@@ -136,6 +169,29 @@ app.get("/usuarios", async (req, res)=>{
         res.status(500).json({ mensagem: 'Erro ao buscar usuarios.' });
     }
 })
+
+app.delete("/usuarios/:cpf", async(req,res)=>{
+    try{
+        const cpf = req.params.cpf;
+        const pool = await mssql.connect(stringSQL);
+        const request = pool.request();
+        request.input('cpf', mssql.VarChar,cpf);
+
+        const result = await request.query("DELETE FROM DAROCA.USUARIO WHERE  DAROCA.USUARIO.CPF = @cpf");
+        if(result.rowsAffected && result.rowsAffected[0] > 0){
+            res.status(200).json({
+                message:`Usuário ${cpf} deletado`
+            });
+            console.log(`Usuário ${cpf} deletado`);
+        }else{
+            res.status(404).json("Usuário não encontrado");
+            console.log("Usuário não encontrado");
+        }
+    }catch (err) {
+        res.status(500).json({mensagem:"Erro ao excluir o cadastro do cliente", err:err});
+        console.log("Erro ao excluir o cadastro do cliente");
+    }
+});
 
 
 app.listen(porta, () => console.log(`API funcionando na porta ${porta}!`));
