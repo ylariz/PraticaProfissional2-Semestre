@@ -121,15 +121,15 @@ app.post("/usuarios", async (req, res) => {
     try {
         const pool = await mssql.connect(stringSQL);
 
-        // checa se existe um usuário com o cpf a ser inserido
         const queryExiste = `
-            SELECT 1 
-            FROM DAROCA.USUARIO 
+            SELECT COUNT(*) AS total
+            FROM DAROCA.USUARIO
             WHERE cpf = '${cpf}'
-            FOR XML PATH(''), TYPE
         `; 
-        const result = await request.query(queryExiste);
-        if (result.recordset.length > 0) {
+
+        const result = await mssql.query(queryExiste);
+
+        if (result.recordset[0].total > 0) {
             res.status(400).json({message:'Erro ao inserir. Usuário já existente'})
         }else{
 

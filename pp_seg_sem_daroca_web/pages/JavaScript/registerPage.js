@@ -25,19 +25,25 @@ fetch('./components/footer.html')
   const email = document.getElementById("email").value.trim();
   const senha = document.getElementById("senha").value;
   const confirmarSenha = document.getElementById("ConfirmarSenha").value;
-  
-  try {
-    const response = await fetch("http://localhost:3000/usuarios", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ cpf, nome, nascimento, celular, email, senha }),
-    });
-  
-    const result = await response.json();
-    alert(result.message);
-  } catch (err) {
-    console.error("Erro na requisição:", err);
+
+  if(senha==confirmarSenha){
+    try {
+      const response = await fetch("http://localhost:1211/usuarios", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ cpf, nome, nascimento, celular, email, senha }),
+      });
+    
+      const result = await response.json();
+      alert(result.message);
+    } catch (err) {
+      console.error("Erro na requisição:", err);
+    }
+  }else{
+    document.getElementById('ConfirmarSenha').innerText = '';
+    document.getElementById('ConfirmarSenha').style.border = '1px solid --color-error';
   }
+  
 }
