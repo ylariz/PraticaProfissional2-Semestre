@@ -44,6 +44,7 @@ fetch('./components/footer.html')
   }else{
     document.getElementById('ConfirmarSenha').innerText = '';
     document.getElementById('ConfirmarSenha').style.border = '1px solid --color-error';
+
   }
   
 }

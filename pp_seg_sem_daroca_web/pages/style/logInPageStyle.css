@@ -147,3 +147,26 @@ body{
 }#registerPageLink:hover{
     font-size: calc(1em + 1px);
 }
+
+
+@media all and (max-width: 1480px) { 
+    .bodyContainer {
+        flex-direction: column;
+        width: 100vw;
+        justify-content: center;
+    }
+    
+    .titleContainer {
+        flex: 2 0 200px;
+        position: relative;
+        flex: 0 0 200px;
+        transform: none; /* remove o translate no mobile */
+        top: auto;
+    }
+
+    .formContainer{
+        flex: 0 1 400px;
+        top: 0;
+        right: 0;
+    }
+}
