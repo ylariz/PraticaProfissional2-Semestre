@@ -211,7 +211,7 @@ fetch("./components/nav-bar.html")
     })
     .then(arq => {
         navBar.innerHTML = arq;
-
+        configurarBarraPesquisa();
     });
 
 navBar.style.position = "sticky";
@@ -225,6 +225,29 @@ fetch('./components/footer.html')
     document.body.insertAdjacentHTML('beforeend', html);
   });
 
+function pesquisaProdutos(termoPesquisa) {
+    const termo = termoPesquisa.toLowerCase();
+
+    const filtrados = produtosJSON.filter(p =>
+        p.nome.toLowerCase().includes(termo) || 
+        p.descricao.toLowerCase().includes(termo)
+    );
+    
+    document.getElementById('container-produto').innerHTML = renderizaProdutos(filtrados);
+}
+
+function configurarBarraPesquisa(){
+   
+    const inputPesquisa = document.getElementById('searchInput'); 
+    
+    if (inputPesquisa) {
+        inputPesquisa.addEventListener('keyup', (evento) => {
+            pesquisaProdutos(evento.target.value);
+        });
+    } else {
+        console.warn("Elemento de pesquisa (ID 'searchInput') não encontrado. Verifique o ID no nav-bar.html");
+    }
+}
 
 
 
