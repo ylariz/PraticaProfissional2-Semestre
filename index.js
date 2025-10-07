@@ -194,4 +194,15 @@ app.delete("/usuarios/:cpf", async(req,res)=>{
 });
 
 
+
+app.get('/categorias', async(req,res)=>{
+    try{
+        const result = await mssql.query("SELECT * FROM DAROCA.CATEGORIA");
+        res.json(result.recordset);
+    }catch(err){
+        res.status(500).json({ mensagem: 'Erro ao buscar produtos.' });
+    }
+})
+
+
 app.listen(porta, () => console.log(`API funcionando na porta ${porta}!`));

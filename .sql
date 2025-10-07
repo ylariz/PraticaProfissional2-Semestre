@@ -1,4 +1,37 @@
-use DAROCA
-
-
 select * from DAROCA.USUARIO
+
+delete from DAROCA.USUARIO WHERE NOME = 'aska';
+
+
+
+create TABLE DAROCA.CATEGORIA (
+    COD_CATEGORIA INT IDENTITY NOT NULL PRIMARY KEY,
+    NOME_CATEGORIA VARCHAR(100) NOT NULL
+)
+
+
+INSERT INTO DAROCA.CATEGORIA (NOME_CATEGORIA)
+VALUES
+('Bulbos'),
+('Caules e Talos'),
+('Ervas e Temperos Frescos'),
+('Flores Comestíveis'),
+('Folhosos e Verduras'),
+('Frutos (Legumes-Frutos)'),
+('Grãos e Cereais'),
+('Leguminosas (Sementes Secas)'),
+('Raízes'),
+('Tubérculos');
+
+
+select * from DAROCA.CATEGORIA
+select * from DAROCA.PRODUTO
+
+
+ALTER TABLE DAROCA.PRODUTO
+ALTER COLUMN CATEGORIA INT NOT NULL;
+
+ALTER TABLE DAROCA.PRODUTO 
+ADD CONSTRAINT FK_CATEGORIA 
+FOREIGN KEY (CATEGORIA) 
+REFERENCES DAROCA.CATEGORIA (COD_CATEGORIA)

@@ -1,69 +1,39 @@
+const { VarChar, SmallInt } = require("mssql");
 
-/*
-const produtosJSON = JSON.parse( localStorage.getItem("produtosJSON")) || [
-    { "id": "1",  "nome": "Banana",          "imagem": "../imagens/produtos/banana.jpg",       "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "2",  "nome": "Maçã Fuji",       "imagem": "../imagens/produtos/maca.jpg",         "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "3",  "nome": "Alface Crespa",   "imagem": "../imagens/produtos/alface.jpg",       "valor": 5,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "4",  "nome": "Agrião",          "imagem": "../imagens/produtos/agriao.jpg",       "valor": 4,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "5",  "nome": "Alface Lisa",     "imagem": "../imagens/produtos/alfacecrespa.jpg", "valor": 5,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "6",  "nome": "Laranja Pera",    "imagem": "../imagens/produtos/laranja.jpg",      "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "7",  "nome": "Morango",         "imagem": "../imagens/produtos/morango.jpg",      "valor": 10, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "8",  "nome": "Uva Thompson",    "imagem": "../imagens/produtos/uva.jpg",          "valor": 12, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "9",  "nome": "Pera Williams",   "imagem": "../imagens/produtos/pera.jpg",         "valor": 8,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "10", "nome": "Abacaxi Pérola",  "imagem": "../imagens/produtos/abacaxi.jpg",      "valor": 9,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "11", "nome": "Cenoura",         "imagem": "../imagens/produtos/cenoura.jpg",      "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "12", "nome": "Beterraba",       "imagem": "../imagens/produtos/beterraba.jpg",    "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "13", "nome": "Tomate Italiano", "imagem": "../imagens/produtos/tomate.jpg",       "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "14", "nome": "Cebola Roxa",     "imagem": "../imagens/produtos/cebola.jpg",       "valor": 5,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "15", "nome": "Batata Doce",     "imagem": "../imagens/produtos/batatadoce.jpg",   "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "16", "nome": "Melancia",        "imagem": "../imagens/produtos/melancia.jpg",     "valor": 15, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "17", "nome": "Mamão Papaya",    "imagem": "../imagens/produtos/mamao.jpg",        "valor": 9,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "18", "nome": "Kiwi",            "imagem": "../imagens/produtos/kiwi.jpg",         "valor": 14, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 },
-    { "id": "19", "nome": "Couve",           "imagem": "../imagens/produtos/couve.jpg",        "valor": 5,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "20", "nome": "Espinafre",       "imagem": "../imagens/produtos/espinafre.jpg",    "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "21", "nome": "Brócolis Ninja",  "imagem": "../imagens/produtos/brocolis.jpg",     "valor": 11, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "22", "nome": "Repolho Roxo",    "imagem": "../imagens/produtos/repolho.jpg",      "valor": 7,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 3 },
-    { "id": "23", "nome": "Pepino Japonês",  "imagem": "../imagens/produtos/pepino.jpg",       "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "24", "nome": "Abobrinha",       "imagem": "../imagens/produtos/abobrinha.jpg",    "valor": 6,  "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 2 },
-    { "id": "25", "nome": "Abacate",         "imagem": "../imagens/produtos/abacate.jpg",      "valor": 12, "quantidade": 1, "descricao": "Acrescentar uma descrição para o produto", "categoria": 1 }
-];
-*/
-let produtosJSON = [];
-let resultado = "";
- let categorias = "";
- let quantidades = 1;
-const url = "http://localhost:1211/produtos";
-  fetch(url)
-  .then(resposta => resposta.json())
-  .then(data => {
-      console.log("dados recebidos com sucesso", data);
+let produtosJSON = []; // os produtos em formato JSON vão estar armazenados AQUI!
+let categoriasJSON = []; // as categorias para filtragem dos produtos vão estar armazenadas AQUI!
 
-        produtosJSON = data.map(p => ({
-    id: parseInt(p.COD_PRODUTO) ,
-    nome: p.NOME,
-    descricao: p.DESCRICAO,
-    imagem: p.IMAGEM_URL,
-    valor: parseFloat(p.VALOR),
-    categoria: parseInt(p.CATEGORIA)
+const url = "http://localhost:1211/produtos"; // rota para a requisição de get * produtos
+
+fetch(url) // armazena a resposta do get produtos em uma variável
+    .then(resposta => resposta.json())
+    .then(data => {
+        console.log("dados recebidos com sucesso", data);
+
+        produtosJSON = data.map(p => ({ // será um mapa com os campos resgatados dos produtos {chave | valor}
+            id: parseInt(p.COD_PRODUTO) ,
+            nome: p.NOME,
+            descricao: p.DESCRICAO,
+            imagem: p.IMAGEM_URL,
+            valor: parseFloat(p.VALOR),
+            categoria: parseInt(p.CATEGORIA)
 }));
-      renderizaProdutos(produtosJSON); 
-       
-                    
-                    return produtosJSON;
-  })
+    document.getElementById('container-produto').innerHTML = renderizaProdutos(produtosJSON); 
+}).catch(erro => console.error("Erro ao buscar produtos:", erro));
 
 
-function renderizaProdutos(lista){
+
+function renderizaProdutos(lista){ // imprime na tela inicial os produtos
 
     
-    let resultado = "";
+    
     for (let i = 0; i < lista.length; i++) {
     const produto = lista[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  
     //for (let i = 0; i < produtosJSON.length; i++) {
     // const produto = produtosJSON[i];
     let grow = (i % 3 === 0 && i !== 0) ? 1 : 0;
 
-    resultado += `
+    let resultado = `
         <div onclick='addCarrinho(${produto.id});' class="cardprodutos" id='${produto.id}produtoteste' style='flex-grow: ${grow}'>
             <img src="${produto.imagem}">
             <div class="info-produto">
@@ -75,16 +45,52 @@ function renderizaProdutos(lista){
             </div>
         </div>
     `;
-       
-}
-document.getElementById('container-produto').innerHTML = resultado;
 
-}
-renderizaProdutos(produtosJSON)
+    return resultado;
+       
+}}
+
+
 function filtroCategoria(categoriaId){
     const filtrados = produtosJSON.filter(p => p.categoria === categoriaId);
    renderizaProdutos(filtrados);
 }
+
+
+const divCategorias = document.getElementById("categorias");
+const categoriasUrl = "http://localhost:1211/categorias";
+
+fetch(categoriasUrl)
+  .then(resposta => resposta.json())
+  .then(data => {
+    console.log("Dados recebidos com sucesso:", data);
+
+    categoriasJSON = data.map(c => ({
+      cod: parseInt(c.COD_CATEGORIA),
+      categoria: c.NOME_CATEGORIA
+    }));
+
+    renderizaCategorias(categoriasJSON);
+  })
+  .catch(erro => console.error("Erro ao buscar categorias:", erro));
+
+
+function renderizaCategorias(lista) {
+  let resultado = "";
+
+  for (let i = 0; i < lista.length; i++) {
+    const categoria = lista[i];
+
+    resultado += `
+      <div class="opcao" data-categoria="${categoria.categoria}" onclick="filtroCategoria(${categoria.cod})">
+        ${categoria.categoria}
+      </div>
+    `;
+  }
+
+  divCategorias.innerHTML = resultado;
+}
+
 
 
 var menuItem = document.querySelectorAll('.opcao')
@@ -212,6 +218,9 @@ fetch('./components/footer.html')
   .then(html => {
     document.body.insertAdjacentHTML('beforeend', html);
   });
+
+
+
 
 // const menuCategoria = [
 //     {
