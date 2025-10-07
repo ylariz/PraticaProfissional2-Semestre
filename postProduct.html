@@ -29,9 +29,14 @@
             <input type="text" id="imagemNovo" placeholder="Coloque a URL da imagem">
         </div>
         <div>
-            <label for="categoriaNovo">Categoria:</label>
-            <input type="text" id="categoriaNovo" placeholder="Digite a categoria do produto em números (1: Fruta, 2: Legumes, 3: Verduras)">
+
+            <select name="" id="categoriaNovo">
+
+            </select>
         </div>
+
+
+
         <button onclick="inserir()">Inserir</button>
     </div>
 
@@ -61,7 +66,10 @@
             </div>
             <div>
                 <label>Categoria:</label>
-                <input type="text" id="categoria">
+                <select id="categoria"> 
+
+
+                </select>
             </div>
             <button onclick="alterar()" disabled id="btnAlterar">Alterar</button>
             <button onclick="excluir()" disabled id="btnExcluir">Excluir</button>
@@ -71,6 +79,27 @@
 
     <script>
         const url = "http://localhost:1211";
+        const categoria = document.getElementById("categoriaNovo");
+        const categoriagerenciar = document.getElementById("categoria");
+        fetch(url + "/categorias")
+            .then(resposta => resposta.json())
+            .then(data =>{
+                console.log("Categorias encontradas:", data)
+                categoriaProduto(data)
+            })
+            .catch(error => {
+                console.log("Erro ao buscar as categorias", error)
+            })
+        
+       function categoriaProduto(dados){
+        let listaDeOpcoesHTML = `<option value="">Escolha uma Categoria</option>`;
+        dados.forEach(item => {
+        listaDeOpcoesHTML += `<option value="${item.COD_CATEGORIA}">${item.NOME_CATEGORIA}</option>`;
+    });
+
+    categoria.innerHTML = listaDeOpcoesHTML;
+    categoriagerenciar.innerHTML = listaDeOpcoesHTML; 
+}
 
         // Função para INSERIR um novo produto
         async function inserir() {
@@ -84,7 +113,8 @@
                 alert("Por favor, preencha todos os campos para inserir.");
                 return;
             }
-            
+//aaaa
+//a
             const dados = { nome, descricao, valor, imagem, categoria };
 
             try {
@@ -120,7 +150,7 @@
 
             try {
                 const response = await fetch(`${url}/produtos/${cod}`);
-                
+
                 if (!response.ok) {
                     const erro = await response.json();
                     document.getElementById("mensagem").innerHTML = erro.mensagem || "Código não encontrado";
@@ -130,7 +160,7 @@
 
                 const produto = await response.json();
                 const dadosProduto = Array.isArray(produto) ? produto[0] : produto;
-                
+
                 if (dadosProduto) {
                     exibirDados(dadosProduto);
                 } else {
@@ -162,7 +192,7 @@
             if (!confirm(`Confirma remoção do produto com código ${cod}?`)) {
                 return;
             }
-            
+
             try {
                 const response = await fetch(`${url}/produtos/${cod}`, { method: "DELETE" });
                 const result = await response.json();
@@ -182,9 +212,9 @@
             const valor = document.getElementById("valor").value;
             const imagem = document.getElementById("imagem").value;
             const categoria = document.getElementById("categoria").value;
-            
+
             const dados = { nome, descricao, valor, imagem, categoria };
-            
+
             try {
                 const response = await fetch(`${url}/produtos/${cod}`, {
                     method: "PATCH",
@@ -210,7 +240,7 @@
             document.getElementById("imagem").value = '';
             document.getElementById("categoria").value = '';
             document.getElementById("mensagem").innerHTML = '';
-            
+
             document.getElementById("btnAlterar").disabled = true;
             document.getElementById("btnExcluir").disabled = true;
         }
