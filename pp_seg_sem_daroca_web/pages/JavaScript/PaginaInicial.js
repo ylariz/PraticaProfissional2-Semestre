@@ -1,4 +1,4 @@
-const { VarChar, SmallInt } = require("mssql");
+//const { VarChar, SmallInt } = require("mssql");
 
 let produtosJSON = []; // os produtos em formato JSON vão estar armazenados AQUI!
 let categoriasJSON = []; // as categorias para filtragem dos produtos vão estar armazenadas AQUI!
@@ -24,7 +24,7 @@ fetch(url) // armazena a resposta do get produtos em uma variável
 
 
 function renderizaProdutos(lista){ // imprime na tela inicial os produtos
-
+let htmlProdutos = "";
     
     
     for (let i = 0; i < lista.length; i++) {
@@ -45,15 +45,19 @@ function renderizaProdutos(lista){ // imprime na tela inicial os produtos
             </div>
         </div>
     `;
+        htmlProdutos += resultado;
 
-    return resultado;
+    
        
-}}
+}
+return htmlProdutos;
+}
 
 
 function filtroCategoria(categoriaId){
     const filtrados = produtosJSON.filter(p => p.categoria === categoriaId);
-   renderizaProdutos(filtrados);
+    document.getElementById('container-produto').innerHTML = renderizaProdutos(filtrados);
+  
 }
 
 
@@ -71,6 +75,21 @@ fetch(categoriasUrl)
     }));
 
     renderizaCategorias(categoriasJSON);
+
+var menuItem = document.querySelectorAll('.opcao')
+function selecionar(){
+    menuItem.forEach((item)=>
+    item.classList.remove('ativo')
+    )
+    this.classList.add('ativo')
+}
+
+menuItem.forEach((item)=>
+    item.addEventListener('click', selecionar)
+)
+
+
+
   })
   .catch(erro => console.error("Erro ao buscar categorias:", erro));
 
@@ -91,19 +110,6 @@ function renderizaCategorias(lista) {
   divCategorias.innerHTML = resultado;
 }
 
-
-
-var menuItem = document.querySelectorAll('.opcao')
-function selecionar(){
-    menuItem.forEach((item)=>
-    item.classList.remove('ativo')
-    )
-    this.classList.add('ativo')
-}
-
-menuItem.forEach((item)=>
-    item.addEventListener('click', selecionar)
-)
 
 
 
