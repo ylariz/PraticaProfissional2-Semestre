@@ -170,6 +170,17 @@ app.get("/usuarios", async (req, res)=>{
     }
 })
 
+app.get("/usuarios/:email", async (req, res)=>{
+    try {
+        const email = req.params.email;
+        request.input('email', mssql.VarChar,email);
+        const result = await mssql.query("SELECT * FROM DAROCA.USUARIO WHERE DAROCA.USUARIO.EMAIL = @email" );
+        res.json(result.recordset);
+    } catch (error) {
+        res.status(500).json({ mensagem: 'Erro ao buscar usuarios.' });
+    }
+})
+
 app.delete("/usuarios/:cpf", async(req,res)=>{
     try{
         const cpf = req.params.cpf;
@@ -192,6 +203,8 @@ app.delete("/usuarios/:cpf", async(req,res)=>{
         console.log("Erro ao excluir o cadastro do cliente");
     }
 });
+
+
 
 
 

@@ -38,7 +38,7 @@ fetch('./components/footer.html')
     
       const result = await response.json();
       // alert(result.message);
-      window.location.href = "http://localhost:5500/pp_seg_sem_daroca_web/pages/initialPage.html";
+      window.location.href = "http://localhost:5502/pp_seg_sem_daroca_web/pages/initialPage.html";
 
     } catch (err) {
       console.error("Erro na requisição:", err);

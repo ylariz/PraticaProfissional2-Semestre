@@ -1,3 +1,5 @@
+const { response } = require("express");
+
 const backbtn = document.getElementById('backbtn');
 
 fetch ('./components/backbtn.html')
@@ -26,19 +28,15 @@ fetch('./components/footer.html')
   // mensagem de erro
   
   
-    // try {
-    //   const response = await fetch("http://localhost:1211/usuarios", {
-    //     method: "POST",
-    //     headers: {
-    //       "Content-Type": "application/json",
-    //     },
-    //     body: JSON.stringify({ cpf, nome, nascimento, celular, email, senha }),
-    //   });
-    
-    //   const result = await response.json();
-    //   alert(result.message);
-    // } catch (err) {
-    //   console.error("Erro na requisição:", err);
-    // }
-  
+    try {
+      const response = await fetch(`http://localhost:1211/usuarios/${email}`)
+      .then(resposta => resposta.json())
+      .then(data =>{
+        // if(response.senha)
+        console.log("Entrou")
+        window.location.href = "http://localhost:5502/pp_seg_sem_daroca_web/pages/initialPage.html";
+      })
+    }catch{
+      
+    }
 }
