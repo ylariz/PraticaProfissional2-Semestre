@@ -17,9 +17,7 @@ body {
     width: 100%;
     max-width: 600px;
     margin-bottom: 30px;
-    /* Espaço entre os formulários */
     box-sizing: border-box;
-    /* Garante que padding não afete a largura total */
 }
 
 h2 {
@@ -45,23 +43,24 @@ label {
 }
 
 input[type="text"],
-input[type="number"] {
+input[type="number"],
+#categoria, #categoriaNovo {
     width: 100%;
     padding: 10px;
     border: 1px solid #dddfe2;
     border-radius: 6px;
     font-size: 16px;
     box-sizing: border-box;
-    /* Importante para o width 100% funcionar bem */
     transition: border-color 0.2s, box-shadow 0.2s;
+    color: #756f6f;
 }
+
+
 
 input[type="text"]:focus,
 input[type="number"]:focus {
     border-color: #1877f2;
-    /* Azul para destacar */
     outline: none;
-    /* Remove a borda padrão do navegador */
     box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
 }
 
@@ -69,7 +68,6 @@ button {
     width: 100%;
     padding: 12px;
     background-color: #1877f2;
-    /* Azul primário */
     color: #ffffff;
     border: none;
     border-radius: 6px;
@@ -85,12 +83,10 @@ button:hover {
 
 #btnBuscar {
     background-color: #42b72a;
-    /* Verde */
 }
 
 #btnBuscar:hover {
     background-color: #36a420;
-    /* Verde mais escuro */
 }
 
 button:disabled {
