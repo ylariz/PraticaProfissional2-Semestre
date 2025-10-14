@@ -4,36 +4,38 @@ let produtosJSON = []; // os produtos em formato JSON vão estar armazenados AQU
 let categoriasJSON = []; // as categorias para filtragem dos produtos vão estar armazenadas AQUI!
 
 const url = "http://localhost:1211/produtos"; // rota para a requisição de get * produtos
+function getProdutos() {
 
-fetch(url) // armazena a resposta do get produtos em uma variável
-    .then(resposta => resposta.json())
-    .then(data => {
-        console.log("dados recebidos com sucesso", data);
+    fetch(url) // armazena a resposta do get produtos em uma variável
+        .then(resposta => resposta.json())
+        .then(data => {
+            console.log("dados recebidos com sucesso", data);
 
-        produtosJSON = data.map(p => ({ // será um mapa com os campos resgatados dos produtos {chave | valor}
-            id: parseInt(p.COD_PRODUTO) ,
-            nome: p.NOME,
-            descricao: p.DESCRICAO,
-            imagem: p.IMAGEM_URL,
-            valor: parseFloat(p.VALOR),
-            categoria: parseInt(p.CATEGORIA)
-}));
-    document.getElementById('container-produto').innerHTML = renderizaProdutos(produtosJSON); 
-}).catch(erro => console.error("Erro ao buscar produtos:", erro));
+            produtosJSON = data.map(p => ({ // será um mapa com os campos resgatados dos produtos {chave | valor}
+                id: parseInt(p.COD_PRODUTO),
+                nome: p.NOME,
+                descricao: p.DESCRICAO,
+                imagem: p.IMAGEM_URL,
+                valor: parseFloat(p.VALOR),
+                categoria: parseInt(p.CATEGORIA)
+            }));
+            document.getElementById('container-produto').innerHTML = renderizaProdutos(produtosJSON);
+        }).catch(erro => console.error("Erro ao buscar produtos:", erro));
+
+}
+getProdutos();
+
+function renderizaProdutos(lista) { // imprime na tela inicial os produtos
+    let htmlProdutos = "";
 
 
-
-function renderizaProdutos(lista){ // imprime na tela inicial os produtos
-let htmlProdutos = "";
-    
-    
     for (let i = 0; i < lista.length; i++) {
-    const produto = lista[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  
-    //for (let i = 0; i < produtosJSON.length; i++) {
-    // const produto = produtosJSON[i];
-    let grow = (i % 3 === 0 && i !== 0) ? 1 : 0;
+        const produto = lista[i]; //LEMBRAR --- Usando o  var produto = produtosJSON[i] eu não preciso digitar no for  
+        //for (let i = 0; i < produtosJSON.length; i++) {
+        // const produto = produtosJSON[i];
+        let grow = (i % 3 === 0 && i !== 0) ? 1 : 0;
 
-    let resultado = `
+        let resultado = `
         <div onclick='addCarrinho(${produto.id});' class="cardprodutos" id='${produto.id}produtoteste' style='flex-grow: ${grow}'>
             <img src="${produto.imagem}">
             <div class="info-produto">
@@ -47,67 +49,73 @@ let htmlProdutos = "";
     `;
         htmlProdutos += resultado;
 
-    
-       
-}
-return htmlProdutos;
+
+
+    }
+    return htmlProdutos;
 }
 
 
-function filtroCategoria(categoriaId){
+function filtroCategoria(categoriaId) {
     const filtrados = produtosJSON.filter(p => p.categoria === categoriaId);
     document.getElementById('container-produto').innerHTML = renderizaProdutos(filtrados);
-  
+
 }
 
 
 const divCategorias = document.getElementById("categorias");
 const categoriasUrl = "http://localhost:1211/categorias";
 
+
 fetch(categoriasUrl)
-  .then(resposta => resposta.json())
-  .then(data => {
-    console.log("Dados recebidos com sucesso:", data);
+    .then(resposta => resposta.json())
+    .then(data => {
+        console.log("Dados recebidos com sucesso:", data);
 
-    categoriasJSON = data.map(c => ({
-      cod: parseInt(c.COD_CATEGORIA),
-      categoria: c.NOME_CATEGORIA
-    }));
+        categoriasJSON = data.map(c => ({
+            cod: parseInt(c.COD_CATEGORIA),
+            categoria: c.NOME_CATEGORIA
+        }));
 
-    renderizaCategorias(categoriasJSON);
+        renderizaCategorias(categoriasJSON);
 
-var menuItem = document.querySelectorAll('.opcao')
-function selecionar(){
-    menuItem.forEach((item)=>
-    item.classList.remove('ativo')
-    )
-    this.classList.add('ativo')
-}
+        var menuItem = document.querySelectorAll('.opcao')
+        function selecionar() {
+            menuItem.forEach((item) =>
+                item.classList.remove('ativo')
+            )
+            this.classList.add('ativo')
+        }
 
-menuItem.forEach((item)=>
-    item.addEventListener('click', selecionar)
-)
+        menuItem.forEach((item) =>
+            item.addEventListener('click', selecionar)
+        )
 
 
 
-  })
-  .catch(erro => console.error("Erro ao buscar categorias:", erro));
+    })
+    .catch(erro => console.error("Erro ao buscar categorias:", erro));
+
+
 
 
 function renderizaCategorias(lista) {
-  let resultado = "";
+    let resultado = "";
 
-  for (let i = 0; i < lista.length; i++) {
-    const categoria = lista[i];
+    for (let i = 0; i < lista.length; i++) {
+        const categoria = lista[i];
 
-    resultado += `
+        resultado += `
       <div class="opcao" data-categoria="${categoria.categoria}" onclick="filtroCategoria(${categoria.cod})">
         ${categoria.categoria}
       </div>
     `;
-  }
 
-  divCategorias.innerHTML = resultado;
+    }
+    resultado += `<div class="opcao" data-categoria="todos" onclick="getProdutos()">
+        Todos
+      </div>`
+    divCategorias.innerHTML = resultado;
 }
 
 
@@ -116,7 +124,7 @@ function renderizaCategorias(lista) {
 
 let quantidade = 1;
 function addCarrinho(produtoId) {
-    
+
     const produtoIndex = produtosJSON.findIndex(p => p.id === produtoId); //pra achar a posicao correta do produto na array origina
     const produto = produtosJSON.find(p => p.id === produtoId);
     quantidade = 1;
@@ -138,11 +146,11 @@ function addCarrinho(produtoId) {
         </div>
         </div>
         `;
-       
+
 }
 
 function adicionar(produtoIndex) {
-    if(quantidade < 300){
+    if (quantidade < 300) {
         quantidade += 1;
     }
     document.getElementById('qtdnum').innerText = quantidade;
@@ -165,7 +173,7 @@ function voltar() {
 function incrementarValor(produtoIndex) {
     const produto = produtosJSON[produtoIndex];
     produto.quantidade = quantidade;
-    document.getElementById('produtoValor').innerText = "R$" +produto.valor * quantidade;
+    document.getElementById('produtoValor').innerText = "R$" + produto.valor * quantidade;
 
 }
 
@@ -183,7 +191,7 @@ function sandToCarrinho(produtoIndex) {
     // Verifica se já existe no carrinho
     const existente = produtosCarrinho.find(item => item.id === produto.id);
     if (existente) {
-        if(existente.quantidade<1){
+        if (existente.quantidade < 1) {
             alert("nenhum produto adicionado");
             quantidade = 1;
             voltar();
@@ -192,7 +200,7 @@ function sandToCarrinho(produtoIndex) {
     } else {
         const produtoNoCarrinho = {
             ...produto,
-            quantidade: quantidade            
+            quantidade: quantidade
         };
         produtosCarrinho.push(produtoNoCarrinho);
     }
@@ -220,26 +228,26 @@ navBar.style.zIndex = "1000";
 
 const footer = document.getElementById("footer");
 fetch('./components/footer.html')
-  .then(response => response.text())
-  .then(html => {
-    document.body.insertAdjacentHTML('beforeend', html);
-  });
+    .then(response => response.text())
+    .then(html => {
+        document.body.insertAdjacentHTML('beforeend', html);
+    });
 
 function pesquisaProdutos(termoPesquisa) {
     const termo = termoPesquisa.toLowerCase();
 
     const filtrados = produtosJSON.filter(p =>
-        p.nome.toLowerCase().includes(termo) || 
+        p.nome.toLowerCase().includes(termo) ||
         p.descricao.toLowerCase().includes(termo)
     );
-    
+
     document.getElementById('container-produto').innerHTML = renderizaProdutos(filtrados);
 }
 
-function configurarBarraPesquisa(){
-   
-    const inputPesquisa = document.getElementById('searchInput'); 
-    
+function configurarBarraPesquisa() {
+
+    const inputPesquisa = document.getElementById('searchInput');
+
     if (inputPesquisa) {
         inputPesquisa.addEventListener('keyup', (evento) => {
             pesquisaProdutos(evento.target.value);
@@ -280,7 +288,7 @@ function configurarBarraPesquisa(){
 //     categorias += `<div class="cardsCategorias">
 //         <h1>${produto2.nome}</h1>
 //         <p></p>
-//         <img src="imagens/${produto2.imagem2}">      
+//         <img src="imagens/${produto2.imagem2}">
 //         </div>`
 // }
 

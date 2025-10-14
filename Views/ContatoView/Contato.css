@@ -1,0 +1,44 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0bebe;
+}
+
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 200px;
+    background-color: #fff;
+    padding: 30px;
+    width: 380px;
+
+}
+
+.form input {
+    display: block;
+}
+
+.form form {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
+textarea {
+    resize: none;
+    width: 100%;
+
+}
+
+button{
+    width: 100%;
+    padding: 4px;
+    color: #fff;
+    background-color: #54eb54;
+    margin-top: 7px;
+}
