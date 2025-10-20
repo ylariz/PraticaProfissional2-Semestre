@@ -8,12 +8,12 @@
     margin: 0;
     box-sizing: border-box;
     font-family: "Montserrat", sans-serif;
-    
+
 }
 
 body {
     background: linear-gradient(#082e15, var(--color-secundary));
-    
+
     display: flex;
     flex-direction: column;
 }
@@ -25,14 +25,16 @@ body {
     background-color: #fff;
     height: 50vh;
 
-}#cesta img{
+}
+
+#cesta img {
     height: 100%;
     object-fit: contain;
-   
+
 }
 
 
-.secction{
+.secction {
     display: flex;
     justify-content: flex-start;
     align-items: center;
@@ -41,11 +43,12 @@ body {
     margin-left: 30px;
     margin-top: 25px;
 }
-.categorias a{
-    color: rgb(243, 243, 243);
+
+.categorias a {
+    color: #f3f3f3;
 }
 
-.produtos{
+.produtos {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -55,25 +58,35 @@ body {
     container-type: inline-size;
 }
 
+.categoria {
+    display: flex;
+    gap: 10px;
+    margin: 20px;
+    height: 70px;
+    transition: height 0.1s;
+
+}
+
+
+
 .cardprodutos {
     flex: 1 0 200px;
     height: 200px;
-
     background-color: var(--color-default);
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
     border-radius: 2px;
     cursor: pointer;
     padding: 3px;
-   transition: height 0.1s;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
 }
-.cardprodutos:hover{
-  
-   height: 210px;
+
+.cardprodutos:hover {
+
+    height: 210px;
 }
 
 
@@ -93,17 +106,19 @@ body {
     text-align: center;
 }
 
-.info-produto  h3{
-    color: var(--color-dark);   
+.info-produto h3 {
+    color: var(--color-dark);
     font-weight: bold;
     font-size: 20px;
 }
-.info-produto p{
+
+.info-produto p {
     color: var(--color-four);
     width: 80%;
     font-size: 12px;
 }
-.preco-container{
+
+.preco-container {
     color: var(--color-dark);
 }
 
@@ -111,24 +126,20 @@ body {
 
 .produtoPop {
     padding: 10px;
-
     background: var(--color-default);
     border-radius: 0px;
-
     display: flex;
     flex-direction: column;
     gap: 5px;
     justify-content: center;
     align-items: center;
     text-align: center;
-
     max-width: 300px;
     max-height: 300px;
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    
     box-shadow: var(--color-ternary) 0px 20px 30px -10px;
 }
 
@@ -142,12 +153,13 @@ body {
     font-size: 12px;
 }
 
-#produtoNome{
+#produtoNome {
     font-size: 20px;
     color: var(--color-dark);
     font-weight: normal;
 }
-#produtoValor{
+
+#produtoValor {
     font-size: 25px;
     color: var(--color-dark);
     font-weight: bold;
@@ -159,13 +171,11 @@ body {
     justify-content: center;
     text-align: center;
     align-items: center;
-
     width: 100%;
     padding: 10px;
     border-top: 1px solid var(--color-four);
     border-bottom: 1px solid var(--color-four);
     margin: 10px 0;
-
     height: 50px;
     top: 0;
 
@@ -173,29 +183,26 @@ body {
 
 .qtdbotao {
     font-size: 35px;
-
     text-align: center;
     align-items: center;
     display: flex;
     justify-content: center;
-
     width: 30px;
     height: 30px;
-
-
     padding: 10px;
     color: var(--color-dark);
 
 }
 
-#qtdnum{
-color: var(--color-dark);
-font-size: 30px
+#qtdnum {
+    color: var(--color-dark);
+    font-size: 30px
 }
 
 #vermelho:hover {
     background-color: var(--color-error);
 }
+
 #verde:hover {
     background-color: var(--color-success);
 }
@@ -236,51 +243,44 @@ font-size: 30px
 
 
 
-.centrosDistribuicao{
+.centrosDistribuicao {
     background-color: var(--color-default);
     box-shadow: rgba(17, 17, 26, 0.1) 0px 4px 16px, rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px;
     padding: 30px;
     margin: 50px 0px;
     margin-bottom: 0;
-
     width: 100%;
     height: 77vh;
-
     display: flex;
     flex-direction: column;
     gap: 10px;
     justify-content: space-evenly;
     align-items: start;
     container-type: inline-size;
-
     overflow-x: hidden;
+    cursor: pointer;
 }
 
-.centrosDistribuicao .titleSecction{
+.centrosDistribuicao .titleSecction {
     font-size: 25px;
     color: var(--color-dark);
     font-weight: bold;
-  margin-top: 100px;
- 
+    margin-top: 100px;
     width: 100%;
     text-align: center;
 }
 
-.centrosDistribuicao .cardsCentros{
+.centrosDistribuicao .cardsCentros {
     width: 100%;
     max-height: 70vh;
-    
     border-radius: 2px;
-    
     padding: 0px;
-
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     text-align: center;
-
     gap: 40px;
 }
 
@@ -292,44 +292,49 @@ font-size: 30px
     border-radius: 2px;
 }
 
-.cardsCentros .cardCentro{
+.cardsCentros .cardCentro {
     flex: 0 0 500px;
 
     background-color: var(--color-secundary);
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
     border-radius: 2px;
-
     display: flex;
     flex-direction: row;
     gap: 3px;
     justify-content: start;
     align-items: center;
     text-align: center;
-
     height: 40%;
 }
 
-.cardCentro .description{
+.cardCentro .description {
     padding: 20px;
     color: #fff;
     font-size: 14px;
 }
-.opcao:hover{
+
+.opcao:hover {
     color: chocolate;
     cursor: pointer;
     transition: color 0.3s ease;
 }
-.opcao{
-       display: flex;
+
+.opcao {
+    display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
+    color: var(--color-dark);
+    background-color: #fff;
+    border-left: 3px solid var(--color-primary);
 
-    gap: 10px;
+
 }
-.categoria:hover{
+
+.categoria:hover {
     cursor: default;
 }
-.opcao.ativo{
+
+.opcao.ativo {
     color: chocolate;
 }
