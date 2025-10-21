@@ -1,5 +1,7 @@
 select * from DAROCA.USUARIO
 
+select * from DAROCA.CONTATOS
+
 delete from DAROCA.USUARIO WHERE NOME = 'aska';
 
 
