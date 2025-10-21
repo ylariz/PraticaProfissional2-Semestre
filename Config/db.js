@@ -12,7 +12,4 @@ async function conectaBD() {
     }
 }
 
-module.exports = {
-    mssql,
-    conectaBD
-};
+module.exports = { mssql, conectaBD };
