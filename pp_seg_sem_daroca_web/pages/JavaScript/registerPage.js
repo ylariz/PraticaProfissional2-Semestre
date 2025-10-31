@@ -38,6 +38,18 @@ fetch('./components/footer.html')
     
       const result = await response.json();
       // alert(result.message);
+
+      const cestoResponse = await fetch("http://localhost:1211/cesto", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ codUsuario: cpf, frequencia: "Semanal", total: 0.0 }),
+      });
+
+      const cestoResult = await cestoResponse.json();
+      
+
       window.location.href = "http://localhost:5502/pp_seg_sem_daroca_web/pages/initialPage.html";
 
     } catch (err) {

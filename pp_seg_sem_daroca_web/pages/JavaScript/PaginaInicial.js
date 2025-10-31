@@ -100,7 +100,9 @@ fetch(categoriasUrl)
 
 
 function renderizaCategorias(lista) {
-    let resultado = "";
+    let resultado = `<div class="opcao" data-categoria="todos" onclick="getProdutos()">
+        Todos
+      </div>`;
 
     for (let i = 0; i < lista.length; i++) {
         const categoria = lista[i];
@@ -112,9 +114,7 @@ function renderizaCategorias(lista) {
     `;
 
     }
-    resultado += `<div class="opcao" data-categoria="todos" onclick="getProdutos()">
-        Todos
-      </div>`
+    
     divCategorias.innerHTML = resultado;
 }
 

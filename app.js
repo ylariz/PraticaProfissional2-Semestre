@@ -6,6 +6,7 @@ const { conectaBD } = require('./Config/db');
 const produtoRoutes = require('./Routes/produtoRoutes');
 const usuarioRoutes = require('./Routes/usuarioRoutes');
 const categoriaRoutes = require('./Routes/categoriaRoutes');
+const cestoRoutes = require('./Routes/cestoRoutes');
 
 const app = express();
 const porta = process.env.PORTA || 1211; 
@@ -24,6 +25,7 @@ app.get("/", (req, res) => {
 app.use('/produtos', produtoRoutes);
 app.use('/usuarios', usuarioRoutes);
 app.use('/categorias', categoriaRoutes);
+app.use('/cestos', cestoRoutes);
 
 // Inicia o servidor
 async function iniciarServidor() {
