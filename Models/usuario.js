@@ -5,7 +5,7 @@ async function inserirUsuario(usuario) {
 
     const pool = await mssql.connect();
 
-    const queryExiste = `SELECT COUNT(*) AS totalFROM DAROCA.USUARIO WHERE cpf = @cpf OR email = @email`;
+    const queryExiste = `SELECT COUNT(*) AS total FROM DAROCA.USUARIO WHERE cpf = @cpf OR email = @email`;
 
     const result = await pool.request()
         .input('cpf', mssql.VarChar, cpf)
@@ -47,6 +47,14 @@ async function buscarPorEmail(email) {
     return result.recordset;
 }
 
+async function buscarIDporCPF(cpf) {
+    const pool = await mssql.connect();
+    const result = await pool.request()
+        .input('cpf', mssql.VarChar, cpf)
+        .query("SELECT ID_CLIENTE FROM DAROCA.USUARIO WHERE CPF = @cpf");
+    
+}
+
 async function excluirUsuario(cpf) {
     const pool = await mssql.connect();
     const result = await pool.request()
@@ -60,5 +68,6 @@ module.exports = {
     inserirUsuario,
     listarUsuarios,
     buscarPorEmail,
+    buscarIDporCPF,
     excluirUsuario
 };

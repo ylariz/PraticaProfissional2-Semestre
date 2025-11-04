@@ -19,6 +19,16 @@ async function inserir(req, res) {
     }
 }
 
+async function getIdUsuario(cpf) {
+    try {
+        const resultado = await UsuarioModel.buscarIDporCPF(cpf);
+        return resultado;
+    } catch (error) {
+        console.error('Erro ao buscar ID do usuário:', error.message);
+        throw error;
+    }
+}
+
 async function listar(req, res) {
     try {
         const usuarios = await UsuarioModel.listarUsuarios();
@@ -57,5 +67,6 @@ module.exports = {
     inserir,
     listar,
     buscar,
+    getIdUsuario,
     excluir
 };

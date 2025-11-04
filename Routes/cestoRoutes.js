@@ -2,7 +2,8 @@ const express = require('express');
 const router = express.Router();
 const cestoController = require('../Controllers/cestoController');
 
-router.post('/', cestoController.inserir);
+router.post('/:codUsuario', cestoController.inserirCestoCheio);
+router.post('/', cestoController.inserirCestoVazio);
 
 router.get('/', cestoController.listar);
 router.get('/usuario/:codUsuario', cestoController.buscarPorUsuario);

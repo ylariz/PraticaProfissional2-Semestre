@@ -1,9 +1,9 @@
 const CestoModel = require('../Models/cesto');
 
-async function inserir(req, res) {
-    const { codUsuario } = req.body;
+async function inserirCestoVazio(req, res) {
+    const { codUsuario } = req.params;
 
-    if ( !codUsuario ) {
+    if (!codUsuario) {
         return res.status(400).json({ error: 'Os campos são obrigatórios.' });
     }
 
@@ -11,11 +11,28 @@ async function inserir(req, res) {
         const resultado = await CestoModel.inserirCesto(req.body);
         res.status(201).json(resultado);
     } catch (error) {
-        console.error('Erro ao inserir usuário:', error.message);
-        if (!error.message.includes('cesto já existente')) {
-            return res.status(400).json({ message: error.message });
+        console.error('Erro ao inserir cesto:', error);
+        if (error && error.message && error.message.includes('cesto já existente')) {
+            return res.status(409).json({ message: error.message });
         }
-        res.status(500).json({ message: 'Erro ao cadastrar usuário', error: error.message });
+        return res.status(500).json({ message: 'Erro ao cadastrar cesto', error: error.message || error });
+    }
+}
+
+async function inserirCestoCheio(req, res) {
+    const { codUsuario } = req.body;
+    if (!codUsuario) {
+        return res.status(400).json({ error: 'codUsuario é obrigatório.' });
+    }
+    try {
+        const resultado = await CestoModel.inserirCestoCheio(req.body);
+        res.status(201).json(resultado);
+    } catch (error) {
+        console.error('Erro ao inserir cesto cheio:', error);
+        if (error && error.message && error.message.includes('cesto já existente')) {
+            return res.status(409).json({ message: error.message });
+        }
+        return res.status(500).json({ message: 'Erro ao cadastrar cesto cheio', error: error.message || error });
     }
 }
 
@@ -26,51 +43,117 @@ async function listar(req, res) {
         res.status(200).json(resultados);
     } catch (error) {
         console.error('Erro ao listar cestos:', error);
-        res.status(500).json({ message: 'Erro ao listar cestos', error: error.message });
+        res.status(500).json({ message: 'Erro ao listar cestos', error: error.message || error });
     }
 }
 
 async function buscarPorUsuario(req, res) {
     const { codUsuario } = req.params;
-    try {
-        const resultados = await CestoModel.buscarPorCod(codUsuario);
-        res.status(200).json(resultados);
+    const cod = parseInt(codUsuario, 10);
+    if (Number.isNaN(cod)) {
+        return res.status(400).json({ message: 'codUsuario inválido' });
     }
-    catch (error) {
-        console.error('Erro ao buscar cesto:', error);
-        res.status(500).json({ message: 'Erro ao buscar cesto', error: error.message });
+
+    try {
+        let resultados;
+        if (typeof CestoModel.buscarPorUsuario === 'function') {
+            resultados = await CestoModel.buscarPorUsuario(cod);
+        } else if (typeof CestoModel.buscarPorCod === 'function') {
+            resultados = await CestoModel.buscarPorCod(cod);
+        } else {
+            throw new Error('Método de busca por usuário não existe no modelo');
+        }
+
+        if (!resultados || (Array.isArray(resultados) && resultados.length === 0)) {
+            return res.status(404).json({ message: 'Nenhum cesto encontrado para esse usuário' });
+        }
+
+        res.status(200).json(resultados);
+    } catch (error) {
+        console.error('Erro ao buscar cesto por usuário:', error);
+        res.status(500).json({ message: 'Erro ao buscar cesto', error: error.message || error });
     }
 }
 
 async function buscar(req, res) {
     const { codCesto } = req.params;
+    console.log('Buscando cesto:', codCesto);
+    
+    const cod = parseInt(codCesto, 10);
+    if (Number.isNaN(cod)) {
+        return res.status(400).json({ message: 'codCesto inválido' });
+    }
+
     try {
-        const resultados = await CestoModel.buscar(codCesto);
+        const resultados = await CestoModel.buscar(cod);
+        console.log('Resultado da busca:', resultados);
+        
+        if (!resultados) {
+            return res.status(404).json({ message: 'Cesto não encontrado' });
+        }
         res.status(200).json(resultados);
     }
     catch (error) {
         console.error('Erro ao buscar cesto:', error);
-        res.status(500).json({ message: 'Erro ao buscar cesto', error: error.message });
+        res.status(500).json({ message: 'Erro ao buscar cesto', error: error.message || error });
     }
 }
 
 async function atualizarCesto(req, res) {
     const { codCesto } = req.params;
+    const cod = parseInt(codCesto, 10);
     const dadosAtualizados = req.body;
+    if (Number.isNaN(cod)) {
+        return res.status(400).json({ message: 'codCesto inválido' });
+    }
+
     try {
-        const resultado = await CestoModel.atualizarCesto(codCesto, dadosAtualizados);
+        const resultado = await CestoModel.atualizarCesto(cod, dadosAtualizados);
+        // dependendo do modelo, verifique se resultado indica sucesso/linhas afetadas
         res.status(200).json({ message: 'Cesto atualizado com sucesso', resultado });
     }
     catch (error) {
         console.error('Erro ao atualizar cesto:', error);
-        res.status(500).json({ message: 'Erro ao atualizar cesto', error: error.message });
+        res.status(500).json({ message: 'Erro ao atualizar cesto', error: error.message || error });
+    }
+}
+
+async function excluirCesto(req, res) {
+    const { codCesto } = req.params;
+    const cod = parseInt(codCesto, 10);
+    if (Number.isNaN(cod)) {
+        return res.status(400).json({ message: 'codCesto inválido' });
+    }
+
+    try {
+        // tenta métodos comuns de exclusão no modelo
+        let resultado;
+        if (typeof CestoModel.excluirCesto === 'function') {
+            resultado = await CestoModel.excluirCesto(cod);
+        } else if (typeof CestoModel.excluir === 'function') {
+            resultado = await CestoModel.excluir(cod);
+        } else {
+            throw new Error('Método de exclusão não existe no modelo');
+        }
+
+        // ajuste conforme o formato do retorno do seu model (ex.: número de linhas afetadas)
+        if (!resultado || (typeof resultado === 'number' && resultado === 0)) {
+            return res.status(404).json({ message: 'Cesto não encontrado' });
+        }
+
+        res.status(200).json({ message: 'Cesto excluído com sucesso', resultado });
+    } catch (error) {
+        console.error('Erro ao excluir cesto:', error);
+        res.status(500).json({ message: 'Erro ao excluir cesto', error: error.message || error });
     }
 }
 
 module.exports = {
-    inserir,
+    inserirCestoCheio,
+    inserirCestoVazio,
     listar,
     buscarPorUsuario,
     buscar,
-    atualizarCesto
+    atualizarCesto,
+    excluirCesto
 };

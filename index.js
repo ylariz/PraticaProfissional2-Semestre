@@ -217,5 +217,8 @@ app.get('/categorias', async(req,res)=>{
     }
 })
 
+// const cestoRoutes = require('./Routes/cestoRoutes');
+// app.use('/cestos', cestoRoutes);
 
-app.listen(porta, () => console.log(`API funcionando na porta ${porta}!`));
+
+app.listen(porta, () => console.log(`API funcionando em http://localhost:${porta}/!`));
