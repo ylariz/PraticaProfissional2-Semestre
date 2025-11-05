@@ -47,38 +47,40 @@ async function send() {
             body: JSON.stringify({ cpf, nome, nascimento, celular, email, senha }),
         });
 
-        const result = await response.json().catch(() => ({})); // evita crash se resposta vazia/HTML
+        const result = await response.json();
         if (!response.ok) {
-            console.error('Resposta /usuarios:', response.status, result);
             throw new Error(result.message || 'Erro ao cadastrar usuário');
         }
 
-        // extrai id do usuário retornado pelo servidor (ajuste o campo conforme seu backend)
-        const userId = result.codUsuario || result.id || result.cod_usuario;
-        if (!userId) {
-            console.warn('ID do usuário não retornado. Resultado:', result);
-            // opcional: abortar ou usar cpf como fallback
-            // throw new Error('ID do usuário não recebido do servidor');
-        }
+        if (!result.id_cliente) {
+            const idUsuario = await fetch(`http://localhost:1211/usuarios/id/${cpf}`, {
+                method: "GET",
+            });
 
-        const codUsuario = userId || await fetch(`http://localhost:1211/usuarios/id/${cpf}`)
-            .then(res => res.json())
-            .then(data => data[0]?.ID_CLIENTE);
-        const cestoResponse = await fetch(`http://localhost:1211/cestos/${codUsuario}`, {
+            idUsuario = await idUsuario.json();
+            result.id_cliente = idUsuario[0].ID_CLIENTE;
+            
+        }
+        
+        // Criar cesto usando o ID do usuário como parâmetro na URL
+        const cestoResponse = await fetch(`http://localhost:1211/cestos/${result.id_cliente}`, {
             method: "POST",
+            headers: {
+                "Accept": "application/json"
+            }
         });
 
-        const cestoResult = await cestoResponse.json().catch(() => ({}));
+
         if (!cestoResponse.ok) {
-            console.error('Resposta /cestos:', cestoResponse.status, cestoResult);
-            throw new Error(cestoResult.message || 'Erro ao criar cesto');
+            const cestoError = await cestoResponse.json();
+            throw new Error(cestoError.message || 'Erro ao criar cesto');
         }
 
         alert("Cadastro realizado com sucesso!");
-        window.location.href = "http://localhost:5502/pp_seg_sem_daroca_web/pages/initialPage.html";
+        window.location.href = "http://localhost:5503/pp_seg_sem_daroca_web/pages/initialPage.html";
 
     } catch (err) {
-        console.error("Erro na requisição:", err);
+        console.error("ERRO:", err);
         alert("Erro ao registrar: " + (err.message || err));
     }
 }
