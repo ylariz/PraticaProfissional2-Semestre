@@ -9,7 +9,7 @@ body {
     padding: 40px;
 }
 
-#titulo{
+#titulo {
     color: #000000;
 }
 
@@ -17,19 +17,25 @@ form {
     background-color: #fff;
     padding: 40px;
     width: 100%;
-    max-width: 700px; 
+    max-width: 700px;
     border-radius: 8px;
     box-sizing: border-box;
 }
 
-h1, #titulo{
-    text-align: center;   
+h1,
+#titulo {
+    text-align: center;
     font-weight: bold;
 
 }
 
-h1{
+p {
+    font-size: 17px;
+}
+
+h1 {
     color: #013C31;
+    margin-top: 30px;
 }
 
 input,
@@ -62,5 +68,23 @@ button {
 button:hover {
     background-color: #d17425;
 }
+
+.searchInputContainer {
+    display: none !important;
+}
+
+#footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario label {
+    color: #333333;
+}
+
 
 

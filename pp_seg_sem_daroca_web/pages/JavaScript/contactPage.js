@@ -21,3 +21,7 @@ fetch("./components/footer.html")
     .then(arq => {
         footer.innerHTML = arq;
     });
+
+
+
+
