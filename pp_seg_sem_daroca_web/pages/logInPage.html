@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logar</title>
+
+    <link rel="stylesheet" href="./components/palletOfColors.css">
     <link rel="stylesheet" href="./style/logInPageStyle.css">
+
     <script src="https://kit.fontawesome.com/6ca9c50dde.js" crossorigin="anonymous"></script>
 </head>
+
 <body>
     <!-- teste rebeca //
         Estou seguindo a seguinte lógica para nomear as classes:
@@ -33,24 +38,26 @@
             <h1 class="title">Bem-vindo(a) de volta!</h1>
             <h2 class="subtitle">faça o login para acessar sua conta</h2>
         </div>
-    
+
         <!--formulário de login-->
         <div class="formContainer">
             <form action="#" method="post" class="loginForm" id="bodyContainsFormFormloginForm">
                 <label for="emailInput" class="inputLabel">Email</label>
-                <input type="email" name="emailInput" id="emailInput" class="input" placeholder="Digite seu email" required>
-        
+                <input type="email" name="emailInput" id="emailInput" class="input" placeholder="Digite seu email"
+                    required>
+
                 <label for="passwordInput" class="inputLabel">Senha</label>
-                <input type="password" name="passwordInput" id="passwordInput" class="input" placeholder="Digite sua senha" required>
-        
-                <button type="submit" class="sendBtn" onclick="getUser()"">Entrar</button>
+                <input type="password" name="passwordInput" id="passwordInput" class="input"
+                    placeholder="Digite sua senha" required>
+
+                <button type="submit" class="sendBtn" onclick="getUser(event)">Entrar</button>
             </form>
-    
+
             <div class="lineDiv"></div>
             <p class="registerText">
-                É novo(a) por aqui? <a href="./registerPage.html" id="registerPageLink">Crie sua conta agora!</a> 
+                É novo(a) por aqui? <a href="./registerPage.html" id="registerPageLink">Crie sua conta agora!</a>
             </p>
-    
+
         </div>
     </div>
 
@@ -59,5 +66,7 @@
 
 </body>
 
-    <script src="./JavaScript/loginPage.js"></script>
+
+<script src="./JavaScript/loginPage.js"></script>
+
 </html>

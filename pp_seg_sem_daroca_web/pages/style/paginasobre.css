@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Atma:wght@300;400;500;600;700&family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Freckle+Face&family=Unkempt:wght@400;700&display=swap');
 
 
-@import url('../components/palletOfColors.css');
+/* @import url(../components/palletOfColors.css); nao precisa mais do import pois ele estava dando erro no console das paginas, agora estou chamando ele diretamente no html */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 

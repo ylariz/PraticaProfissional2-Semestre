@@ -1,4 +1,4 @@
-@import url(../components/palletOfColors.css);
+/* @import url(../components/palletOfColors.css); nao precisa mais do import pois ele estava dando erro no console das paginas, agora estou chamando ele diretamente no html */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 *{

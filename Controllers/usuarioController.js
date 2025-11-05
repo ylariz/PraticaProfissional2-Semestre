@@ -9,7 +9,8 @@ async function inserir(req, res) {
 
     try {
         const resultado = await UsuarioModel.inserirUsuario(req.body);
-        res.status(201).json(resultado);
+        // res.status(201).json(resultado);
+        res.status(201).json({ message: 'Usuário cadastrado com sucesso!', id: resultado.id_cliente });
     } catch (error) {
         console.error('Erro ao inserir usuário:', error.message);
         if (error.message.includes('Usuário já existente')) {
@@ -19,13 +20,31 @@ async function inserir(req, res) {
     }
 }
 
-async function getIdUsuario(cpf) {
+// async function getIdUsuario(cpf) {
+//     console.log('DEBUG: CPF recebido para busca de ID:', cpf);
+//     try {
+//         const resultado = await UsuarioModel.buscarIDporCPF(cpf);
+//         return resultado;
+//     } catch (error) {
+//         console.error('Erro ao buscar ID do usuário:', error.message);
+//         throw error;
+//     }
+// }
+
+async function getIdUsuario(req, res) {
+    const { cpf } = req.params;
+
+    console.log('DEBUG: CPF recebido para busca de ID:', cpf);
+
+    if (!cpf) {
+        return res.status(400).json({ mensagem: 'CPF não fornecido na URL' })
+    }
     try {
         const resultado = await UsuarioModel.buscarIDporCPF(cpf);
-        return resultado;
+        res.json(resultado);
     } catch (error) {
         console.error('Erro ao buscar ID do usuário:', error.message);
-        throw error;
+        res.status(500).json({ message: 'Erro ao buscar ID do usuário', error: error.message });
     }
 }
 
@@ -42,8 +61,15 @@ async function buscar(req, res) {
     try {
         const { email } = req.params;
         const usuarios = await UsuarioModel.buscarPorEmail(email);
+        if (usuarios) {
+            usuarios.senha = String(usuarios.SENHA).trim() // add esse trem
+
+            delete usuarios.SENHA;
+            console.log('Senha do BD (NORMALIZADA):', usuarios.senha)
+        }
         res.json(usuarios);
     } catch (error) {
+        console.error('Erro ao buscar usuário:', error.message);
         res.status(500).json({ mensagem: 'Erro ao buscar usuarios.' });
     }
 }

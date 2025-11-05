@@ -44,7 +44,7 @@ async function buscarPorEmail(email) {
         .input('email', mssql.VarChar, email)
         .query("SELECT * FROM DAROCA.USUARIO WHERE EMAIL = @email");
 
-    return result.recordset;
+    return result.recordset[0];
 }
 
 async function buscarIDporCPF(cpf) {

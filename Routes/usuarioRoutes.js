@@ -3,8 +3,8 @@ const router = express.Router();
 const UsuarioController = require('../Controllers/usuarioController');
 
 router.get('/', UsuarioController.listar);
-router.get('/:email', UsuarioController.buscar);
-router.get('/id/:cpf', UsuarioController.getIdUsuario);
+router.get('/id/:cpf', UsuarioController.getIdUsuario); 
+router.get('/:email', UsuarioController.buscar); 
 router.post('/', UsuarioController.inserir);
 router.delete('/:cpf', UsuarioController.excluir);
 

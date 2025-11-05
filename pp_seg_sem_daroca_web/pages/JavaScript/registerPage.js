@@ -17,11 +17,11 @@ fetch('./components/footer.html')
 async function send() {
     const cpf = document.getElementById("cpf").value.trim();
     const nome = document.getElementById("nome").value.trim();
-    const nascimento = document.getElementById("dataNascimento").value;
+    const nascimento = document.getElementById("dataNascimento").value.trim();
     const celular = document.getElementById("celular").value.trim();
     const email = document.getElementById("email").value.trim();
-    const senha = document.getElementById("senha").value;
-    const confirmarSenha = document.getElementById("ConfirmarSenha").value;
+    const senha = document.getElementById("senha").value.trim();
+    const confirmarSenha = document.getElementById("ConfirmarSenha").value.trim();
 
     if (!cpf || !nome || !nascimento || !celular || !email || !senha || !confirmarSenha) {
         alert("Todos os campos são obrigatórios!");
