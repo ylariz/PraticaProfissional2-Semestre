@@ -1,4 +1,8 @@
 select * from DAROCA.USUARIO
+select * from DAROCA.CESTO
+
+DELETE FROM DAROCA.USUARIO
+WHERE EMAIL NOT IN ('consertarerrologin@gmail.com', 'agoravai@gmail.com');
 
 ALTER TABLE DAROCA.USUARIO
 ALTER COLUMN CPF VARCHAR(14);
