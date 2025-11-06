@@ -89,10 +89,21 @@ async function excluir(req, res) {
     }
 }
 
+
+// rota para obter o perfil do usuário autenticado
+async function perfil(req, res) {
+    const userId = req.user.id;
+    const user = await UsuarioModel.buscarPorId(userId);
+    res.json(user);
+}
+
+
+
 module.exports = {
     inserir,
     listar,
     buscar,
     getIdUsuario,
-    excluir
+    excluir,
+    perfil
 };

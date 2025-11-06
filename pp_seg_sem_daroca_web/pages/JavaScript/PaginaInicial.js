@@ -298,3 +298,30 @@ function configurarBarraPesquisa() {
 // </div>
 // document.querySelector('.menuCategoria').innerHTML = categorias;
 
+
+
+
+
+
+
+
+
+
+
+// Função para verificar autenticação
+
+function verificaAuth() {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        window.location.href = '/pp_seg_sem_daroca_web/pages/loginPage.html';
+    }
+}
+
+// verificaAuth();
+
+
+// função de logout
+function logout() {
+    localStorage.removeItem('token');
+    window.location.href = '/pp_seg_sem_daroca_web/pages/loginPage.html';
+}

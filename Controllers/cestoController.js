@@ -8,7 +8,7 @@ async function inserirCestoVazio(req, res) {
     }
 
     try {
-        const resultado = await CestoModel.inserirCesto(req.body);
+        const resultado = await CestoModel.inserirCestoVazio(codUsuario);
         res.status(201).json(resultado);
     } catch (error) {
         console.error('Erro ao inserir cesto:', error);

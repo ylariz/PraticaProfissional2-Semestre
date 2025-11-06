@@ -69,6 +69,16 @@ try {
     process.exit(1);
 }
 
+try {
+
+    // rota de autenticação POST http://localhost:1211/auth/login
+    const authRoutes = require('./Routes/authRoutes');
+    app.use('/auth', authRoutes);
+}catch (error) {
+    console.error('Erro ao carregar rotas de autenticação:', error);
+    process.exit(1);
+}
+
 // Rota principal
 app.get("/", (req, res) => {
     res.json({ mensagem: "API Da Roça em execução" });

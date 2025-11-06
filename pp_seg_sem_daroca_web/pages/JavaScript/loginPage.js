@@ -23,6 +23,11 @@ async function getUser(event) {
   const email = document.getElementById("emailInput").value.trim();
   const senha = document.getElementById("passwordInput").value.trim();
 
+  // sessão de autenticação
+
+
+
+
   // se a senha e o email coincidirem com os dados do usuário com o mesmo email
   // logar
   //se não
@@ -64,4 +69,37 @@ async function getUser(event) {
     console.error("Erro no login:", error);
     alert("Erro ao tentar fazer login.");
   }
+}
+
+
+
+//com autenticação JWT
+
+async function login() {
+    const email = document.getElementById('email').value;
+    const senha = document.getElementById('senha').value;
+
+    try {
+        const response = await fetch('http://localhost:1211/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email, senha })
+        });
+
+        const data = await response.json();
+        
+        if (!response.ok) {
+            throw new Error(data.message);
+        }
+
+        // Guarda o token
+        localStorage.setItem('token', data.token);
+        
+        // Redireciona
+        window.location.href = '/pp_seg_sem_daroca_web/pages/initialPage.html';
+    } catch (error) {
+        alert('Erro no login: ' + error.message);
+    }
 }

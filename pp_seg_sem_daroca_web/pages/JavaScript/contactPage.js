@@ -24,4 +24,13 @@ fetch("./components/footer.html")
 
 
 
+// Função para verificar autenticação
 
+function verificaAuth() {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        window.location.href = '/pp_seg_sem_daroca_web/pages/loginPage.html';
+    }
+}
+
+// verificaAuth();
