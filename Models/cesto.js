@@ -166,6 +166,16 @@ async function atualizarCesto(codCesto, dadosAtualizados) {
 
 
 
+async function produtosNoCesto(codCesto) {
+    const pool = await mssql.connect();
+    const result = await pool.request()
+        .input('codCesto', mssql.Int, codCesto)
+        .query(`
+            SELECT * FROM DAROCA.PRODUTO_NO_CESTO WHERE COD_CESTO = @codCesto;
+        `);
+    return result.recordset;
+}
+
 
 module.exports = {
     inserirCestoVazio,
@@ -174,5 +184,6 @@ module.exports = {
     buscarPorCod,
     buscar,
     excluirCesto,
-    atualizarCesto
+    atualizarCesto,
+    produtosNoCesto
 };

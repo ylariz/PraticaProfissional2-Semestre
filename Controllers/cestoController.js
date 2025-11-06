@@ -148,6 +148,22 @@ async function excluirCesto(req, res) {
     }
 }
 
+
+async function buscarProdutosCesto(req, res) {
+    const { codCesto } = req.params;
+    const cod = parseInt(codCesto, 10);
+    if (Number.isNaN(cod)) {
+        return res.status(400).json({ message: 'codCesto inválido' });
+    }
+    try {
+        const produtos = await CestoModel.produtosNoCesto(cod);
+        res.status(200).json(produtos);
+    } catch (error) {
+        console.error('Erro ao buscar produtos no cesto:', error);
+        res.status(500).json({ message: 'Erro ao buscar produtos no cesto', error: error.message || error });
+    }
+}
+
 module.exports = {
     inserirCestoCheio,
     inserirCestoVazio,
@@ -155,5 +171,6 @@ module.exports = {
     buscarPorUsuario,
     buscar,
     atualizarCesto,
-    excluirCesto
+    excluirCesto,
+    buscarProdutosCesto
 };
