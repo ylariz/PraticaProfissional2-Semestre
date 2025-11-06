@@ -1,36 +1,47 @@
 const { mssql } = require('../Config/db');
+const bcrypt = require('bcryptjs');
 
 async function inserirUsuario(usuario) {
     const { cpf, nome, nascimento, celular, email, senha } = usuario;
+
+    // gerar hash
+    const salt = await bcrypt.genSalt(10);
+    const senhaHash = await bcrypt.hash(senha, salt);
 
     const pool = await mssql.connect();
 
     const queryExiste = `SELECT COUNT(*) AS total FROM DAROCA.USUARIO WHERE cpf = @cpf OR email = @email`;
 
     const result = await pool.request()
-        .input('cpf', mssql.VarChar, cpf)
-        .input('email', mssql.VarChar, email)
+        .input('cpf', mssql.VarChar(50), cpf)
+        .input('email', mssql.VarChar(255), email)
         .query(queryExiste);
 
     if (result.recordset[0].total > 0) {
-        throw new Error('Erro ao inserir. Usuário já existente (CPF ou E-mail)');
+        throw new Error('Usuário já existe');
     }
 
     const queryInsert = `
         INSERT INTO DAROCA.USUARIO (cpf, nome, nascimento, celular, email, senha)
+        OUTPUT INSERTED.ID_CLIENTE
         VALUES (@cpf, @nome, @nascimento, @celular, @email, @senha)
     `;
 
-    await pool.request()
-        .input('cpf', mssql.VarChar, cpf)
-        .input('nome', mssql.VarChar, nome)
+    const insertResult = await pool.request()
+        .input('cpf', mssql.VarChar(50), cpf)
+        .input('nome', mssql.VarChar(255), nome)
         .input('nascimento', mssql.Date, nascimento)
-        .input('celular', mssql.VarChar, celular)
-        .input('email', mssql.VarChar, email)
-        .input('senha', mssql.VarChar, senha) // ATENÇÃO: Considere usar hash na senha!
+        .input('celular', mssql.VarChar(50), celular)
+        .input('email', mssql.VarChar(255), email)
+        .input('senha', mssql.VarChar(255), senhaHash)
         .query(queryInsert);
 
-    return { message: 'Usuário cadastrado com sucesso!' };
+    await pool.close();
+
+    return {
+        message: 'Usuário cadastrado com sucesso!',
+        id_cliente: insertResult.recordset[0].ID_CLIENTE
+    };
 }
 
 async function listarUsuarios() {
@@ -63,53 +74,6 @@ async function excluirUsuario(cpf) {
 
     return result.rowsAffected[0];
 }
-
-
-// sessão nova de autenticação com JWT e bcryptjs
-
-const bcrypt = require('bcryptjs');
-
-async function inserirUsuarioComAuth(usuario) {
-    const { cpf, nome, nascimento, celular, email, senha } = usuario;
-
-
-    // Hash da senha antes de salvar
-    const salt = await bcrypt.genSalt(10);
-    const senhaHash = await bcrypt.hash(senha, salt);
-
-    const pool = await mssql.connect();
-
-    const queryExiste = `SELECT COUNT(*) AS total FROM DAROCA.USUARIO WHERE cpf = @cpf OR email = @email`;
-
-    const result = await pool.request()
-        .input('cpf', mssql.VarChar, cpf)
-        .input('email', mssql.VarChar, email)
-        .query(queryExiste);
-
-    if (result.recordset[0].total > 0) {
-        throw new Error('Erro ao inserir. Usuário já existente (CPF ou E-mail)');
-    }
-
-    const queryInsert = `
-        INSERT INTO DAROCA.USUARIO (cpf, nome, nascimento, celular, email, senha)
-        VALUES (@cpf, @nome, @nascimento, @celular, @email, @senha)
-    `;
-
-    await pool.request()
-        .input('cpf', mssql.VarChar, cpf)
-        .input('nome', mssql.VarChar, nome)
-        .input('nascimento', mssql.Date, nascimento)
-        .input('celular', mssql.VarChar, celular)
-        .input('email', mssql.VarChar, email)
-        .input('senha', mssql.VarChar, senha) // ATENÇÃO: Considere usar hash na senha!
-        .query(queryInsert);
-
-    return { message: 'Usuário cadastrado com sucesso!' };
-}
-
-
-
-
 
 module.exports = {
     inserirUsuario,
