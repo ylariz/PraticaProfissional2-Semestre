@@ -4,9 +4,8 @@ const UsuarioController = require('../Controllers/usuarioController');
 
 
 // rota protegida para obter o perfil do usuário autenticado
-const { perfil } = require('../Controllers/usuarioController.js');
 const { verificarToken } = require('../Middlewares/authMiddleware.js');
-router.get('/perfil', verificarToken, perfil);
+router.get('/perfil', verificarToken, UsuarioController.perfil);
 // ---------------------------------------------------------
 
 router.get('/', UsuarioController.listar);

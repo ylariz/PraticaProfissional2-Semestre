@@ -75,9 +75,14 @@ async function getUser(event) {
 
 //com autenticação JWT
 
-async function login() {
-    const email = document.getElementById('email').value;
-    const senha = document.getElementById('senha').value;
+async function login(event) {
+
+  if (event && typeof event.preventDefault === 'function') {
+    event.preventDefault();
+  }
+
+  const email = document.getElementById("emailInput").value.trim();
+  const senha = document.getElementById("passwordInput").value.trim();
 
     try {
         const response = await fetch('http://localhost:1211/auth/login', {
@@ -96,9 +101,11 @@ async function login() {
 
         // Guarda o token
         localStorage.setItem('token', data.token);
+
+        console.log('Token JWT recebido:', data.token);
         
         // Redireciona
-        window.location.href = '/pp_seg_sem_daroca_web/pages/initialPage.html';
+        window.location.href = "/pp_seg_sem_daroca_web/pages/initialPage.html";
     } catch (error) {
         alert('Erro no login: ' + error.message);
     }

@@ -4,6 +4,8 @@ const cors = require('cors');
 const { conectaBD } = require('./Config/db');
 
 const app = express();
+app.use(express.urlencoded({ extended: true }));
+// app.use(express.json());
 const porta = process.env.PORTA || 1211;
 
 const allowedOrigins = ['http://localhost:1211', 'http://localhost:5503', 'http://127.0.0.1:5503'];
