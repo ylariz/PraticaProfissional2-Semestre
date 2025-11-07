@@ -81,6 +81,14 @@ try {
     process.exit(1);
 }
 
+try{
+    const pedidoRoutes = require('./Routes/pedidoRoutes');
+    app.use('/pedido',pedidoRoutes);
+}catch(error){
+    console.error('Erro ao carregar as rotas de pedidos');
+    process.exit(1);
+}
+
 // Rota principal
 app.get("/", (req, res) => {
     res.json({ mensagem: "API Da Roça em execução" });
