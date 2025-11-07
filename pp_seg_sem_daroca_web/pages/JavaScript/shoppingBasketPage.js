@@ -94,12 +94,16 @@ async function carregarUsuario() {
 
     if (!resposta.ok) {
       console.log('Falha ao carregar dados do usuário.');
+      
       return;
     }
 
     const data = await resposta.json();
     console.log("Usuário carregado:", data);
 
+    
+    
+    
     // Ajustar conforme o retorno real da API
     const usuario = data.usuario || data.user || data;
     if (!usuario || !usuario._id) {
@@ -107,15 +111,68 @@ async function carregarUsuario() {
       return;
     }
 
+
+    // PEGANDO O CESTO DO CLIENTE  
+    
+    const res = await fetch('http://localhost:1211/usuario/cesto',{
+      method: 'GET',
+      body: {"codUsuario":usuario._id}
+    });
+
+    const idcesto = await res.json();
+
+    if(idcesto==null){
+      await fetch(`http://localhost:1211/cestos/vazio/${usuario._id}`, {
+        method: 'POST',
+      });
+
+      const novoCesto = await fetch(`http://localhost:1211/cestos/usuario/${usuario._id}`,{
+        method: 'GET'
+      })
+
+      const codCesto = novoCesto[0].COD_CESTO;
+
+      await fetch('http://localhost:1211/usuario/cesto',{
+        method: 'PATCH',
+        body: {
+          "idUsuario":usuario._id,
+          "codCesto":codCesto
+        }
+      });
+    }
+
     // 🟢 Salva nome do usuário no localStorage
     localStorage.setItem("usuarioNome", usuario.nome || "Usuário");
-
-    await getCesto(usuario);
+    
+    // await getCesto(usuario);
 
   } catch (erro) {
     console.error('Erro ao carregar dados do usuário:', erro);
   }
 }
+
+carregarUsuario();
+
+const title = document.getElementById("bodyContentOfPageTextTitle");
+
+const nome = localStorage.getItem("usuarioNome")
+
+title.innerText = nome+"---"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 async function getCesto(usuario) {

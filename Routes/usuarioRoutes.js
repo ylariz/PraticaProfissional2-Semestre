@@ -14,4 +14,8 @@ router.get('/email/:email', UsuarioController.buscar);
 router.post('/', UsuarioController.inserir);
 router.delete('/:cpf', UsuarioController.excluir);
 
+
+router.get('/cesto', UsuarioController.cestoCliente);
+router.patch('/cesto', UsuarioController.linkarCesto);
+
 module.exports = router;

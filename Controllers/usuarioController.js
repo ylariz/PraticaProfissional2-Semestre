@@ -98,6 +98,29 @@ async function perfil(req, res) {
 }
 
 
+async function cestoCliente(req,res) {
+    try{
+
+        const {codUsuario} = req.body;
+        const codCesto = await UsuarioModel.getCesto(codUsuario);
+        res.json(codCesto);
+    }catch(error){
+        res.status(500).json('não foi possível realizar a operação');
+    }
+
+}
+
+async function linkarCesto(req,res) {
+    try{
+        const {idUsuario, codCesto} = req.body;
+        const linkagem = await UsuarioModel.adicionarCesto(codCesto,idUsuario);
+        res.json(linkagem);
+    }catch(error){
+        res.status(500).json('não foi possível linkar o cliente a um cesto');
+    }
+}
+
+
 
 module.exports = {
     inserir,
@@ -105,5 +128,7 @@ module.exports = {
     buscar,
     getIdUsuario,
     excluir,
-    perfil
+    perfil,
+    cestoCliente,
+    linkarCesto
 };

@@ -1,5 +1,8 @@
 const { mssql } = require('../Config/db');
 const bcrypt = require('bcryptjs');
+const { atualizar } = require('./pedido');
+const { pool } = require('mssql');
+const { UPDATE } = require('sequelize/lib/query-types');
 
 async function inserirUsuario(usuario) {
     const { cpf, nome, nascimento, celular, email, senha } = usuario;
@@ -75,10 +78,42 @@ async function excluirUsuario(cpf) {
     return result.rowsAffected[0];
 }
 
+
+async function getCesto(id_cliente){
+    try{
+        const pool = await mssql.connect();
+        const result = await pool.request()
+            .input('idCliente',mssql.Int, id_cliente)
+            .query('SELECT COD_CESTO FROM DAROCA.USUARIO WHERE ID_CLIENTE = @idCliente')
+        return result.recordset;
+    }catch(error){
+        console.log('não foi possível resgatar o cesto do cliente',error);
+    }
+}
+
+async function adicionarCesto(idCesto,idCliente){
+    if(!idCesto){ console.log('identificador do cesto necessário para linkagem com cliente')}
+    if(Number.isNaN(idCesto)){ console.log('identificador do cesto inválido, linkagem com cliente não é possível')}
+    if(!idCliente){ console.log('identificador do cliente necessário para linkagem com cesto')}
+    if(Number.isNaN(idCliente)){ console.log('identificador do cliente inválido, linkagem com cesto não é possível')}
+    try{
+        const pool = await mssql.connect();
+        const result = await pool.request()
+            .input('idCesto',mssql.Int,idCesto)
+            .input('idCliente',mssql.Int,idCliente)
+            .query('UPDATE DAROCA.USUARIO SET COD_CESTO = @idCesto WHERE ID_CLIENTE = @idCliente')
+        return result.rowsAffected[0];
+    }catch(error){
+        console.log('não foi possível linkar um cesto ao cliente');
+    }
+}
+
 module.exports = {
     inserirUsuario,
     listarUsuarios,
     buscarPorEmail,
     buscarIDporCPF,
-    excluirUsuario
+    excluirUsuario,
+    getCesto,
+    adicionarCesto
 };

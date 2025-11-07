@@ -1,8 +1,13 @@
 const { mssql } = require('../Config/db');
 
 async function listarProdutos() {
-    const result = await mssql.query("SELECT * FROM daroca.produto");
-    return result.recordset;
+    try{
+        const result = await mssql.query("SELECT * FROM DAROCA.PRODUTO");
+        return result.recordset;
+
+    }catch(error){
+        console.log('erro ao resgatar produtos no banco de dados:', error)
+    }
 }
 
 async function buscarPorCod(cod) {
