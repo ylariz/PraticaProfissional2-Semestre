@@ -18,4 +18,6 @@ router.delete('/:cpf', UsuarioController.excluir);
 router.get('/cesto', UsuarioController.cestoCliente);
 router.patch('/cesto', UsuarioController.linkarCesto);
 
+router.get('/:token', UsuarioController.getUsuarioPorToken);
+
 module.exports = router;

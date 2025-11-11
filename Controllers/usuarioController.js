@@ -121,6 +121,29 @@ async function linkarCesto(req,res) {
 }
 
 
+async function getUsuarioPorToken(req, res) {
+    try{
+        const { token } = req.body;
+        if(!token){
+            return res.status(400).json({ message: 'Token não fornecido no corpo da requisição.' });
+        }
+    
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const id = decoded.id;
+        const usuario = await UsuarioModel.buscarPorId(id);
+
+        if(!usuario) {
+            return res.status(404).json({ message: 'Usuário não encontrado para o token fornecido.' });
+        }
+
+        res.json(usuario);
+
+    }catch(error){
+        console.error('Erro ao buscar usuário por token:', error.message);
+        res.status(500).json({ message: 'Erro ao buscar usuário por token', error: error.message });
+    }
+}
+
 
 module.exports = {
     inserir,
@@ -130,5 +153,6 @@ module.exports = {
     excluir,
     perfil,
     cestoCliente,
-    linkarCesto
+    linkarCesto,
+    getUsuarioPorToken
 };

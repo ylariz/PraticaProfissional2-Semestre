@@ -6,7 +6,7 @@ const navBar = document.getElementById("nav-bar");
 const footer = document.getElementById("footer");
 
 // Carrega o HTML da navbar
-fetch("./components/nav-bar.html")
+fetch("../components/nav-bar.html")
   .then(resp => resp.text())
   .then(arq => {
     navBar.innerHTML = arq;
@@ -51,11 +51,26 @@ navBar.style.top = "0";
 navBar.style.zIndex = "1000";
 
 // Carrega o footer
-fetch("./components/footer.html")
+fetch("../components/footer.html")
   .then(resp => resp.text())
   .then(arq => {
     footer.innerHTML = arq;
   });
+
+
+
+
+fetch("http://localhost:1211/usuario/")
+
+
+
+
+
+
+
+
+
+
 
 
 //------------------------------------------------------
@@ -65,7 +80,7 @@ fetch("./components/footer.html")
 function verificaAuth() {
   const token = localStorage.getItem('token');
   if (!token) {
-    window.location.href = '/pp_seg_sem_daroca_web/pages/loginPage.html';
+    window.location.href = '/web/Pg_login/loginPage.html';
     return false;
   }
   return true;

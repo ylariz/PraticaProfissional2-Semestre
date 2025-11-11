@@ -213,7 +213,7 @@ function sandToCarrinho(produtoIndex) {
 
 const navBar = document.getElementById("fetchNavBar");
 
-fetch("./components/nav-bar.html")
+fetch("../components/nav-bar.html")
     .then(resp => {
         return resp.text();
     })
@@ -227,7 +227,7 @@ navBar.style.top = "0";
 navBar.style.zIndex = "1000";
 
 const footer = document.getElementById("footer");
-fetch('./components/footer.html')
+fetch('../components/footer.html')
     .then(response => response.text())
     .then(html => {
         document.body.insertAdjacentHTML('beforeend', html);
@@ -313,7 +313,7 @@ function configurarBarraPesquisa() {
 function verificaAuth() {
     const token = localStorage.getItem('token');
     if (!token) {
-        window.location.href = '/pp_seg_sem_daroca_web/pages/loginPage.html';
+        window.location.href = '/web/Pg_login/loginPage.html';
     }
 }
 
@@ -323,5 +323,5 @@ function verificaAuth() {
 // função de logout
 function logout() {
     localStorage.removeItem('token');
-    window.location.href = '/pp_seg_sem_daroca_web/pages/loginPage.html';
+    window.location.href = '/web/Pg_login/loginPage.html';
 }

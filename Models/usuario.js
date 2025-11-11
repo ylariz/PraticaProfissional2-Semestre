@@ -108,6 +108,14 @@ async function adicionarCesto(idCesto,idCliente){
     }
 }
 
+async function buscarPorId(id) {
+    const pool = await mssql.connect();
+    const result = await pool.request()
+        .input('id', mssql.VarChar, id)
+        .query("SELECT * FROM DAROCA.USUARIO WHERE ID_CLIENTE = @id");
+    return result.recordset[0];
+}
+
 module.exports = {
     inserirUsuario,
     listarUsuarios,
@@ -115,5 +123,6 @@ module.exports = {
     buscarIDporCPF,
     excluirUsuario,
     getCesto,
-    adicionarCesto
+    adicionarCesto,
+    buscarPorId
 };

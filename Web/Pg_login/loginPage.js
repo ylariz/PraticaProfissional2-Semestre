@@ -2,7 +2,7 @@
 
 const backbtn = document.getElementById('backbtn');
 
-fetch('./components/backbtn.html')
+fetch('../components/backbtn.html')
   .then(resp => resp.text())
   .then(html => {
     document.body.insertAdjacentHTML('beforeend', html);
@@ -10,7 +10,7 @@ fetch('./components/backbtn.html')
 
 
 const footer = document.getElementById("footer");
-fetch('./components/footer.html')
+fetch('../components/footer.html')
   .then(response => response.text())
   .then(html => {
     document.body.insertAdjacentHTML('beforeend', html);
@@ -105,7 +105,7 @@ async function login(event) {
         console.log('Token JWT recebido:', data.token);
         
         // Redireciona
-        window.location.href = "/pp_seg_sem_daroca_web/pages/initialPage.html";
+        window.location.href = "web/Pg_Inicial/initialPage.html";
     } catch (error) {
         alert('Erro no login: ' + error.message);
     }
