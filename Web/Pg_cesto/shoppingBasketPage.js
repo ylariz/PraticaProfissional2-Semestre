@@ -59,24 +59,25 @@ fetch("../components/footer.html")
 
 
 
-const id_cliente = localStorage.getItem('id_cliente');
 const token = localStorage.getItem('token');
 
-if(!id_cliente || !token){
+if(!token){
   alert("Por favor, faça login para acessar o cesto de compras.");
   window.location.href = "../Pg_login/login.html";
+}else{
+  console.log("Token encontrado:", token);
 }
 
 const contentPage = document.getElementById('contentPage');
 
 async function carregarUsuario() {
     try {
-        const response = await fetch('http://localhost:1211/usuarios/id', {
-            method: 'POST',
+        const response = await fetch(`http://localhost:1211/usuarios/token/${token}`, {
+            method: 'GET',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`,
             },
-            body: JSON.stringify({ id: id_cliente })
         });
 
         if (!response.ok) {
@@ -84,10 +85,12 @@ async function carregarUsuario() {
         }
 
         try{
-          const user = await response.json(); // aqui você transforma a resposta em objeto JS
+          const  user = await response.json(); // aqui você transforma a resposta em objeto JS
   
-          const nome = user.nome;
-          const id_cesto = user.cod_cesto;
+          const nome = user.NOME;
+          const id_cesto = user.COD_CESTO;
+
+          console.log(nome, id_cesto);
   
           contentPage.innerHTML = `
               <h1 class="contentOfPageTitle" id="bodyTitle">
