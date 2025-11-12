@@ -1,4 +1,21 @@
 const UsuarioModel = require('../Models/usuario');
+const jwt = require('jsonwebtoken');
+
+async function getUserbyId(req, res) {
+    try {
+        const { id } = req.body;
+        const usuario = await UsuarioModel.buscarPorId(id);
+        console.log('DEBUG: Usuário encontrado:', usuario);
+        if (!usuario) {
+            return res.status(404).json({ message: 'Usuário não encontrado' });
+        }
+        res.json(usuario);
+    } catch (error) {
+        console.error('Erro ao buscar usuário por ID:', error.message);
+        res.status(500).json({ message: 'Erro ao buscar usuário por ID', error: error.message });
+    }
+}
+
 
 async function inserir(req, res) {
     const { cpf, nome, nascimento, celular, email, senha } = req.body;
@@ -126,12 +143,13 @@ async function linkarCesto(req,res) {
 
 async function getUsuarioPorToken(req, res) {
     try{
-        const { token } = req.body;
+        const { token } = req.params;
         if(!token){
             return res.status(400).json({ message: 'Token não fornecido no corpo da requisição.' });
         }
     
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = jwt.verify(token, process.env.SECRET);
+        console.log('DEBUG decoded:', decoded);
         const id = decoded.id;
         const usuario = await UsuarioModel.buscarPorId(id);
 
@@ -149,6 +167,7 @@ async function getUsuarioPorToken(req, res) {
 
 
 module.exports = {
+    getUserbyId,
     inserir,
     listar,
     buscar,

@@ -1,9 +1,8 @@
-const { mssql } = require('../Config/db');
+const { mssql, stringSQL } = require('../Config/db');
 const bcrypt = require('bcryptjs');
 const { atualizar } = require('./pedido');
 const { pool } = require('mssql');
 const { UPDATE } = require('sequelize/lib/query-types');
-const { config } = require('dotenv');
 
 async function inserirUsuario(usuario) {
     const { cpf, nome, nascimento, celular, email, senha } = usuario;
@@ -12,7 +11,7 @@ async function inserirUsuario(usuario) {
     const salt = await bcrypt.genSalt(10);
     const senhaHash = await bcrypt.hash(senha, salt);
 
-    const pool = await mssql.connect(config);
+    const pool = await mssql.connect(stringSQL);
 
     const queryExiste = `SELECT COUNT(*) AS total FROM DAROCA.USUARIO WHERE cpf = @cpf OR email = @email`;
 
@@ -54,7 +53,7 @@ async function listarUsuarios() {
 }
 
 async function buscarPorEmail(email) {
-    const pool = await mssql.connect(config);
+    const pool = await mssql.connect(stringSQL);
     const result = await pool.request()
         .input('email', mssql.VarChar, email)
         .query("SELECT * FROM DAROCA.USUARIO WHERE EMAIL = @email");
@@ -64,7 +63,7 @@ async function buscarPorEmail(email) {
 }
 
 async function buscarIDporCPF(cpf) {
-    const pool = await mssql.connect(config);
+    const pool = await mssql.connect(stringSQL);
     const result = await pool.request()
         .input('cpf', mssql.VarChar, cpf)
         .query("SELECT ID_CLIENTE FROM DAROCA.USUARIO WHERE CPF = @cpf");
@@ -75,7 +74,7 @@ async function buscarIDporCPF(cpf) {
 }
 
 async function excluirUsuario(cpf) {
-    const pool = await mssql.connect(config);
+    const pool = await mssql.connect(stringSQL);
     const result = await pool.request()
         .input('cpf', mssql.VarChar, cpf)
         .query("DELETE FROM DAROCA.USUARIO WHERE CPF = @cpf");
@@ -87,7 +86,7 @@ async function excluirUsuario(cpf) {
 
 async function getCesto(id_cliente){
     try{
-        const pool = await mssql.connect(config);
+        const pool = await mssql.connect(stringSQL);
         const result = await pool.request()
             .input('idCliente',mssql.Int, id_cliente)
             .query('SELECT COD_CESTO FROM DAROCA.USUARIO WHERE ID_CLIENTE = @idCliente')
@@ -105,7 +104,7 @@ async function adicionarCesto(idCesto,idCliente){
     if(!idCliente){ console.log('identificador do cliente necessário para linkagem com cesto')}
     if(Number.isNaN(idCliente)){ console.log('identificador do cliente inválido, linkagem com cesto não é possível')}
     try{
-        const pool = await mssql.connect(config);
+        const pool = await mssql.connect(stringSQL);
         const result = await pool.request()
             .input('idCesto',mssql.Int,idCesto)
             .input('idCliente',mssql.Int,idCliente)
@@ -119,9 +118,9 @@ async function adicionarCesto(idCesto,idCliente){
 }
 
 async function buscarPorId(id) {
-    const pool = await mssql.connect(config);
+    const pool = await mssql.connect(stringSQL);
     const result = await pool.request()
-        .input('id', mssql.VarChar, id)
+        .input('id', mssql.Int, id)
         .query("SELECT * FROM DAROCA.USUARIO WHERE ID_CLIENTE = @id");
 
     await pool.close();
@@ -129,6 +128,7 @@ async function buscarPorId(id) {
 }
 
 module.exports = {
+    
     inserirUsuario,
     listarUsuarios,
     buscarPorEmail,

@@ -59,272 +59,49 @@ fetch("../components/footer.html")
 
 
 
+const id_cliente = localStorage.getItem('id_cliente');
+const token = localStorage.getItem('token');
 
-fetch("http://localhost:1211/usuario/")
-
-
-
-
-
-
-
-
-
-
-
-
-//------------------------------------------------------
-// AUTENTICAÇÃO
-//------------------------------------------------------
-
-function verificaAuth() {
-  const token = localStorage.getItem('token');
-  if (!token) {
-    window.location.href = '/web/Pg_login/loginPage.html';
-    return false;
-  }
-  return true;
+if(!id_cliente || !token){
+  alert("Por favor, faça login para acessar o cesto de compras.");
+  window.location.href = "../Pg_login/login.html";
 }
 
-if (verificaAuth()) {
-  carregarUsuario();
-}
-
-
-//------------------------------------------------------
-// CARREGAR USUÁRIO E CESTO
-//------------------------------------------------------
+const contentPage = document.getElementById('contentPage');
 
 async function carregarUsuario() {
-  const token = localStorage.getItem('token');
+    try {
+        const response = await fetch('http://localhost:1211/usuarios/id', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ id: id_cliente })
+        });
 
-  try {
-    const resposta = await fetch('http://localhost:1211/auth/me', {
-      method: 'GET',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      }
-    });
-
-    if (!resposta.ok) {
-      console.log('Falha ao carregar dados do usuário.');
-      
-      return;
-    }
-
-    const data = await resposta.json();
-    console.log("Usuário carregado:", data);
-
-    
-    
-    
-    // Ajustar conforme o retorno real da API
-    const usuario = data.usuario || data.user || data;
-    if (!usuario || !usuario._id) {
-      console.error("Formato de usuário inválido:", usuario);
-      return;
-    }
-
-
-    // PEGANDO O CESTO DO CLIENTE  
-    
-    const res = await fetch('http://localhost:1211/usuario/cesto',{
-      method: 'GET',
-      body: {"codUsuario":usuario._id}
-    });
-
-    const idcesto = await res.json();
-
-    if(idcesto==null){
-      await fetch(`http://localhost:1211/cestos/vazio/${usuario._id}`, {
-        method: 'POST',
-      });
-
-      const novoCesto = await fetch(`http://localhost:1211/cestos/usuario/${usuario._id}`,{
-        method: 'GET'
-      })
-
-      const codCesto = novoCesto[0].COD_CESTO;
-
-      await fetch('http://localhost:1211/usuario/cesto',{
-        method: 'PATCH',
-        body: {
-          "idUsuario":usuario._id,
-          "codCesto":codCesto
+        if (!response.ok) {
+            throw new Error(`Erro na requisição: ${response.status}`);
         }
-      });
+
+        try{
+          const user = await response.json(); // aqui você transforma a resposta em objeto JS
+  
+          const nome = user.nome;
+          const id_cesto = user.cod_cesto;
+  
+          contentPage.innerHTML = `
+              <h1 class="contentOfPageTitle" id="bodyTitle">
+                  ${nome}
+              </h1>
+          `;
+
+        }catch(error){
+          console.error("Erro ao processar dados do usuário:", error);
+        }
+    } catch (error) {
+        console.error("Erro ao carregar usuário:", error);
+        contentPage.innerHTML = `<p style="color:black">Erro ao carregar informações do usuário.</p>`;
     }
-
-    // 🟢 Salva nome do usuário no localStorage
-    localStorage.setItem("usuarioNome", usuario.nome || "Usuário");
-    
-    // await getCesto(usuario);
-
-  } catch (erro) {
-    console.error('Erro ao carregar dados do usuário:', erro);
-  }
 }
 
 carregarUsuario();
-
-const title = document.getElementById("bodyContentOfPageTextTitle");
-
-const nome = localStorage.getItem("usuarioNome")
-
-title.innerText = nome+"---"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-async function getCesto(usuario) {
-  try {
-    const token = localStorage.getItem('token');
-    const resposta = await fetch(`http://localhost:1211/cestos/usuario/${usuario._id}`, {
-      method: 'GET',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      }
-    });
-
-    if (!resposta.ok) {
-      console.log('Falha ao carregar cesto do usuário.');
-      return;
-    }
-
-    const cestoData = await resposta.json();
-    console.log('Cesto do usuário:', cestoData);
-
-    const produtos = await produtosNoCesto(cestoData.COD_CESTO);
-
-    console.log('Produtos no cesto:', produtos);
-
-    // Salvar no localStorage
-    const cesto = {
-      codCesto: cestoData.COD_CESTO,
-      produtos: produtos
-    };
-    localStorage.setItem("cesto", JSON.stringify(cesto));
-
-    atualizarTotalCesto(produtos);
-
-    // Se estiver na página do carrinho
-    if (document.querySelector('.contentOfPage')) {
-      carregarCesto(produtos);
-    }
-
-  } catch (erro) {
-    console.error('Erro ao carregar cesto do usuário:', erro);
-  }
-}
-
-
-//------------------------------------------------------
-// PRODUTOS NO CESTO
-//------------------------------------------------------
-
-async function produtosNoCesto(codCesto) {
-  const token = localStorage.getItem('token');
-  try {
-    const resposta = await fetch(`http://localhost:1211/cestos/${codCesto}/produtos`, {
-      method: 'GET',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      }
-    });
-
-    if (!resposta.ok) {
-      console.log('Falha ao carregar produtos do cesto.');
-      return [];
-    }
-
-    return await resposta.json();
-
-  } catch (erro) {
-    console.error('Erro ao carregar produtos do cesto:', erro);
-    return [];
-  }
-}
-
-
-//------------------------------------------------------
-// ATUALIZAR VALOR TOTAL DO CESTO
-//------------------------------------------------------
-
-function atualizarTotalCesto(produtos) {
-  const total = produtos.reduce((soma, p) => soma + (p.valor * p.quantidade), 0);
-  const totalElement = document.getElementById("totalItems");
-  if (totalElement) {
-    totalElement.innerText = `R$ ${total.toFixed(2)}`;
-  }
-}
-
-
-//------------------------------------------------------
-// RENDERIZAR CONTEÚDO DO CESTO
-//------------------------------------------------------
-
-function carregarCesto(produtos) {
-  const content = document.querySelector('.contentOfPage');
-  const nomeUsuario = localStorage.getItem("usuarioNome") || "Usuário";
-
-  if (!produtos || produtos.length === 0) {
-    content.innerHTML = `
-      <h1 class="contentOfPageTitle">Olá, ${nomeUsuario}! 🧺</h1>
-      <h2 class="contentOfPageSubtitle">Seu cesto está vazio.</h2>
-      <img src="./imagens/cestoVazio.png" alt="Cesto Vazio" class="body_contentOfPage_image_emptyBasketImage">
-    `;
-    return;
-  }
-
-  let html = produtos.map((produto, i) => `
-    <div class="productline">
-      <img src="${produto.imagem}" alt="Imagem do Produto" class="productImage">
-      <div class="productDetails">
-        <div class="productDescription">
-          <h2 class="productName">${produto.nome}</h2>
-          <p class="productDescription">${produto.descricao}</p>
-        </div>
-        <p class="productDescription">Qtd: ${produto.quantidade}</p>
-        <p class="productPrice">R$ ${(produto.valor * produto.quantidade).toFixed(2)}</p>
-      </div>
-      <div class="productActions">
-        <button class="removeButton" onclick="removeFromCart(${i})">
-          <i class="fa-solid fa-trash" style="color: #dc2345;"></i>
-        </button>
-      </div>
-    </div>
-  `).join('');
-
-  content.innerHTML = html;
-}
-
-
-//------------------------------------------------------
-// REMOVER PRODUTO DO CARRINHO
-//------------------------------------------------------
-
-function removeFromCart(index) {
-  const cesto = JSON.parse(localStorage.getItem("cesto")) || { produtos: [] };
-  cesto.produtos.splice(index, 1);
-  localStorage.setItem("cesto", JSON.stringify(cesto));
-  carregarCesto(cesto.produtos);
-  atualizarTotalCesto(cesto.produtos);
-}
-
-

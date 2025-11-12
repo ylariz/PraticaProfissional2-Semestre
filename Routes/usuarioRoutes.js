@@ -8,6 +8,10 @@ const { verificarToken } = require('../Middlewares/authMiddleware.js');
 router.get('/perfil', verificarToken, UsuarioController.perfil);
 // ---------------------------------------------------------
 
+
+router.post('/id', UsuarioController.getUserbyId);
+ 
+
 router.get('/', UsuarioController.listar);
 router.get('/id/:cpf', UsuarioController.getIdUsuario); 
 router.get('/email/:email', UsuarioController.buscar); 
@@ -18,6 +22,6 @@ router.delete('/:cpf', UsuarioController.excluir);
 router.get('/cesto', UsuarioController.cestoCliente);
 router.patch('/cesto', UsuarioController.linkarCesto);
 
-router.get('/:token', UsuarioController.getUsuarioPorToken);
+router.get('/token/:token', UsuarioController.getUsuarioPorToken);
 
 module.exports = router;
