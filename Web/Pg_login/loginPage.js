@@ -60,7 +60,7 @@ async function getUser(event) {
 
     if (data.senha === senha) {
       console.log("Entrou");
-      window.location.href = "/pp_seg_sem_daroca_web/pages/initialPage.html";
+      window.location.href = "../Pg_Inicial/initialPage.html";
     } else {
       alert('Senha incorreta!');
     }
@@ -75,11 +75,7 @@ async function getUser(event) {
 
 //com autenticação JWT
 
-async function login(event) {
-
-  if (event && typeof event.preventDefault === 'function') {
-    event.preventDefault();
-  }
+async function login() {
 
   const email = document.getElementById("emailInput").value.trim();
   const senha = document.getElementById("passwordInput").value.trim();
@@ -105,7 +101,10 @@ async function login(event) {
         console.log('Token JWT recebido:', data.token);
         
         // Redireciona
-        window.location.href = "web/Pg_Inicial/initialPage.html";
+        
+        window.location.href = "../Pg_Inicial/initialPage.html";
+
+
     } catch (error) {
         alert('Erro no login: ' + error.message);
     }

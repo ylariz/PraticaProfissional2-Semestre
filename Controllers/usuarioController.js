@@ -2,6 +2,8 @@ const UsuarioModel = require('../Models/usuario');
 
 async function inserir(req, res) {
     const { cpf, nome, nascimento, celular, email, senha } = req.body;
+    const usuario = { cpf, nome, nascimento, celular, email, senha };
+    console.log('DEBUG: Dados do usuário recebidos para inserção:', usuario);
 
     if (!cpf || !nome || !nascimento || !celular || !email || !senha) {
         return res.status(400).json({ error: 'Os campos são obrigatórios.' });
@@ -12,11 +14,12 @@ async function inserir(req, res) {
         // res.status(201).json(resultado);
         res.status(201).json({ message: 'Usuário cadastrado com sucesso!', id: resultado.id_cliente });
     } catch (error) {
-        console.error('Erro ao inserir usuário:', error.message);
+        // console.error('Erro ao inserir usuário:', error.message);
         if (error.message.includes('Usuário já existente')) {
             return res.status(400).json({ message: error.message });
+        }else{
+            res.status(500).json({ message: 'Erro ao cadastrar usuário', error: error.message });
         }
-        res.status(500).json({ message: 'Erro ao cadastrar usuário', error: error.message });
     }
 }
 

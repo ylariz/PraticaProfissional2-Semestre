@@ -1,3 +1,5 @@
+const { cesto } = require("../../Controllers/usuarioController");
+
 const backbtn = document.getElementById('backbtn');
 
 fetch('../components/backbtn.html')
@@ -33,6 +35,8 @@ async function send() {
         document.getElementById('ConfirmarSenha').value = '';
         document.getElementById('ConfirmarSenha').style.border = '2px solid red';
         return;
+    }else{
+        document.getElementById('ConfirmarSenha').style.border = '';
     }
 
     try {
@@ -50,20 +54,25 @@ async function send() {
         const result = await response.json();
         if (!response.ok) {
             throw new Error(result.message || 'Erro ao cadastrar usuário');
-        }
-
-        if (!result.id_cliente) {
-            const idUsuario = await fetch(`http://localhost:1211/usuarios/id/${cpf}`, {
-                method: "GET",
-            });
-
-            idUsuario = await idUsuario.json();
-            result.id_cliente = idUsuario[0].ID_CLIENTE;
-            
+        }else{
+            localStorage.setItem('id_cliente', result.id_cliente);
         }
         
-        // Criar cesto usando o ID do usuário como parâmetro na URL
-        const cestoResponse = await fetch(`http://localhost:1211/cestos/${result.id_cliente}`, {
+        alert("Cadastro realizado com sucesso!");
+        window.location.href = "../Pg_Inicial/initialPage.html";
+
+    } catch (err) {
+        console.error("ERRO:", err);
+        alert("Erro ao registrar: " + (err.message || err));
+    }
+}
+
+
+async function linkarCesto(){
+    try{
+
+    // Criar cesto usando o ID do usuário como parâmetro na URL
+        const cestoResponse = await fetch(`http://localhost:1211/cestos/${localStorage.getItem('id_cliente')}`, {
             method: "POST",
             headers: {
                 "Accept": "application/json"
@@ -77,10 +86,8 @@ async function send() {
         }
 
         alert("Cadastro realizado com sucesso!");
-        window.location.href = "http://localhost:5503/pp_seg_sem_daroca_web/pages/initialPage.html";
-
-    } catch (err) {
+    }catch(err){
         console.error("ERRO:", err);
-        alert("Erro ao registrar: " + (err.message || err));
+        alert("Erro ao criar cesto: " + (err.message || err));
     }
 }
