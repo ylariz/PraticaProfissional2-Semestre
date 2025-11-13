@@ -2,6 +2,13 @@
 // NAVBAR E FOOTER
 //------------------------------------------------------
 
+
+
+// import {carregarUsuario} from '../components/carregarUser.js';
+
+
+// carregarUsuario();
+
 const navBar = document.getElementById("nav-bar");
 const footer = document.getElementById("footer");
 
@@ -85,18 +92,17 @@ async function carregarUsuario() {
         }
 
         try{
-          const  user = await response.json(); // aqui você transforma a resposta em objeto JS
-  
-          const nome = user.NOME;
-          const id_cesto = user.COD_CESTO;
+            const  user = await response.json(); // aqui você transforma a resposta em objeto JS
+    
+            const nome = user.NOME;
+            const id_cesto = user.COD_CESTO;
+            const id_usuario = user.ID_CLIENTE;
 
-          console.log(nome, id_cesto);
-  
-          contentPage.innerHTML = `
-              <h1 class="contentOfPageTitle" id="bodyTitle">
-                  ${nome}
-              </h1>
-          `;
+            localStorage.setItem('id_cesto', id_cesto);
+            localStorage.setItem('id_cliente', id_usuario);
+
+            console.log(nome, id_cesto);
+            return user;
 
         }catch(error){
           console.error("Erro ao processar dados do usuário:", error);
@@ -104,7 +110,47 @@ async function carregarUsuario() {
     } catch (error) {
         console.error("Erro ao carregar usuário:", error);
         contentPage.innerHTML = `<p style="color:black">Erro ao carregar informações do usuário.</p>`;
+        contentPage.innerHTML +=`
+          <button class="logBtn" onclick="window.location.href='../Pg_login/loginPage.html'">Ir para a página de login</button>
+        `
     }
 }
 
-carregarUsuario();
+
+async function loadPage(){
+  const user = await carregarUsuario();
+  const nome = user.NOME;
+  const id_cesto = user.COD_CESTO;
+  const id_usuario = user.ID_CLIENTE;
+
+  if(id_cesto === null || id_cesto === undefined){
+    fetch('../components/createCesto.html')
+    .then(resp => resp.text()).then(arq => {
+        contentPage.innerHTML = arq;
+    })
+  }
+
+  // if(id_cesto === null || id_cesto === undefined){
+  //   if(id_usuario !== null && id_usuario !== undefined){
+  //     console.log("Usuario não reconhecido!");
+  //   }else{
+  //       fetch('../components/createCesto.html')
+  //       .then(resp => resp.text()).then(arq => {
+  //           contentPage.innerHTML = arq;
+  //       })
+  //   }
+  //   console.log("Cesto de compras não encontrado para este usuário.");
+
+  // }else{
+  //   console.log(nome, id_cesto);
+  //   contentPage.innerHTML = `
+  //       <h1 class="contentOfPageTitle" id="bodyTitle">${nome}</h1>
+  //       <h1 class="contentOfPageTitle" id="bodyTitle">${id_cesto}</h1>
+  //       <img src="../imagens/cestoVazio.png" alt="Cesto Vazio" class="body_contentOfPage_image_emptyBasketImage">
+  //   `;
+
+  // }
+
+
+}
+loadPage();

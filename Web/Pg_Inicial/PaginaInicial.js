@@ -1,12 +1,61 @@
 //const { VarChar, SmallInt } = require("mssql");
 
-let produtosJSON = []; // os produtos em formato JSON vão estar armazenados AQUI!
-let categoriasJSON = []; // as categorias para filtragem dos produtos vão estar armazenadas AQUI!
 
-const url = "http://localhost:1211/produtos"; // rota para a requisição de get * produtos
-function getProdutos() {
+const idUser = localStorage.getItem("id_user") || "-1";
+const token = localStorage.getItem('token');
 
-    fetch(url) // armazena a resposta do get produtos em uma variável
+
+
+
+const navBar = document.getElementById("fetchNavBar");
+
+fetch("../components/nav-bar.html")
+    .then(resp => {
+        return resp.text();
+    })
+    .then(arq => {
+        navBar.innerHTML = arq;
+        configurarBarraPesquisa();
+    });
+
+navBar.style.position = "sticky";
+navBar.style.top = "0";
+navBar.style.zIndex = "1000";
+
+const footer = document.getElementById("footer");
+fetch('../components/footer.html')
+    .then(response => response.text())
+    .then(html => {
+        document.body.insertAdjacentHTML('beforeend', html);
+    });
+
+
+const divCategorias = document.getElementById("categorias");
+
+
+let produtosJSON = localStorage.getItem("produtos") || []; // os produtos em formato JSON vão estar armazenados AQUI!
+let categoriasJSON = localStorage.getItem("categorias") || []; // as categorias para filtragem dos produtos vão estar armazenadas AQUI!
+
+if(produtosJSON.length > 0){
+    produtosJSON = JSON.parse(produtosJSON);
+    document.getElementById('container-produto').innerHTML = renderizaProdutos(produtosJSON);
+}else{
+    getProdutos();
+}
+
+if(categoriasJSON.length > 0){
+    categoriasJSON = JSON.parse(categoriasJSON);
+    renderizaCategorias(categoriasJSON);
+}else{
+    getCategorias();
+}
+
+
+
+async function getProdutos() {
+    const url = "http://localhost:1211/produtos"; // rota para a requisição de get * produtos
+
+    await fetch(url) // armazena a resposta do get produtos em uma variável
         .then(resposta => resposta.json())
         .then(data => {
             console.log("dados recebidos com sucesso", data);
@@ -19,11 +68,11 @@ function getProdutos() {
                 valor: parseFloat(p.VALOR),
                 categoria: parseInt(p.CATEGORIA)
             }));
+            localStorage.setItem("produtos", JSON.stringify(produtosJSON));
             document.getElementById('container-produto').innerHTML = renderizaProdutos(produtosJSON);
         }).catch(erro => console.error("Erro ao buscar produtos:", erro));
 
 }
-getProdutos();
 
 function renderizaProdutos(lista) { // imprime na tela inicial os produtos
     let htmlProdutos = "";
@@ -63,40 +112,41 @@ function filtroCategoria(categoriaId) {
 }
 
 
-const divCategorias = document.getElementById("categorias");
-const categoriasUrl = "http://localhost:1211/categorias";
+async function getCategorias() {
+    const categoriasUrl = "http://localhost:1211/categorias";
 
 
-fetch(categoriasUrl)
-    .then(resposta => resposta.json())
-    .then(data => {
-        console.log("Dados recebidos com sucesso:", data);
+    await fetch(categoriasUrl)
+        .then(resposta => resposta.json())
+        .then(data => {
+            console.log("Dados recebidos com sucesso:", data);
 
-        categoriasJSON = data.map(c => ({
-            cod: parseInt(c.COD_CATEGORIA),
-            categoria: c.NOME_CATEGORIA
-        }));
+            categoriasJSON = data.map(c => ({
+                cod: parseInt(c.COD_CATEGORIA),
+                categoria: c.NOME_CATEGORIA
+            }));
 
-        renderizaCategorias(categoriasJSON);
+            localStorage.setItem("categorias", JSON.stringify(categoriasJSON));
+            renderizaCategorias(categoriasJSON);
 
-        var menuItem = document.querySelectorAll('.opcao')
-        function selecionar() {
+            var menuItem = document.querySelectorAll('.opcao')
+            function selecionar() {
+                menuItem.forEach((item) =>
+                    item.classList.remove('ativo')
+                )
+                this.classList.add('ativo')
+            }
+
             menuItem.forEach((item) =>
-                item.classList.remove('ativo')
+                item.addEventListener('click', selecionar)
             )
-            this.classList.add('ativo')
-        }
-
-        menuItem.forEach((item) =>
-            item.addEventListener('click', selecionar)
-        )
 
 
 
-    })
-    .catch(erro => console.error("Erro ao buscar categorias:", erro));
+        })
+        .catch(erro => console.error("Erro ao buscar categorias:", erro));
 
-
+}
 
 
 function renderizaCategorias(lista) {
@@ -211,27 +261,6 @@ function sandToCarrinho(produtoIndex) {
 }
 
 
-const navBar = document.getElementById("fetchNavBar");
-
-fetch("../components/nav-bar.html")
-    .then(resp => {
-        return resp.text();
-    })
-    .then(arq => {
-        navBar.innerHTML = arq;
-        configurarBarraPesquisa();
-    });
-
-navBar.style.position = "sticky";
-navBar.style.top = "0";
-navBar.style.zIndex = "1000";
-
-const footer = document.getElementById("footer");
-fetch('../components/footer.html')
-    .then(response => response.text())
-    .then(html => {
-        document.body.insertAdjacentHTML('beforeend', html);
-    });
 
 function pesquisaProdutos(termoPesquisa) {
     const termo = termoPesquisa.toLowerCase();
@@ -256,52 +285,6 @@ function configurarBarraPesquisa() {
         console.warn("Elemento de pesquisa (ID 'searchInput') não encontrado. Verifique o ID no nav-bar.html");
     }
 }
-
-
-
-// const menuCategoria = [
-//     {
-
-//         "nome": "Legumes",
-//         "imagem2": "batata.png"
-//     },
-
-//     {
-
-//         "nome": "Frutas",
-//         "imagem2": "abacatee.png"
-//     },
-
-//     {
-
-//         "nome": "Ortaliças",
-//         "imagem2": "cenoura.png"
-//     }
-
-// ];
-
-
-
-// for (var i = 0; i < menuCategoria.length; i++) {
-//     var produto2 = menuCategoria[i];
-
-//     categorias += `<div class="cardsCategorias">
-//         <h1>${produto2.nome}</h1>
-//         <p></p>
-//         <img src="imagens/${produto2.imagem2}">
-//         </div>`
-// }
-
-//BOTA UTILIZAR DPS
-// <div id="botao">
-//     <button>Comprar</button>
-// </div>
-// document.querySelector('.menuCategoria').innerHTML = categorias;
-
-
-
-
-
 
 
 

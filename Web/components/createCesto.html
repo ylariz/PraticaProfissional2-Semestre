@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>criar cesto</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+        @import url('../palletOfColors.css');
+
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            border: none;
+            font-family: "Montserrat", sans-serif;
+            color: var(--color-default);
+            font-size: 20px;
+        }
+
+        .formulario{
+            background-color: var(--color-ternary);
+            padding: 30px 15px;
+            border-radius: 5px;
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+            align-items: start;
+            justify-content: start;
+            text-align: left;
+
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input[type="text"], input[type="number"]{
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 2px;
+            color: var(--color-dark);
+        }
+
+        input[type="text"]::placeholder{
+            font-size: 80%;
+        }
+
+        input[type="radio"]{
+            margin-right: 10px;
+            transform: scale(1.2);
+            background-color: green;
+        }
+
+        
+
+        button{
+            background-color: var(--color-primary);
+            color: var(--color-default);
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: var(--color-accent);
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <div id="formulario" class="formulario">
+        <h2>Criação de Cesto de Compras</h2>
+        <form id="createCestoForm" onsubmit="criaCesto(event)">
+            <label for="frequencia">Frequência de entrega:</label><br>
+            <input type="radio" id="semanal" name="frequencia" value="semanal" required>
+            <label for="semanal">Semanal</label><br>
+            <input type="radio" id="quinzenal" name="frequencia" value="quinzenal">
+            <label for="quinzenal">Quinzenal</label><br>
+            <input type="radio" id="mensal" name="frequencia" value="mensal">
+            <label for="mensal">Mensal</label><br><br>
+
+            <label for="endereco">Endereço de entrega:</label><br>
+            <input type="text" id="endereco" name="endereco" placeholder="Digite o endereço completo" required><br><br>
+
+            <button type="submit">Criar Cesto</button>
+        </form>
+
+        <div id="message"></div>
+    </div>
+
+    <script>
+        async function criaCesto(event) {
+            event.preventDefault(); // Evita o reload da página
+
+            const formDiv = document.getElementById('formulario');
+            const userId = localStorage.getItem('id_cliente');
+
+            if(!userId) {
+                if(!localStorage.getItem('token')){
+                    console.log('Por favor, faça login para criar um cesto.');
+                }else{
+                    console.log('ID do usuário não encontrado. Por favor, faça login novamente.');
+                }
+                
+                formDiv.innerHTML =`
+                    <button class="logBtn" onclick="window.location.href='../Pg_login/loginPage.html'">Ir para a página de login</button>
+                    `
+                return;
+            }
+
+            const frequencia = document.querySelector('input[name="frequencia"]:checked').value;
+            const endereco = document.getElementById('endereco').value;
+
+            // Exemplo de requisição à API
+            const response = await fetch('http://localhost:1211/cestos/vazio', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId, frequencia })
+            });
+
+            const data = await response.json();
+            const messageDiv = document.getElementById('message');
+
+            if (response.ok) {
+                formDiv.style.display = 'none';
+                // messageDiv.textContent = 'Cesto criado com sucesso!';
+                // messageDiv.style.color = 'green';
+            } else {
+
+                messageDiv.textContent = 'Erro ao criar cesto: ' + (data.message || 'Tente novamente.');
+                messageDiv.style.color = 'red';
+            }
+        }
+    </script>
+
+    
+</body>
+</html>

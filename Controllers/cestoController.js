@@ -1,14 +1,14 @@
 const CestoModel = require('../Models/cesto');
 
 async function inserirCestoVazio(req, res) {
-    const { codUsuario } = req.params;
+    const { codUsuario, frequencia } = req.body;
 
-    if (!codUsuario) {
+    if (!codUsuario || !frequencia) {
         return res.status(400).json({ error: 'Os campos são obrigatórios.' });
     }
 
     try {
-        const resultado = await CestoModel.inserirCestoVazio(codUsuario);
+        const resultado = await CestoModel.inserirCestoVazio(codUsuario, frequencia);
         res.status(201).json(resultado);
     } catch (error) {
         console.error('Erro ao inserir cesto:', error);
@@ -48,31 +48,33 @@ async function listar(req, res) {
 }
 
 async function buscarPorUsuario(req, res) {
-    const { codUsuario } = req.params;
+    const { codUsuario } = req.body;
     const cod = parseInt(codUsuario, 10);
-    if (Number.isNaN(cod)) {
-        return res.status(400).json({ message: 'codUsuario inválido' });
+    if (!codUsuario || isNaN(parseInt(codUsuario, 10))) {
+        return res.status(400).json({ message: 'codUsuario inválido ou ausente' });
     }
+    return await CestoModel.buscarPorCod(cod);
 
-    try {
-        let resultados;
-        if (typeof CestoModel.buscarPorUsuario === 'function') {
-            resultados = await CestoModel.buscarPorUsuario(cod);
-        } else if (typeof CestoModel.buscarPorCod === 'function') {
-            resultados = await CestoModel.buscarPorCod(cod);
-        } else {
-            throw new Error('Método de busca por usuário não existe no modelo');
-        }
 
-        if (!resultados || (Array.isArray(resultados) && resultados.length === 0)) {
-            return res.status(404).json({ message: 'Nenhum cesto encontrado para esse usuário' });
-        }
+    // try {
+    //     let resultados;
+    //     if (typeof CestoModel.buscarPorUsuario === 'function') {
+    //         resultados = await CestoModel.buscarPorUsuario(cod);
+    //     } else if (typeof CestoModel.buscarPorCod === 'function') {
+    //         resultados = await CestoModel.buscarPorCod(cod);
+    //     } else {
+    //         throw new Error('Método de busca por usuário não existe no modelo');
+    //     }
 
-        res.status(200).json(resultados);
-    } catch (error) {
-        console.error('Erro ao buscar cesto por usuário:', error);
-        res.status(500).json({ message: 'Erro ao buscar cesto', error: error.message || error });
-    }
+    //     if (!resultados || (Array.isArray(resultados) && resultados.length === 0)) {
+    //         return res.status(404).json({ message: 'Nenhum cesto encontrado para esse usuário' });
+    //     }
+
+    //     res.status(200).json(resultados);
+    // } catch (error) {
+    //     console.error('Erro ao buscar cesto por usuário:', error);
+    //     res.status(500).json({ message: 'Erro ao buscar cesto', error: error.message || error });
+    // }
 }
 
 async function buscar(req, res) {

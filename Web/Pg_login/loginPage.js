@@ -19,6 +19,7 @@ fetch('../components/footer.html')
 //com autenticação JWT
 
 async function login() {
+  event.preventDefault();
 
   const email = document.getElementById("emailInput").value.trim();
   const senha = document.getElementById("passwordInput").value.trim();

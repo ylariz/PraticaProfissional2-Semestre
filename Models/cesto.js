@@ -1,4 +1,4 @@
-const { mssql } = require('../Config/db');
+const { mssql, stringSQL } = require('../Config/db');
 
 
 
@@ -32,7 +32,7 @@ async function inserirCestoCheio(cestoData) {
     return { message: 'Cesto cadastrado com sucesso!' };
 }
 
-async function inserirCestoVazio(codUsuario) {
+async function inserirCestoVazio(codUsuario, frequencia = 'SEMANAL') {
     if (!codUsuario) {
         throw new Error('codUsuario é obrigatório');
     }
@@ -98,9 +98,10 @@ async function inserirCestoVazio(codUsuario) {
         // Insere o cesto usando o ID numérico
         await pool.request()
             .input('codUsuario', mssql.Int, parseInt(codUsuarioParaInserir, 10))
+            .input('frequencia', mssql.VarChar, frequencia)
             .query(`
                 INSERT INTO DAROCA.CESTO (COD_USUARIO, FREQUENCIA, TOTAL)
-                VALUES (@codUsuario, 'SEMANAL', 0.0)
+                VALUES (@codUsuario, @frequencia, 0.0)
             `);
 
         return { message: 'Cesto instanciado com sucesso!' };
@@ -118,12 +119,12 @@ async function listarCestos() {
 }
 
 async function buscarPorCod(codUsuario) {
-    const pool = await mssql.connect();
+    const pool = await mssql.connect(stringSQL);
     const result = await pool.request()
         .input('codUsuario', mssql.Int, codUsuario)
         .query("SELECT * FROM DAROCA.CESTO WHERE COD_USUARIO = @codUsuario");
 
-    return result.recordset;
+    return result.recordset[0];
 }
 
 async function buscar(codCesto) {

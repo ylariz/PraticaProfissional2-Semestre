@@ -107,3 +107,17 @@ body{
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
+
+
+.logBtn{
+    background-color: var(--color-ternary);
+    color: var(--color-default);
+    padding: 10px 20px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.logBtn:hover, .removeButton:hover{
+    background-color: var(--color-secundary);
+}

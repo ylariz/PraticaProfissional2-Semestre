@@ -4,10 +4,10 @@ const cestoController = require('../Controllers/cestoController');
 const { get } = require('./authRoutes');
 
 router.post('/cheio/:codUsuario', cestoController.inserirCestoCheio);
-router.post('/vazio/:codUsuario', cestoController.inserirCestoVazio);
+router.post('/vazio/', cestoController.inserirCestoVazio);
 
 router.get('/', cestoController.listar);
-router.get('/usuario/:codUsuario', cestoController.buscarPorUsuario);
+router.get('/usuario', cestoController.buscarPorUsuario);
 router.get('/:codCesto', cestoController.buscar);
 router.get('/:codCesto/produtos', cestoController.buscarProdutosCesto);
 
