@@ -8,23 +8,12 @@ app.use(express.urlencoded({ extended: true }));
 // app.use(express.json());
 const porta = process.env.PORTA || 1211;
 
-const allowedOrigins = ['http://localhost:1211', 'http://localhost:5503', 'http://127.0.0.1:5503'];
+const allowedOrigins = ['http://localhost:1211', 'http://localhost:5500'];
 const path = require('path');
 
 
 // Configuração do CORS
-app.use(cors({
-    origin: function (origin, callback) {
-        if (!origin) return callback(null, true);
-        if (allowedOrigins.indexOf(origin) === -1) {
-            const msg = 'This origin is not allowed by CORS';
-            return callback(new Error(msg), false);
-        }
-        return callback(null, true);
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'] // Especifica métodos permitidos
-}));
+app.use(cors({origin: "*"}));
 
 // Em vez de app.options('*', cors()), use:
 app.use((req, res, next) => {

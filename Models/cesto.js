@@ -4,7 +4,7 @@ const { mssql, stringSQL } = require('../Config/db');
 
 async function inserirCestoCheio(cestoData) {
     const { codUsuario, frequencia, total } = cestoData;
-    const pool = await mssql.connect();
+    const pool = await mssql.connect(stringSQL);
 
     // Verifica se o usuário existe
     const userExists = await pool.request()
@@ -30,14 +30,21 @@ async function inserirCestoCheio(cestoData) {
             VALUES (@codUsuario, @frequencia, @total)
         `);
     return { message: 'Cesto cadastrado com sucesso!' };
+
+
+
+
 }
 
-async function inserirCestoVazio(codUsuario, frequencia = 'SEMANAL') {
+async function inserirCestoVazio(codUsuario, frequencia) {
     if (!codUsuario) {
         throw new Error('codUsuario é obrigatório');
     }
+    if(!frequencia){
+        frequencia = 'SEMANAL';
+    }
 
-    const pool = await mssql.connect();
+    const pool = await mssql.connect(stringSQL);
 
     try {
         const isNumeric = typeof codUsuario === 'number' || (/^\d+$/.test(String(codUsuario)));
@@ -96,7 +103,7 @@ async function inserirCestoVazio(codUsuario, frequencia = 'SEMANAL') {
         }
 
         // Insere o cesto usando o ID numérico
-        await pool.request()
+        const result = await pool.request()
             .input('codUsuario', mssql.Int, parseInt(codUsuarioParaInserir, 10))
             .input('frequencia', mssql.VarChar, frequencia)
             .query(`
@@ -104,6 +111,8 @@ async function inserirCestoVazio(codUsuario, frequencia = 'SEMANAL') {
                 VALUES (@codUsuario, @frequencia, 0.0)
             `);
 
+        const userId = result.recordset.insertId;
+        linkarUsuario(userId,codUsuario);
         return { message: 'Cesto instanciado com sucesso!' };
     } catch (error) {
         throw error;
@@ -112,8 +121,35 @@ async function inserirCestoVazio(codUsuario, frequencia = 'SEMANAL') {
     }
 }
 
+
+
+
+async function linkarUsuario(codCesto, codUsuario) {
+    if(codCesto === undefined || codCesto === null){
+        throw new Error('codCesto é obrigatório');
+    }
+    if(codUsuario === undefined || codUsuario === null){
+        throw new Error('codUsuario é obrigatório');
+    }
+    const pool = await mssql.connect(stringSQL);
+
+    const result = await pool.request()
+        .input('codCesto', mssql.Int, codCesto)
+        .input('codUsuario', mssql.Int, codUsuario)
+        .query(`UPDATE DAROCA.USUARIO SET COD_CESTO = @codCesto WHERE @codUsuario = ID_CLIENTE`);
+
+    if(result.rowsAffected[0] === 0){
+        throw new Error('Nenhum usuário foi atualizado. Verifique os códigos fornecidos.');
+    }
+    return { message: 'Cesto vinculado ao usuário com sucesso!' };
+}
+
+
+
+
+
 async function listarCestos() {
-    const pool = await mssql.connect();
+    const pool = await mssql.connect(stringSQL);
     const result = await pool.request().query("SELECT * FROM DAROCA.CESTO");
     return result.recordset;
 }
@@ -128,7 +164,7 @@ async function buscarPorCod(codUsuario) {
 }
 
 async function buscar(codCesto) {
-    const pool = await mssql.connect();
+    const pool = await mssql.connect(stringSQL);
     console.log('Executando query para codCesto:', codCesto);
     
     const result = await pool.request()
@@ -141,7 +177,7 @@ async function buscar(codCesto) {
 
 async function excluirCesto(codCesto) {
     if (!codCesto && codCesto !== 0) throw new Error('codCesto é obrigatório');
-    const pool = await mssql.connect();
+    const pool = await mssql.connect(stringSQL);
     const result = await pool.request()
         .input('codCesto', mssql.Int, codCesto)
         .query("DELETE FROM DAROCA.CESTO WHERE COD_CESTO = @codCesto");
@@ -151,7 +187,7 @@ async function excluirCesto(codCesto) {
 
 async function atualizarCesto(codCesto, dadosAtualizados) {
     const { frequencia, total } = dadosAtualizados;
-    const pool = await mssql.connect();
+    const pool = await mssql.connect(stringSQL);
     const result = await pool.request()
         .input('codCesto', mssql.Int, codCesto)
         .input('frequencia', mssql.VarChar, frequencia)
@@ -168,7 +204,7 @@ async function atualizarCesto(codCesto, dadosAtualizados) {
 
 
 async function produtosNoCesto(codCesto) {
-    const pool = await mssql.connect();
+    const pool = await mssql.connect(stringSQL);
     const result = await pool.request()
         .input('codCesto', mssql.Int, codCesto)
         .query(`

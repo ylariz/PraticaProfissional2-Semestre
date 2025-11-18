@@ -100,6 +100,7 @@ async function carregarUsuario() {
 
             localStorage.setItem('id_cesto', id_cesto);
             localStorage.setItem('id_cliente', id_usuario);
+            localStorage.setItem('nome_usuario', nome);
 
             console.log(nome, id_cesto);
             return user;
@@ -122,12 +123,36 @@ async function loadPage(){
   const nome = user.NOME;
   const id_cesto = user.COD_CESTO;
   const id_usuario = user.ID_CLIENTE;
-
+  
   if(id_cesto === null || id_cesto === undefined){
-    fetch('../components/createCesto.html')
-    .then(resp => resp.text()).then(arq => {
-        contentPage.innerHTML = arq;
-    })
+    contentPage.innerHTML = `
+      <div id="formulario" class="formulario">
+          <h2>Criação de Cesto de Compras</h2>
+          <form id="createCestoForm" >
+              <label for="frequencia">Frequência de entrega:</label><br>
+              <input type="radio" id="semanal" name="frequencia" value="semanal" required>
+              <label for="semanal">Semanal</label><br>
+              <input type="radio" id="quinzenal" name="frequencia" value="quinzenal">
+              <label for="quinzenal">Quinzenal</label><br>
+              <input type="radio" id="mensal" name="frequencia" value="mensal">
+              <label for="mensal">Mensal</label><br><br>
+
+              <label for="endereco">Endereço de entrega:</label><br>
+              <input type="text" id="endereco" name="endereco" placeholder="Digite o endereço completo" required><br><br>
+
+              <button onclick="criaCesto(event)" >Criar Cesto</button>
+          </form>
+
+          <div id="message"></div>
+      </div>
+    `;
+    
+  }else{
+    contentPage.innerHTML = `
+        <h1 class="contentOfPageTitle" id="bodyTitle">${nome}</h1>
+        <h1 class="contentOfPageTitle" id="bodyTitle">Cesto de Compras #${id_cesto}</h1>
+        <img src="../imagens/cestoVazio.png" alt="Cesto Vazio" class="body_contentOfPage_image_emptyBasketImage">
+    `;
   }
 
   // if(id_cesto === null || id_cesto === undefined){
@@ -151,6 +176,48 @@ async function loadPage(){
 
   // }
 
-
 }
 loadPage();
+
+
+async function criaCesto(event) {
+    event.preventDefault
+    alert("criando cesto")
+
+    // const formDiv = document.getElementById('formulario');
+    // const userId = localStorage.getItem('id_cliente');
+
+    // if(!userId) {
+    //     if(!localStorage.getItem('token')){
+    //         console.log('Por favor, faça login para criar um cesto.');
+    //     }else{
+    //         console.log('ID do usuário não encontrado. Por favor, faça login novamente.');
+    //     }
+        
+    //     formDiv.innerHTML =`
+    //         <button class="logBtn" onclick="window.location.href='../Pg_login/loginPage.html'">Ir para a página de login</button>
+    //         `
+    //     return;
+    // }
+
+    // const frequencia = document.querySelector('input[name="frequencia"]:checked').value;
+    // const endereco = document.getElementById('endereco').value;
+
+    // // Exemplo de requisição à API
+    // const response = await fetch('http://localhost:1211/cestos/vazio', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json' },
+    //     body: JSON.stringify({ userId, frequencia })
+    // });
+
+    // const data = await response.json();
+    // const messageDiv = document.getElementById('message');
+
+    // if (response.ok) {
+    //     document.getElementById('')
+    // } else {
+
+    //     messageDiv.textContent = 'Erro ao criar cesto: ' + (data.message || 'Tente novamente.');
+    //     messageDiv.style.color = 'red';
+    // }
+}

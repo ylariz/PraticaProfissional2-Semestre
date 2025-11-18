@@ -121,3 +121,53 @@ body{
 .logBtn:hover, .removeButton:hover{
     background-color: var(--color-secundary);
 }
+
+
+
+
+.formulario{
+    background-color: var(--color-ternary);
+    padding: 30px 15px;
+    border-radius: 5px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    align-items: start;
+    justify-content: start;
+    text-align: left;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input[type="text"], input[type="number"]{
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 2px;
+    color: var(--color-dark);
+}
+
+input[type="text"]::placeholder{
+    font-size: 80%;
+}
+
+input[type="radio"]{
+    margin-right: 10px;
+    transform: scale(1.2);
+    background-color: green;
+}
+
+
+
+button{
+    background-color: var(--color-primary);
+    color: var(--color-default);
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: var(--color-accent);
+}

@@ -1,8 +1,8 @@
 const { mssql, stringSQL } = require('../Config/db');
 const bcrypt = require('bcryptjs');
-const { atualizar } = require('./pedido');
-const { pool } = require('mssql');
-const { UPDATE } = require('sequelize/lib/query-types');
+// const { atualizar } = require('./pedido');
+// const { pool } = require('mssql');
+// const { UPDATE } = require('sequelize/lib/query-types');
 
 async function inserirUsuario(usuario) {
     const { cpf, nome, nascimento, celular, email, senha } = usuario;

@@ -9,7 +9,7 @@
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
         @import url('../palletOfColors.css');
 
-        *{
+        /* *{
             padding: 0;
             margin: 0;
             box-sizing: border-box;
@@ -65,16 +65,16 @@
 
         button:hover{
             background-color: var(--color-accent);
-        }
+        } */
     </style>
 </head>
 <body>
 
 
 
-    <div id="formulario" class="formulario">
+    <!-- <div id="formulario" class="formulario">
         <h2>Criação de Cesto de Compras</h2>
-        <form id="createCestoForm" onsubmit="criaCesto(event)">
+        <form id="createCestoForm">
             <label for="frequencia">Frequência de entrega:</label><br>
             <input type="radio" id="semanal" name="frequencia" value="semanal" required>
             <label for="semanal">Semanal</label><br>
@@ -86,57 +86,55 @@
             <label for="endereco">Endereço de entrega:</label><br>
             <input type="text" id="endereco" name="endereco" placeholder="Digite o endereço completo" required><br><br>
 
-            <button type="submit">Criar Cesto</button>
+            <button onclick="criaCesto()">Criar Cesto</button>
         </form>
 
         <div id="message"></div>
-    </div>
+    </div> -->
 
     <script>
-        async function criaCesto(event) {
-            event.preventDefault(); // Evita o reload da página
+        
 
-            const formDiv = document.getElementById('formulario');
-            const userId = localStorage.getItem('id_cliente');
+        // async function criaCesto() {
+        //     alert("criando cesto")
 
-            if(!userId) {
-                if(!localStorage.getItem('token')){
-                    console.log('Por favor, faça login para criar um cesto.');
-                }else{
-                    console.log('ID do usuário não encontrado. Por favor, faça login novamente.');
-                }
+        //     const formDiv = document.getElementById('formulario');
+        //     const userId = localStorage.getItem('id_cliente');
+
+        //     if(!userId) {
+        //         if(!localStorage.getItem('token')){
+        //             console.log('Por favor, faça login para criar um cesto.');
+        //         }else{
+        //             console.log('ID do usuário não encontrado. Por favor, faça login novamente.');
+        //         }
                 
-                formDiv.innerHTML =`
-                    <button class="logBtn" onclick="window.location.href='../Pg_login/loginPage.html'">Ir para a página de login</button>
-                    `
-                return;
-            }
+        //         formDiv.innerHTML =`
+        //             <button class="logBtn" onclick="window.location.href='../Pg_login/loginPage.html'">Ir para a página de login</button>
+        //             `
+        //         return;
+        //     }
 
-            const frequencia = document.querySelector('input[name="frequencia"]:checked').value;
-            const endereco = document.getElementById('endereco').value;
+        //     const frequencia = document.querySelector('input[name="frequencia"]:checked').value;
+        //     const endereco = document.getElementById('endereco').value;
 
-            // Exemplo de requisição à API
-            const response = await fetch('http://localhost:1211/cestos/vazio', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId, frequencia })
-            });
+        //     // Exemplo de requisição à API
+        //     const response = await fetch('http://localhost:1211/cestos/vazio', {
+        //         method: 'POST',
+        //         headers: { 'Content-Type': 'application/json' },
+        //         body: JSON.stringify({ userId, frequencia })
+        //     });
 
-            const data = await response.json();
-            const messageDiv = document.getElementById('message');
+        //     const data = await response.json();
+        //     const messageDiv = document.getElementById('message');
 
-            if (response.ok) {
-                formDiv.style.display = 'none';
-                // messageDiv.textContent = 'Cesto criado com sucesso!';
-                // messageDiv.style.color = 'green';
-            } else {
+        //     if (response.ok) {
+        //         document.getElementById('')
+        //     } else {
 
-                messageDiv.textContent = 'Erro ao criar cesto: ' + (data.message || 'Tente novamente.');
-                messageDiv.style.color = 'red';
-            }
-        }
+        //         messageDiv.textContent = 'Erro ao criar cesto: ' + (data.message || 'Tente novamente.');
+        //         messageDiv.style.color = 'red';
+        //     }
+        // }
     </script>
-
-    
 </body>
 </html>
