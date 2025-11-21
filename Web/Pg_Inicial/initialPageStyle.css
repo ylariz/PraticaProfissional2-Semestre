@@ -142,9 +142,8 @@ body {
 
 
 .produtoPop {
-    padding: 10px;
+    padding: 15px;
     background: var(--color-default);
-    border-radius: 0px;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -232,7 +231,7 @@ body {
     color: var(--color-default);
     box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
     width: auto;
-    padding: 0 10px;
+    padding: 6px;
 
 }
 
@@ -244,7 +243,7 @@ body {
     color: var(--color-default);
     box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
     width: auto;
-    padding: 0 10px;
+     padding: 6px;
 }
 
 #voltar {

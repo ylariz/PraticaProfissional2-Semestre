@@ -60,7 +60,7 @@ async function getProdutos() {
         .then(data => {
             console.log("dados recebidos com sucesso", data);
 
-            produtosJSON = data.map(p => ({ // será um mapa com os campos resgatados dos produtos {chave | valor}
+            produtosJSON = data.map(p => ({ //  mapa com os campos resgatados dos produtos {chave | valor}
                 id: parseInt(p.COD_PRODUTO),
                 nome: p.NOME,
                 descricao: p.DESCRICAO,

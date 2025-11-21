@@ -1,0 +1,92 @@
+body {
+    background-color: #bdbcbc;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+
+}
+
+.formulario {
+    background-color: #fff;
+    width: 100%;
+    width: 450px;
+    padding: 30px;
+    border-radius: 6px;
+
+
+}
+
+.titulo {
+    color: #1e7040;
+    font-size: 26px;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+
+.form {
+    margin-bottom: 25px;
+
+}
+
+.form label {
+    display: block;
+    color: #555555;
+    font-size: 14px;
+    margin-bottom: 5px;
+
+}
+
+
+.form input[type="text"],
+input[type="date"],
+.form select {
+    display: block;
+    width: 100%;
+    padding: 2px;
+    height: 40px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.botoes {
+    font-size: 35px;
+    text-align: center;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 30px;
+    margin-top: 20px;
+    gap: 10px;
+
+}
+
+
+.botoes input[type="button"] {
+    flex-grow: 1;
+    width: auto;
+    height: 45px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+
+}
+
+
+.cancelar {
+    background-color: #ffffff;
+    color: #555;
+    border: 1px solid #ccc;
+
+}
+
+
+.atualizar {
+    background-color: #faaf23;
+    color: #fff;
+    border: none;
+}

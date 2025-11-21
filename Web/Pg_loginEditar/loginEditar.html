@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>formularioInformacoesPessoais</title>
+    <link rel="stylesheet" href="loginEditar.css">
+</head>
+
+<body>
+    <div class="formulario">
+        <h1 class="titulo">Editar Perfil</h1> 
+        
+        <form>
+            <div class="form">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome">
+            </div>
+
+            <div class="form">
+                <label for="dataNas">Data de Nascimento</label>
+                <input type="date" id="dataNas">
+            </div>
+
+            <div class="form">
+                <label for="endereco">Endereço</label>
+                <input type="text" id="endereco">
+            </div>
+
+            <div class="form">
+                <label for="telefone">Telefone</label>
+                <input type="text" id="telefone">
+            </div>
+
+            <div class="form">
+                <label for="frequencia">Frequencia de Entrega</label>
+                <select id="frequencia">
+                    <option selected>Semanal</option>
+                    <option>Quinzenal</option>
+                    <option>Mensal</option>
+                </select>
+            </div>
+
+            <div class="botoes">
+                <input type="button" value="Cancelar" class="cancelar">
+                <input type="button" value="Atualizar Cadastro" class="atualizar">
+            </div>
+        </form>
+    </div>
+</body>
+</html>
