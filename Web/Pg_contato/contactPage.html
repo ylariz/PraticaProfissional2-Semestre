@@ -17,7 +17,7 @@
 
 
     <div class="formulario">
-        <form>
+        <form id="contactForm" onsubmit="enviarMensagem(event)">
             <label>Nome completo</label>
             <input type="text" id="nome" placeholder="Digite seu nome completo">
 
@@ -26,11 +26,11 @@
 
             <label>Assunto</label>
             <p></p>
-            <textarea placeholder="Escreva o motivo do seu contato..."></textarea>
+            <textarea id="mensagem" placeholder="Escreva o motivo do seu contato..."></textarea>
             <p></p>
 
             <div id="botao">
-                <button>Enviar Mensagem</button>
+                <button type="submit" >Enviar Mensagem</button>
 
             </div>
         </form>

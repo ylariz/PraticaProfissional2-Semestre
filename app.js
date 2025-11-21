@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require('express');
 const cors = require('cors');
 const { conectaBD } = require('./Config/db');
+const contatoRoutes = require('./Routes/contatoRoutes');
 
 const app = express();
 app.use(express.urlencoded({ extended: true }));
@@ -88,5 +89,5 @@ async function iniciarServidor() {
     await conectaBD();
     app.listen(porta, () => console.log(`API funcionando na rota http://localhost:${porta}/ !`));
 }
-
+app.use('/contato', contatoRoutes);
 iniciarServidor();
