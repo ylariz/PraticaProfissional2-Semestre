@@ -62,14 +62,7 @@ async function inserirCestoVazio(codUsuario, frequencia) {
             userParamName = 'codUsuario';
             userParamType = mssql.BigInt;
             userParamValue = String(codUsuario); // mssql.BigInt aceita string
-        } else {
-            // trata como CPF (string)
-            userCheckQuery = `SELECT COUNT(*) AS total FROM DAROCA.USUARIO WHERE CPF = @cpf`;
-            userParamName = 'cpf';
-            userParamType = mssql.VarChar;
-            userParamValue = String(codUsuario);
         }
-
         const userExistsReq = pool.request().input(userParamName, userParamType, userParamValue);
         const userExists = await userExistsReq.query(userCheckQuery);
 
@@ -82,37 +75,28 @@ async function inserirCestoVazio(codUsuario, frequencia) {
         if (userParamName === 'codUsuario') {
             cestoExistsQuery = `SELECT COUNT(*) AS total FROM DAROCA.CESTO WHERE COD_USUARIO = @codUsuario`;
             cestoReq = pool.request().input('codUsuario', userParamType, userParamValue);
-        } else {
-            cestoExistsQuery = `SELECT COUNT(*) AS total FROM DAROCA.CESTO c JOIN DAROCA.USUARIO u ON c.COD_USUARIO = u.ID_CLIENTE WHERE u.CPF = @cpf`;
-            cestoReq = pool.request().input('cpf', userParamType, userParamValue);
         }
-
         const cestoExists = await cestoReq.query(cestoExistsQuery);
 
         if (cestoExists.recordset[0].total > 0) {
             throw new Error('Usuário já possui um cesto');
         }
-
-        // Inserção: se estamos usando CPF, precisamos obter o ID_CLIENTE para inserir COD_USUARIO corretamente
-        let codUsuarioParaInserir = userParamValue;
-        if (userParamName === 'cpf') {
-            const sel = await pool.request().input('cpf', mssql.VarChar, userParamValue)
-                .query('SELECT ID_CLIENTE FROM DAROCA.USUARIO WHERE CPF = @cpf');
-            if (!sel.recordset[0]) throw new Error('Não foi possível obter ID do usuário pelo CPF');
-            codUsuarioParaInserir = sel.recordset[0].ID_CLIENTE;
-        }
+       
 
         // Insere o cesto usando o ID numérico
-        const result = await pool.request()
-            .input('codUsuario', mssql.Int, parseInt(codUsuarioParaInserir, 10))
+        const insertResult = await pool.request()
+            .input('codUsuario', userParamType, userParamValue)
             .input('frequencia', mssql.VarChar, frequencia)
             .query(`
                 INSERT INTO DAROCA.CESTO (COD_USUARIO, FREQUENCIA, TOTAL)
+                OUTPUT INSERTED.COD_CESTO
                 VALUES (@codUsuario, @frequencia, 0.0)
             `);
 
-        const userId = result.recordset.insertId;
-        linkarUsuario(userId,codUsuario);
+        const codCesto = insertResult.recordset[0].COD_CESTO;
+
+
+        await linkarUsuario(codCesto,codUsuario);
         return { message: 'Cesto instanciado com sucesso!' };
     } catch (error) {
         throw error;
@@ -136,7 +120,7 @@ async function linkarUsuario(codCesto, codUsuario) {
     const result = await pool.request()
         .input('codCesto', mssql.Int, codCesto)
         .input('codUsuario', mssql.Int, codUsuario)
-        .query(`UPDATE DAROCA.USUARIO SET COD_CESTO = @codCesto WHERE @codUsuario = ID_CLIENTE`);
+        .query(`UPDATE DAROCA.USUARIO SET COD_CESTO = @codCesto WHERE ID_CLIENTE = @codUsuario`);
 
     if(result.rowsAffected[0] === 0){
         throw new Error('Nenhum usuário foi atualizado. Verifique os códigos fornecidos.');
