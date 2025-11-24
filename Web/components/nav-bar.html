@@ -170,76 +170,70 @@
   </header>
 
 
-    <!-- <script type="module">
-    console.log("✅ Script começou a rodar");
-
-    const divUserName = document.getElementById("username");
-    console.log("🧩 Elemento encontrado:", divUserName);
-
-    if (!divUserName) {
-      console.error("❌ Elemento #username não foi encontrado no DOM!");
-    } else {
-      divUserName.innerText = "Carregando...";
-      console.log("🟢 Texto alterado com sucesso!");
-    }
-  </script> -->
-
   <script type="module">
+
+
+    
+
+    
   
   
-      function updatePlaceholder() {
-          const input = document.getElementById("searchInput");
+    function updatePlaceholder() {
+        const input = document.getElementById("searchInput");
+
+        if (window.innerWidth <= 689) {
+            input.style.display = "none"; // esconde o input
+        } else {
+            input.style.display = "block"; // mostra o input
+
+            if (window.innerWidth <= 1035) {
+                input.setAttribute("placeholder", "Pesquisa");
+            } else {
+                input.setAttribute("placeholder", "Pesquise aqui o produto desejado");
+            }
+        }
+    }
+
+    function showSearch() {
+        const input = document.getElementById("searchInput");
+        const icon = document.getElementById("searchIcon");
+
+        if (window.innerWidth <= 689) {
+            // Mostrar flutuante
+            input.style.display = "block";
+            input.style.position = "fixed";
+            input.style.top = "10%";
+            input.style.left = "50%";
+            input.style.transform = "translate(-50%, -50%)";
+            input.style.boxShadow = "rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px";
+            input.style.width = "80%"; // opcional, para mobile
+
+            icon.style.display = "none";
+        } else {
+            // Restaurar estilo normal
+            input.style.display = "block"; // para voltar ao layout da barra
+            input.style.position = "relative";
+            input.style.top = "0";
+            input.style.left = "0";
+            input.style.transform = "none";
+            input.style.boxShadow = "none";
+            input.style.width = ""; // volta ao CSS original
+
+            icon.style.display = "block ";
+        }
+    }
   
-          if (window.innerWidth <= 689) {
-              input.style.display = "none"; // esconde o input
-          } else {
-              input.style.display = "block"; // mostra o input
-  
-              if (window.innerWidth <= 1035) {
-                  input.setAttribute("placeholder", "Pesquisa");
-              } else {
-                  input.setAttribute("placeholder", "Pesquise aqui o produto desejado");
-              }
-          }
-      }
-  
-      function showSearch() {
-          const input = document.getElementById("searchInput");
-          const icon = document.getElementById("searchIcon");
-  
-          if (window.innerWidth <= 689) {
-              // Mostrar flutuante
-              input.style.display = "block";
-              input.style.position = "fixed";
-              input.style.top = "10%";
-              input.style.left = "50%";
-              input.style.transform = "translate(-50%, -50%)";
-              input.style.boxShadow = "rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px";
-              input.style.width = "80%"; // opcional, para mobile
-  
-              icon.style.display = "none";
-          } else {
-              // Restaurar estilo normal
-              input.style.display = "block"; // para voltar ao layout da barra
-              input.style.position = "relative";
-              input.style.top = "0";
-              input.style.left = "0";
-              input.style.transform = "none";
-              input.style.boxShadow = "none";
-              input.style.width = ""; // volta ao CSS original
-  
-              icon.style.display = "block ";
-          }
-      }
-  
-      // executa na carga da página
-      updatePlaceholder();
-  
-      // executa sempre que a janela for redimensionada
-      window.addEventListener("resize", () => {
-          updatePlaceholder();
-          showSearch(); // chama showSearch também para ajustar o input flutuante
-      });
+    // executa na carga da página
+    updatePlaceholder();
+
+    // executa sempre que a janela for redimensionada
+    window.addEventListener("resize", () => {
+        updatePlaceholder();
+        showSearch(); // chama showSearch também para ajustar o input flutuante
+    });
+
+
+      
   
     
   
