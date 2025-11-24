@@ -198,6 +198,38 @@ async function produtosNoCesto(codCesto) {
 }
 
 
+async function adicionarProdutoAoCesto(codCesto, codProduto, quantidade, subtotal){
+    if(!codCesto){
+        throw new Error('codCesto é obrigatório');
+    }
+    if(!codProduto){
+        throw new Error('codProduto é obrigatório');
+    }if(!quantidade){
+        throw new Error('quantidade é obrigatório');
+    }if(!subtotal){
+        throw new Error('subtotal é obrigatório');
+    }
+
+    const pool = await mssql.connect(stringSQL);
+
+    const result = await pool.request()
+        .input('codCesto', mssql.Int, codCesto)
+        .input('codProduto', mssql.Int, codProduto)
+        .input('quantidade', mssql.Int, quantidade)
+        .input('subtotal', mssql.Float, subtotal)
+        .query(`
+            INSERT INTO DAROCA.PRODUTO_NO_CESTO (COD_CESTO, COD_PRODUTO, QUANTIDADE, SUBTOTAL)
+            VALUES (@codCesto, @codProduto, @quantidade, @subtotal)
+        `);
+
+    if(result.rowsAffected[0] === 0){
+        throw new Error('Nenhum produto foi adicionado ao cesto. Verifique os códigos fornecidos.');   
+    }
+    return { message: 'Produto adicionado ao cesto com sucesso!' };
+
+}
+
+
 module.exports = {
     inserirCestoVazio,
     inserirCestoCheio,
@@ -206,5 +238,6 @@ module.exports = {
     buscar,
     excluirCesto,
     atualizarCesto,
-    produtosNoCesto
+    produtosNoCesto,
+    adicionarProdutoAoCesto
 };

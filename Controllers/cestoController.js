@@ -166,6 +166,30 @@ async function buscarProdutosCesto(req, res) {
     }
 }
 
+
+async function adicionarProdutoAoCesto(req, res){
+    const { codProduto,
+            quantidade,
+            subtotal
+        } = req.body;
+
+    if(!codProduto || !quantidade || !subtotal){
+        return res.status(400).json({error: 'Os campos são obrigatórios.'});
+    }
+    const { codCesto } = req.params;
+    if(Number.isNaN(parseInt(codCesto,10))){
+        return res.status(400).json({message: 'codCesto inválido'});
+    }
+
+    try{
+        const resultado = await CestoModel.adicionarProdutoAoCesto(codCesto, codProduto, quantidade, subtotal);
+        res.status(201).json(resultado);
+    }catch(error){
+        console.error('Erro ao adicionar produto ao cesto:', error);
+        return res.status(500).json({message: 'Erro ao adicionar produto ao cesto', error: error.message || error});
+    }
+}
+
 module.exports = {
     inserirCestoCheio,
     inserirCestoVazio,
@@ -174,5 +198,6 @@ module.exports = {
     buscar,
     atualizarCesto,
     excluirCesto,
-    buscarProdutosCesto
+    buscarProdutosCesto,
+    adicionarProdutoAoCesto
 };

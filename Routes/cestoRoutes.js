@@ -15,4 +15,6 @@ router.patch('/:codCesto', cestoController.atualizarCesto);
 
 router.delete('/:codCesto', cestoController.excluirCesto);
 
+router.post('/:codCesto/produtos', cestoController.adicionarProdutoAoCesto);
+
 module.exports = router;
