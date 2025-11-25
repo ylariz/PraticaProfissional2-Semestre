@@ -98,5 +98,5 @@ async function iniciarServidor() {
     await conectaBD();
     app.listen(porta, () => console.log(`API funcionando na rota http://localhost:${porta}/ !`));
 }
-app.use('/contato', contatoRoutes);
+
 iniciarServidor();
