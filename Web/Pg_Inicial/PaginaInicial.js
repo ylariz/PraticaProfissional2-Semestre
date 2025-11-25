@@ -28,35 +28,35 @@ async function carregarUsuario() {
     } catch (error) {
         console.error("Erro ao carregar usuário:", error);
         alert("Erro ao carregar informações. Faça login novamente.");
-        
+
     }
 }
 
 async function initPage() {
     const user = await carregarUsuario();
-    const nome = user?.NOME || "Convidado";
-
+    const nome = "Bem vindo(a) " + (user?.NOME || user?.username || "Convidado"); // Eu coloquei a mensagem de bem vindo + o nome do usuario 
     const navBar = document.getElementById("fetchNavBar");
     const footer = document.getElementById("footer");
 
-
+    //chamando a navBar pelo fetch
     fetch("../components/nav-bar.html")
         .then(resp => resp.text())
         .then(html => {
-            navBar.innerHTML = html;
+            navBar.innerHTML = html; //coloquei o fetch dentro da funcao ao inves de deixar fora pois nao tava dando pra puxar os onlick do components
 
             const userName = document.getElementById("username");
-            if (userName) userName.innerText = nome;
-
-            // Tira pesquisa e ícone do carrinho da home (opcional)
+            if (userName) userName.innerText = nome; //mantive isso que tava no final do codigio (nao fui eu que fiz só coloquei dentro da funcao)
             const search = navBar.querySelector('.searchInputContainer');
             if (search) search.remove();
         });
+
 
     navBar.style.position = "sticky";
     navBar.style.top = "0";
     navBar.style.zIndex = "1000";
 
+
+    //chamei o rodapé antes de fazer a funcao (antes estava no final)
     fetch("../components/footer.html")
         .then(resp => resp.text())
         .then(html => {
@@ -64,10 +64,44 @@ async function initPage() {
         });
 }
 
-await initPage();
+
+await initPage(); //  manti esse await initPage(), quando faz o carregamento completo da navBar, dai sim vai pras funcoes do submenu
 
 
+function clicarBoneco() {
+    const token = localStorage.getItem('token'); //pega o token
+    const idCliente = localStorage.getItem('id_cliente'); //pega o id do usuario
+    const menu = document.getElementById('menuUsuario'); //pega o menu que vai aparecer abaixo do icone
 
+    //tirei aquilo que mesmo logado quando clicava no boneco pedia pra cadastrar ou logar de novo, agora se o usuario nao ta cadastrado ou ta com id invalido, daí sim manda pra pagina de registrar
+    if (!token || !idCliente || idCliente === "0000") {
+        window.location.href = '../Pg_registo/registerPage.html';
+    }
+    else {
+        //abre e fecha o menu quando clicar no boneco de novo (nao esta fechando quando clica na pagina)
+        if (menu.style.display === 'block') {
+            menu.style.display = 'none';
+        } else {
+            menu.style.display = 'block';
+        }
+    }
+}
+
+function sairDaConta() {
+    //Da um alerta na tela ao clicar na opcao de sair, perguntando se ele quer mesmo sair, qunado ele clica em sim, o token é removido
+    if (confirm("Deseja sair da conta?")) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('id_cliente');
+
+        // Manda pra tela inicial se ele clicou em sim na opcao do alerta
+        window.location.href = '../Pg_Inicial/initialPage.html';
+    }
+}
+window.clicarBoneco = clicarBoneco; // o window chama a funcao do botao no final as duas funcoes
+window.sairDaConta = sairDaConta;   // o window chama a funcao do botao no final as duas funcoes
+
+
+//resto do codigo está do jeito que está, mexi apenas na funcao initPage()
 let produtosJSON = localStorage.getItem("produtos") || [];
 let categoriasJSON = localStorage.getItem("categorias") || [];
 
@@ -133,9 +167,9 @@ function renderizaProdutos(lista) { // imprime na tela inicial os produtos
         </div>
     `;
         htmlProdutos += resultado;
-        
-        
-        
+
+
+
     }
     document.getElementById(produto.id + "produtoteste").addEventListener('click', () => addCarrinho(produto.id));
     return htmlProdutos;

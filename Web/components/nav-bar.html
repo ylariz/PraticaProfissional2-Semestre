@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +13,7 @@
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
     @import url('palletOfColors.css');
 
-    *{
+    * {
       padding: 0;
       margin: 0;
       box-sizing: border-box;
@@ -23,7 +24,7 @@
       font-size: 20px;
     }
 
-    header{
+    header {
       width: 100%;
       height: 50px;
 
@@ -38,30 +39,30 @@
       gap: 20px;
     }
 
-    .logoContainer{
-        max-width: 90px;
-        max-height: 90px;
+    .logoContainer {
+      max-width: 90px;
+      max-height: 90px;
 
-        padding: 10px;
+      padding: 10px;
 
-        overflow: hidden;
-        background-color: var(--color-ternary);
-        border-radius: 0 0 5px 5px;
-        box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+      overflow: hidden;
+      background-color: var(--color-ternary);
+      border-radius: 0 0 5px 5px;
+      box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
 
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .logoImg{
+    .logoImg {
       max-width: 90%;
       max-height: 90%;
       object-fit: contain;
       aspect-ratio: 1/1;
     }
 
-    .nav-bar{
+    .nav-bar {
       flex: 1 0 30%;
       height: 100%;
 
@@ -71,18 +72,19 @@
       gap: 30px;
     }
 
-    .nav-item{
+    .nav-item {
       color: var(--color-default);
       font-weight: bold;
       transition: .3s ease;
     }
-    .nav-item:hover{
+
+    .nav-item:hover {
       color: var(--color-ternary);
       font-size: 150%;
     }
 
-    .searchInputContainer{
-      flex:1 0 40%;
+    .searchInputContainer {
+      flex: 1 0 40%;
       height: 100%;
 
       display: flex;
@@ -91,8 +93,8 @@
       gap: 10px;
     }
 
-    .searchInput{
-      flex:1 1 75%;
+    .searchInput {
+      flex: 1 1 75%;
 
       border: none;
       border-radius: 0px;
@@ -106,20 +108,22 @@
       background-color: var(--color-default);
       border-radius: 2px;
     }
-    .searchInput:focus{
+
+    .searchInput:focus {
       outline: none;
       width: 80%;
     }
-    .searchInput::placeholder{
+
+    .searchInput::placeholder {
       color: var(--color-secundary);
     }
 
-    .headIcons{
+    .headIcons {
       color: var(--color-default);
       font-size: 25px;
     }
 
-    .clientContainer{
+    .clientContainer {
       flex: 1 2 10%;
       height: 100%;
       cursor: pointer;
@@ -128,22 +132,48 @@
       justify-content: flex-end;
       gap: 20px;
 
-      padding: 0 30px; 
+      padding: 0 30px;
     }
-    #basketIcon{
+
+    #basketIcon {
       cursor: pointer;
     }
 
 
-    .userName{
+    .userName {
       background-color: transparent;
       width: auto;
       height: auto;
     }
 
 
+    /* arrumar a posicao do menu (ficar em baixo do bonequinho) */
+    .menu-dropdown {
+      background-color: white;
+      width: 140px;
+      border-radius: 5px;
+
+    }
+
+    .menu-dropdown a {
+      display: block;
+      color: black;
+      text-decoration: none;
+      border-bottom: 1px solid #eee;
+    }
+
+    .menu-dropdown a:hover {
+      color: #ff9100;
+    }
+
+    #sair {
+      color: red;
+    }
   </style>
+
+
 </head>
+
 <body>
   <header>
     <div class="logoContainer">
@@ -163,80 +193,94 @@
     </div>
 
     <div class="clientContainer">
-      <div class="userName" id="username">...</div>
-      <i class="fa-solid fa-user headIcons" onclick="window.location.href='../Pg_registo/registerPage.html'"></i>
-      <i class="fa-solid fa-basket-shopping headIcons" id="basketIcon" onclick="window.location.href='../Pg_cesto/shoppingBasketPage.html'"></i>
-    </div>
+      <div class="userName" id="username"></div>
+
+      <div class="clientContainer">
+        <div class="userName" id="username"></div>
+
+        <div class="menu-container">
+          <i class="fa-solid fa-user headIcons" id="iconeUsuario" onclick="clicarBoneco()"></i>
+
+          <div id="menuUsuario" class="menu-dropdown" style="display: none;">
+            <a href="../Pg_loginEditar/loginEditar.html">Editar Perfil</a>
+            <a href="#">Histórico de Pedidos</a>
+            <a href="#" onclick="sairDaConta()" id="sair">Sair</a>
+          </div>
+        </div>
+
+        <i class="fa-solid fa-basket-shopping headIcons" id="basketIcon"
+          onclick="window.location.href='../Pg_cesto/shoppingBasketPage.html'"></i>
+      </div>
   </header>
 
 
   <script type="module">
 
 
-    
 
-    
-  
-  
+
+
+
+
     function updatePlaceholder() {
-        const input = document.getElementById("searchInput");
+      const input = document.getElementById("searchInput");
 
-        if (window.innerWidth <= 689) {
-            input.style.display = "none"; // esconde o input
+      if (window.innerWidth <= 689) {
+        input.style.display = "none"; // esconde o input
+      } else {
+        input.style.display = "block"; // mostra o input
+
+        if (window.innerWidth <= 1035) {
+          input.setAttribute("placeholder", "Pesquisa");
         } else {
-            input.style.display = "block"; // mostra o input
-
-            if (window.innerWidth <= 1035) {
-                input.setAttribute("placeholder", "Pesquisa");
-            } else {
-                input.setAttribute("placeholder", "Pesquise aqui o produto desejado");
-            }
+          input.setAttribute("placeholder", "Pesquise aqui o produto desejado");
         }
+      }
     }
 
     function showSearch() {
-        const input = document.getElementById("searchInput");
-        const icon = document.getElementById("searchIcon");
+      const input = document.getElementById("searchInput");
+      const icon = document.getElementById("searchIcon");
 
-        if (window.innerWidth <= 689) {
-            // Mostrar flutuante
-            input.style.display = "block";
-            input.style.position = "fixed";
-            input.style.top = "10%";
-            input.style.left = "50%";
-            input.style.transform = "translate(-50%, -50%)";
-            input.style.boxShadow = "rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px";
-            input.style.width = "80%"; // opcional, para mobile
+      if (window.innerWidth <= 689) {
+        // Mostrar flutuante
+        input.style.display = "block";
+        input.style.position = "fixed";
+        input.style.top = "10%";
+        input.style.left = "50%";
+        input.style.transform = "translate(-50%, -50%)";
+        input.style.boxShadow = "rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px";
+        input.style.width = "80%"; // opcional, para mobile
 
-            icon.style.display = "none";
-        } else {
-            // Restaurar estilo normal
-            input.style.display = "block"; // para voltar ao layout da barra
-            input.style.position = "relative";
-            input.style.top = "0";
-            input.style.left = "0";
-            input.style.transform = "none";
-            input.style.boxShadow = "none";
-            input.style.width = ""; // volta ao CSS original
+        icon.style.display = "none";
+      } else {
+        // Restaurar estilo normal
+        input.style.display = "block"; // para voltar ao layout da barra
+        input.style.position = "relative";
+        input.style.top = "0";
+        input.style.left = "0";
+        input.style.transform = "none";
+        input.style.boxShadow = "none";
+        input.style.width = ""; // volta ao CSS original
 
-            icon.style.display = "block ";
-        }
+        icon.style.display = "block ";
+      }
     }
-  
+
     // executa na carga da página
     updatePlaceholder();
 
     // executa sempre que a janela for redimensionada
     window.addEventListener("resize", () => {
-        updatePlaceholder();
-        showSearch(); // chama showSearch também para ajustar o input flutuante
+      updatePlaceholder();
+      showSearch(); // chama showSearch também para ajustar o input flutuante
     });
 
 
-      
-  
-    
-  
+
+
+
+
   </script>
 </body>
 
