@@ -9,7 +9,6 @@ async function salvarMensagem(dados) {
 
 
     try {
-
         const pool = await mssql.connect(stringSQL);
 
         await pool.request()

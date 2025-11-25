@@ -2,7 +2,6 @@ const token = localStorage.getItem('token');
 
 if (!token) {
     alert("Por favor, faça login para acessar o site.");
-    window.location.href = "../Pg_login/login.html";
 }
 async function carregarUsuario() {
     try {
@@ -29,7 +28,7 @@ async function carregarUsuario() {
     } catch (error) {
         console.error("Erro ao carregar usuário:", error);
         alert("Erro ao carregar informações. Faça login novamente.");
-        window.location.href = "../Pg_login/login.html";
+        
     }
 }
 
@@ -122,7 +121,7 @@ function renderizaProdutos(lista) { // imprime na tela inicial os produtos
         let grow = (i % 3 === 0 && i !== 0) ? 1 : 0;
 
         let resultado = `
-        <div onclick='addCarrinho(${produto.id});' class="cardprodutos" id='${produto.id}produtoteste' style='flex-grow: ${grow}'>
+        <div class="cardprodutos" id='${produto.id}produtoteste' style='flex-grow: ${grow}'>
             <img src="${produto.imagem}">
             <div class="info-produto">
                 <h3>${produto.nome}</h3>
@@ -134,10 +133,11 @@ function renderizaProdutos(lista) { // imprime na tela inicial os produtos
         </div>
     `;
         htmlProdutos += resultado;
-
-
-
+        
+        
+        
     }
+    document.getElementById(produto.id + "produtoteste").addEventListener('click', () => addCarrinho(produto.id));
     return htmlProdutos;
 }
 

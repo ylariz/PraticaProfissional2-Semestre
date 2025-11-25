@@ -79,6 +79,15 @@ try{
     process.exit(1);
 }
 
+try{
+    const contatoRoutes = require('./Routes/contatoRoutes');
+    app.use('/contato', contatoRoutes); //rota para o contato
+
+}catch(error){
+    console.error('Erro ao carregar as rotas de contato');
+    process.exit(1);
+}
+
 // Rota principal
 app.get("/", (req, res) => {
     res.json({ mensagem: "API Da Roça em execução" });
