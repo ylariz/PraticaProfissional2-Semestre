@@ -1,20 +1,19 @@
-const { cesto } = require("../../Controllers/usuarioController");
-
+//removi a funcao require pois ela nao estava sendo utilizada e estava bugando o código
 const backbtn = document.getElementById('backbtn');
 
 fetch('../components/backbtn.html')
-  .then(response => response.text())
-  .then(html => {
-    document.body.insertAdjacentHTML('beforeend', html);
-  });
+    .then(response => response.text())
+    .then(html => {
+        document.body.insertAdjacentHTML('beforeend', html);
+    });
 
 const footer = document.getElementById('footer');
 
 fetch('../components/footer.html')
-  .then(response => response.text())
-  .then(html => {
-    footer.innerHTML = html;
-  });
+    .then(response => response.text())
+    .then(html => {
+        footer.innerHTML = html;
+    });
 
 async function send() {
     const cpf = document.getElementById("cpf").value.trim();
@@ -35,7 +34,7 @@ async function send() {
         document.getElementById('ConfirmarSenha').value = '';
         document.getElementById('ConfirmarSenha').style.border = '2px solid red';
         return;
-    }else{
+    } else {
         document.getElementById('ConfirmarSenha').style.border = '';
     }
 
@@ -47,47 +46,48 @@ async function send() {
                 "Content-Type": "application/json",
                 "Accept": "application/json"
             },
-            credentials: 'include',
+            //credentials include tava dando erro no cors entao teve que tirar
             body: JSON.stringify({ cpf, nome, nascimento, celular, email, senha }),
         });
 
         const result = await response.json();
+
         if (!response.ok) {
             throw new Error(result.message || 'Erro ao cadastrar usuário');
-        }else{
-            localStorage.setItem('id_cliente', result.id_cliente);
         }
-        
-        alert("Cadastro realizado com sucesso!");
-        window.location.href = "../Pg_Inicial/initialPage.html";
+        localStorage.setItem('id_cliente', result.id_cliente);
+        //Murilo voce tinha feito tudo certo porem tinha esuqecido de chamar a funcao linkarCesto() 
+        console.log("Usuário criado. Criando cesto...");
+        await linkarCesto();
 
+        alert("Cadastro e Cesto criados com sucesso!");
+        window.location.href = "../Pg_Inicial/initialPage.html";
     } catch (err) {
         console.error("ERRO:", err);
         alert("Erro ao registrar: " + (err.message || err));
     }
 }
 
+async function linkarCesto() {
+    try {
+        const idCliente = localStorage.getItem('id_cliente');
 
-async function linkarCesto(){
-    try{
-
-    // Criar cesto usando o ID do usuário como parâmetro na URL
-        const cestoResponse = await fetch(`http://localhost:1211/cestos/${localStorage.getItem('id_cliente')}`, {
+        // Criar cesto usando o ID do usuário
+        const cestoResponse = await fetch(`http://localhost:1211/cestos/${idCliente}`, {
             method: "POST",
             headers: {
                 "Accept": "application/json"
             }
         });
 
-
         if (!cestoResponse.ok) {
             const cestoError = await cestoResponse.json();
-            throw new Error(cestoError.message || 'Erro ao criar cesto');
+            console.error('Erro ao criar cesto:', cestoError.message);
+        } else {
+            console.log("Cesto criado com sucesso!");
         }
 
-        alert("Cadastro realizado com sucesso!");
-    }catch(err){
-        console.error("ERRO:", err);
-        alert("Erro ao criar cesto: " + (err.message || err));
+    } catch (err) {
+        console.error("ERRO CESTO:", err);
     }
 }

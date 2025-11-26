@@ -1,6 +1,7 @@
 select * from DAROCA.USUARIO
 select * from DAROCA.CESTO
     select * from DAROCA.CONTATOS
+    select * from DAROCA.CESTO
 
 -- DELETE FROM DAROCA.USUARIO
 -- WHERE EMAIL NOT IN ('consertarerrologin@gmail.com', 'agoravai@gmail.com');
