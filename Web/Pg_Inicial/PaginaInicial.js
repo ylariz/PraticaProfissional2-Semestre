@@ -59,7 +59,7 @@ async function carregarUsuario() {
 
 async function initPage() {
     const user = await carregarUsuario();
-    const nome = user?.NOME || "Convidado";
+    const nome = "Bem-Vindo(a)" + user?.NOME || "Convidado";
     
     const navBar = document.getElementById("fetchNavBar");
     const footer = document.getElementById("footer");
@@ -411,11 +411,13 @@ function clicarBoneco() {
 }
 
 function logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('nome_usuario');
-    localStorage.removeItem('id_cliente');
-    localStorage.removeItem('id_cesto');
-    window.location.href = '../Pg_login/loginPage.html';
+    if(confirm("Deseja fazer logout?")){
+        localStorage.removeItem('token');
+        localStorage.removeItem('nome_usuario');
+        localStorage.removeItem('id_cliente');
+        localStorage.removeItem('id_cesto');
+        window.location.href = '../Pg_login/loginPage.html';
+    }
 }
 
 // Exporta Logout para funcionar no HTML (onclick="logout()")
