@@ -115,8 +115,48 @@ async function buscarprodutos(codCesto){
     }catch(error){return {message:'erro ao buscar lisda de produtos no cesto', errorMessage: error.message || "mensagem de erro ausente", error: error}}
 }
 
-async function buscaPedidoUsuario (id){
+async function buscaPedidoUsuario (COD_CLIENTE){
+    if (!COD_CLIENTE) {
+        return { message: 'identidade do usuario nao fornecida'};
+    }
+    if (Number.isNaN(COD_CLIENTE)){
+        return { message: 'identidade do usuario invalida'};
+    }
+
+    const pool= await mssql.connect();
+
+    try{
+        const query = `
+        SELECT
+        pc.SUBTOTAL,
+        pc.status,
+        pc.COD_PRODUTO,
+        pc.COD_CESTO,
+        pc.QUANTIDADE,
+        c.COD_USUARIO
+        FROM DAROCA.PRODUTO_NO_CESTO pc
+        INNER JOIN DAROCA.CESTO c ON pc.COD_CESTO = c.COD_CESTO
+        WHERE c.COD_USUARIO = @id_usuario
+        ORDER BY c.COD_CESTO DESC
+        `; 
+        const result = await pool.request()
+        .input('id_usuario', mssql.Int, parseInt(id_usuario))
+        .query(query);
+
+        console.log('pedidos encontrados:', result.recordset.length);
+        return result.recordset;
+    } catch(error){
+        console.error('erro ao buscar pedidos:', error);
+        return{
+            message: 'erro ao buscar pedidos do usuario',
+            errorMessage: error.message || "mensagem de erro ausente",
+            error: error
+        };
+    }
     
+   
+        
+
 }
 
 module.exports = {adicionar,remover,atualizar,buscarprodutos, buscaPedidoUsuario} ;
