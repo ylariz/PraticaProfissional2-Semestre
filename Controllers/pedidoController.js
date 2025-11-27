@@ -90,11 +90,39 @@ async function buscarProdutos(req, res) {
   }
 }
 
+async function buscarPedidos(req, res){
+    try{
+        console.log("Usuario autenticado:", req.id_cliente);
+        console.log("Buscando pedidos do usuario:", req.id_cliente.id)
+        const id_usuario=req.id_cliente.id;
+        const pedidos = await pedidoModel.buscaPedidoUsuario(id_usuario);
+
+
+
+        if(pedidos.message){
+            console.log("erro no model:", pedidos.message);
+            return res.status(400).json(pedidos);
+
+
+        }
+
+        console.log("pedidos encontrados:", pedidos.length);
+        return res.status(200).json(pedidos);
+
+    } catch (err) {
+        console.error("erro no controller", err);
+        return res.status(500).json({
+            mensagem: "erro ao buscar pedidos"
+        });
+    }
+
+}
 
 
 module.exports = {
     adicionarNovoProdutoAoCesto,
     removerProdutoDoCesto,
     atualizarQtdProduto,
-    buscarProdutos
-}
+    buscarProdutos,
+    buscarPedidos
+};
