@@ -115,4 +115,8 @@ async function buscarprodutos(codCesto){
     }catch(error){return {message:'erro ao buscar lisda de produtos no cesto', errorMessage: error.message || "mensagem de erro ausente", error: error}}
 }
 
-module.exports = {adicionar,remover,atualizar,buscarprodutos} ;
+async function buscaPedidoUsuario (id){
+    
+}
+
+module.exports = {adicionar,remover,atualizar,buscarprodutos, buscaPedidoUsuario} ;
