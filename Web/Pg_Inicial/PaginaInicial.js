@@ -1,20 +1,33 @@
-// JS reescrito por completo, mais limpo, organizado e funcional
-
 //=========================================================
-// 1. VALIDAÇÃO DO TOKEN
+// 1. VARIÁVEIS GLOBAIS E INICIALIZAÇÃO SEGURA
 //=========================================================
 
-const token = localStorage.getItem('token');
+let produtosJSON = [];
+let categoriasJSON = [];
 
-if (!token) {
-    alert("Por favor, faça login para acessar o site.");
+// Espera o HTML carregar completamente antes de rodar o script
+document.addEventListener("DOMContentLoaded", async () => {
+    await verificarLogin();
+    await initPage(); // Carrega Navbar e Footer
+    await carregarDadosIniciais(); // Carrega Produtos
+});
+
+//=========================================================
+// 2. VALIDAÇÃO E LOGIN
+//=========================================================
+
+async function verificarLogin() {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        // Apenas avisa, não bloqueia a navegação na Home (opcional)
+        // alert("Por favor, faça login para acessar todas as funcionalidades.");
+    }
 }
 
-//=========================================================
-// 2. CARREGAR USUÁRIO
-//=========================================================
-
 async function carregarUsuario() {
+    const token = localStorage.getItem('token');
+    if (!token) return null;
+
     try {
         const response = await fetch(`http://localhost:1211/usuarios/token/${token}`, {
             method: 'GET',
@@ -24,117 +37,128 @@ async function carregarUsuario() {
             },
         });
 
-        if (!response.ok) throw new Error("Falha ao buscar dados do usuário");
+        if (!response.ok) throw new Error("Falha ao buscar usuário");
 
         const user = await response.json();
 
+        // Atualiza LocalStorage
         localStorage.setItem('nome_usuario', user.NOME);
         localStorage.setItem('id_cliente', user.ID_CLIENTE);
         localStorage.setItem('id_cesto', user.COD_CESTO);
 
         return user;
-
     } catch (error) {
         console.error("Erro ao carregar usuário:", error);
-        alert("Erro ao carregar informações. Faça login novamente.");
+        return null;
     }
 }
 
 //=========================================================
-// 3. INICIALIZAR PÁGINA (NAV + FOOTER)
+// 3. CARREGAMENTO DA PÁGINA (NAVBAR + FOOTER)
 //=========================================================
 
 async function initPage() {
     const user = await carregarUsuario();
-
     const nome = user?.NOME || "Convidado";
+    
     const navBar = document.getElementById("fetchNavBar");
     const footer = document.getElementById("footer");
 
-    // NAVBAR
-    fetch("../components/nav-bar.html")
-        .then(resp => resp.text())
-        .then(html => {
-            navBar.innerHTML = html;
+    // --- CARREGA NAVBAR ---
+    if (navBar) {
+        fetch("../components/nav-bar.html")
+            .then(resp => resp.text())
+            .then(html => {
+                navBar.innerHTML = html;
+                navBar.style.position = "sticky";
+                navBar.style.top = "0";
+                navBar.style.zIndex = "1000";
 
-            const userName = document.getElementById("username");
-            if (userName) userName.innerText = nome;
+                const userName = document.getElementById("username");
+                if (userName) userName.innerText = nome;
 
-            const search = navBar.querySelector('.searchInputContainer');
-            if (search) search.remove();
-        });
+                // --- AQUI ESTÁ O SEGREDO DO FUNCIONAMENTO ---
+                // Só configuramos os botões DEPOIS que o HTML da navbar existe
+                
+                // 1. Liga a Pesquisa
+                configurarBarraPesquisa();
 
-    navBar.style.position = "sticky";
-    navBar.style.top = "0";
-    navBar.style.zIndex = "1000";
+                // 2. Liga o Boneco
+                configurarBoneco();
+            });
+    }
 
-    // FOOTER
-    fetch("../components/footer.html")
-        .then(resp => resp.text())
-        .then(html => {
-            footer.innerHTML = html;
-        });
+    // --- CARREGA FOOTER ---
+    if (footer) {
+        fetch("../components/footer.html")
+            .then(resp => resp.text())
+            .then(html => {
+                footer.innerHTML = html;
+            });
+    }
 }
 
-await initPage();
+// Função separada para ligar o boneco
+function configurarBoneco() {
+    // Tenta achar o ícone por ID ou Classe
+    const boneco = document.getElementById('userIcon') || document.querySelector('.fa-user');
+    
+    if (boneco) {
+        boneco.style.cursor = "pointer";
+        // Remove listeners antigos para evitar duplicação
+        boneco.removeEventListener('click', clicarBoneco);
+        boneco.addEventListener('click', clicarBoneco);
+        console.log("Boneco conectado!");
+    } else {
+        console.warn("Ícone do usuário não encontrado na Navbar.");
+    }
+}
+
+async function carregarDadosIniciais() {
+    // Carrega Produtos do LocalStorage ou API
+    const produtosLocal = JSON.parse(localStorage.getItem("produtos"));
+    if (produtosLocal && produtosLocal.length > 0) {
+        produtosJSON = produtosLocal;
+        renderizaProdutos(produtosJSON);
+    } else {
+        await getProdutos(); 
+    }
+
+    // Carrega Categorias
+    const categoriasLocal = JSON.parse(localStorage.getItem("categorias"));
+    if (categoriasLocal && categoriasLocal.length > 0) {
+        categoriasJSON = categoriasLocal;
+        renderizaCategorias(categoriasJSON);
+    } else {
+        await getCategorias();
+    }
+}
 
 //=========================================================
-// 4. POP-UP DE COMPRA
+// 4. LÓGICA DO POPUP (CONSERTADA E UNIFICADA)
 //=========================================================
-
-let quantidade = 1;
-
-function adicionar(produtoIndex) {
-    quantidade = Math.min(quantidade + 1, 300);
-    document.getElementById('qtdnum').innerText = quantidade;
-    incrementarValor(produtoIndex);
-}
-
-function substrair(produtoIndex) {
-    quantidade = Math.max(quantidade - 1, 1);
-    document.getElementById('qtdnum').innerText = quantidade;
-    incrementarValor(produtoIndex);
-}
-
-function voltar() {
-    quantidade = 1;
-    const pop = document.getElementById('produtoPop');
-    if (pop) pop.remove();
-}
-
-function incrementarValor(produtoIndex) {
-    const produto = produtosJSON[produtoIndex];
-    produto.quantidade = quantidade;
-    document.getElementById('produtoValor').innerText = `R$${produto.valor * quantidade}`;
-}
-
-//=========================================================
-// 5. ABRIR POPUP DE PRODUTO
-//=========================================================
-
-const produtosLoja = JSON.parse(localStorage.getItem('produtos'));
 
 function addCarrinho(produtoId) {
     const divComprar = document.getElementById('comprar');
+    if (!divComprar) return;
 
-    // produtoIndex é o índice no array produtosJSON
+    // Encontra o produto
     const produtoIndex = produtosJSON.findIndex(p => p.id === produtoId);
     if (produtoIndex === -1) return alert("Produto não encontrado.");
-
+    
     const produto = produtosJSON[produtoIndex];
-    // garante que haja uma propriedade quantidade no objeto do produto
-    produto.quantidade = produto.quantidade || 1;
-    quantidade = produto.quantidade; // variável global usada pelos botões
+    let qtdAtual = 1; // Variável local para controlar a quantidade
 
+    // Gera o HTML do Popup
     divComprar.innerHTML = `
         <div class='produtoPop' id="produtoPop">
-            <img src="${produto.imagem}">
+            <img src="${produto.imagem}" alt="${produto.nome}">
             <h1 id="produtoNome">${produto.nome}</h1>
-            <h1 id="produtoValor">R$ ${produto.valor * produto.quantidade}</h1>
+            <h1 id="produtoValor">R$ ${(produto.valor * qtdAtual).toFixed(2)}</h1>
 
             <div class="qtdProduto">
                 <button class='qtdbotao' id='btn-subtrair'>-</button>
-                <h1 id='qtdnum'>${produto.quantidade}</h1>
+                <h1 id='qtdnum'>${qtdAtual}</h1>
                 <button class='qtdbotao' id='btn-adicionar'>+</button>
             </div>
 
@@ -145,48 +169,54 @@ function addCarrinho(produtoId) {
         </div>
     `;
 
-    // agora o popup já está no DOM — adiciona listeners seguros
-    const btnSub = document.getElementById('btn-subtrair');
-    const btnAdd = document.getElementById('btn-adicionar');
-    const btnVoltar = document.getElementById('btn-voltar');
-    const btnAddCesto = document.getElementById('btn-add-cesto');
+    // Garante visibilidade
+    divComprar.style.display = 'flex'; 
 
-    btnSub.addEventListener('click', () => {
-        // decrementa e atualiza DOM e estado
-        produto.quantidade = Math.max((produto.quantidade || 1) - 1, 1);
-        quantidade = produto.quantidade;
-        document.getElementById('qtdnum').innerText = produto.quantidade;
-        document.getElementById('produtoValor').innerText = `R$ ${produto.valor * produto.quantidade}`;
+    // --- CONFIGURA OS BOTÕES DO POPUP ---
+
+    // Botão Menos
+    document.getElementById('btn-subtrair').addEventListener('click', () => {
+        if (qtdAtual > 1) {
+            qtdAtual--;
+            atualizarPopup(produto, qtdAtual);
+        }
     });
 
-    btnAdd.addEventListener('click', () => {
-        // incrementa e atualiza DOM e estado
-        produto.quantidade = Math.min((produto.quantidade || 1) + 1, 300);
-        quantidade = produto.quantidade;
-        document.getElementById('qtdnum').innerText = produto.quantidade;
-        document.getElementById('produtoValor').innerText = `R$ ${produto.valor * produto.quantidade}`;
+    // Botão Mais
+    document.getElementById('btn-adicionar').addEventListener('click', () => {
+        if (qtdAtual < 300) {
+            qtdAtual++;
+            atualizarPopup(produto, qtdAtual);
+        }
     });
 
-    btnVoltar.addEventListener('click', () => {
-        // remove popup e reseta variável global
-        produto.quantidade = produto.quantidade || 1;
-        quantidade = 1;
-        const pop = document.getElementById('produtoPop');
-        if (pop) pop.remove();
+    // Botão Voltar
+    document.getElementById('btn-voltar').addEventListener('click', () => {
+        divComprar.innerHTML = ''; 
+        divComprar.style.display = 'none';
     });
 
-    // listener DO BOTÃO — aqui pegamos a quantidade atual do objeto produto
-    btnAddCesto.addEventListener('click', () => {
-        const qtdAtual = produto.quantidade || 1;
+    // Botão Adicionar ao Cesto
+    document.getElementById('btn-add-cesto').addEventListener('click', () => {
         sandToCarrinho(produtoIndex, qtdAtual);
+        divComprar.innerHTML = ''; 
+        divComprar.style.display = 'none';
     });
 }
+
+function atualizarPopup(produto, novaQtd) {
+    document.getElementById('qtdnum').innerText = novaQtd;
+    document.getElementById('produtoValor').innerText = `R$ ${(produto.valor * novaQtd).toFixed(2)}`;
+}
+
 //=========================================================
-// 6. RENDERIZAR PRODUTOS
+// 5. RENDERIZAR PRODUTOS
 //=========================================================
 
 function renderizaProdutos(lista) {
     const container = document.getElementById('container-produto');
+    if (!container) return;
+
     container.innerHTML = "";
 
     lista.forEach((produto) => {
@@ -196,44 +226,40 @@ function renderizaProdutos(lista) {
 
         card.innerHTML = `
             <div class="card_produto">
-                <img src="${produto.imagem}">
+                <img src="${produto.imagem}" alt="${produto.nome}">
                 <div class="info-produto">
                     <h3>${produto.nome}</h3>
                     <p>${produto.descricao}</p>
                 </div>
-                <div class="preco-container">R$ ${produto.valor}.00</div>
+                <div class="preco-container">R$ ${Number(produto.valor).toFixed(2)}</div>
             </div>
         `;
 
-        card.querySelector('.card_produto')
-            .addEventListener("click", () => addCarrinho(produto.id));
+        // Adiciona evento de clique no card para abrir o popup
+        card.querySelector('.card_produto').addEventListener("click", () => {
+            addCarrinho(produto.id);
+        });
 
         container.appendChild(card);
     });
 }
 
-//=========================================================
-// 7. CARREGAR PRODUTOS DO LOCALSTORAGE OU API
-//=========================================================
-
-let produtosJSON = JSON.parse(localStorage.getItem("produtos")) || [];
-
-if (produtosJSON.length > 0) renderizaProdutos(produtosJSON);
-else await getProdutos();
-
-//=========================================================
-// 8. CATEGORIAS
-//=========================================================
-
-let categoriasJSON = JSON.parse(localStorage.getItem("categorias")) || [];
-
-if (categoriasJSON.length > 0) renderizaCategorias(categoriasJSON);
-else await getCategorias();
-
-function filtroCategoria(id) {
-    const filtrados = produtosJSON.filter(p => p.categoria === id);
-    renderizaProdutos(filtrados);
+async function getProdutos() {
+    // Simulação ou chamada real
+    /* try {
+        const resp = await fetch("http://localhost:1211/produtos");
+        const data = await resp.json();
+        produtosJSON = data; 
+        localStorage.setItem("produtos", JSON.stringify(produtosJSON));
+        renderizaProdutos(produtosJSON);
+    } catch (e) { console.error(e); }
+    */
+    console.log("getProdutos chamado");
 }
+
+//=========================================================
+// 6. CATEGORIAS
+//=========================================================
 
 async function getCategorias() {
     try {
@@ -247,41 +273,52 @@ async function getCategorias() {
 
         localStorage.setItem("categorias", JSON.stringify(categoriasJSON));
         renderizaCategorias(categoriasJSON);
-
     } catch (e) {
-        console.error("Erro ao buscar categorias:", e);
+        console.error("Erro categorias:", e);
     }
 }
 
 function renderizaCategorias(lista) {
     const div = document.getElementById("divCategorias");
+    if (!div) return;
 
-    let html = `<div class="opcao" onclick="getProdutos()">Todos</div>`;
-
+    // Cria botão 'Todos'
+    let html = `<div class="opcao" id="btn-cat-todos">Todos</div>`;
+    
+    // Cria botões das categorias
     lista.forEach(c => {
-        html += `<div class="opcao" onclick="filtroCategoria(${c.cod})">${c.categoria}</div>`;
+        html += `<div class="opcao" id="btn-cat-${c.cod}">${c.categoria}</div>`;
     });
 
     div.innerHTML = html;
+
+    // Adiciona eventos
+    document.getElementById('btn-cat-todos').addEventListener('click', () => renderizaProdutos(produtosJSON));
+    
+    lista.forEach(c => {
+        document.getElementById(`btn-cat-${c.cod}`).addEventListener('click', () => filtroCategoria(c.cod));
+    });
+}
+
+function filtroCategoria(id) {
+    const filtrados = produtosJSON.filter(p => p.categoria === id);
+    renderizaProdutos(filtrados);
 }
 
 //=========================================================
-// 9. ENVIAR PRODUTO PARA O CARRINHO
+// 7. CARRINHO (ENVIAR DADOS)
 //=========================================================
 
 async function sandToCarrinho(produtoIndex, quantidadeEscolhida) {
     const produto = produtosJSON[produtoIndex];
     const idCesto = localStorage.getItem("id_cesto");
 
-    if (!idCesto) return alert("Erro: nenhum cesto encontrado.");
-
-    // Se a função for chamada sem parametro de quantidade, tenta obter do produto/DOM
-    if (typeof quantidadeEscolhida === 'undefined' || quantidadeEscolhida === null) {
-        quantidadeEscolhida = produto.quantidade || parseInt(document.getElementById('qtdnum')?.innerText || "1", 10);
+    if (!idCesto) {
+        alert("Você precisa estar logado para comprar.");
+        window.location.href = '../Pg_login/loginPage.html';
+        return;
     }
 
-    // força values numericos
-    quantidadeEscolhida = parseInt(quantidadeEscolhida, 10) || 1;
     const subtotal = Number(produto.valor) * quantidadeEscolhida;
 
     try {
@@ -297,74 +334,89 @@ async function sandToCarrinho(produtoIndex, quantidadeEscolhida) {
 
         if (!res.ok) {
             const erro = await res.json().catch(() => ({}));
-            throw new Error(erro.message || 'Erro ao adicionar produto no servidor');
+            throw new Error(erro.message || 'Erro ao adicionar produto.');
         }
 
-        // atualiza total do cesto (mesma lógica sua)
+        // Atualiza Total Visual
+        await atualizarTotalCesto(idCesto, subtotal);
+        alert(`Adicionado: ${quantidadeEscolhida}x ${produto.nome}`);
+
+    } catch (e) {
+        console.error(e);
+        alert("Erro: " + e.message);
+    }
+}
+
+async function atualizarTotalCesto(idCesto, valorAdicional) {
+    try {
         const totalResp = await fetch(`http://localhost:1211/cestos/${idCesto}`);
         const dadosCesto = await totalResp.json();
-        const novoTotal = (dadosCesto.TOTAL || 0) + subtotal;
+        const novoTotal = (dadosCesto.TOTAL || 0) + valorAdicional;
 
         await fetch(`http://localhost:1211/cestos/${idCesto}/total`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ total: novoTotal })
         });
-
-        alert("Produto adicionado ao cesto!");
-        // fecha o popup
-        const pop = document.getElementById('produtoPop');
-        if (pop) pop.remove();
-        quantidade = 1;
-        produto.quantidade = 1;
-
     } catch (e) {
-        console.error(e);
-        alert("Erro ao adicionar ao cesto: " + (e.message || e));
+        console.error("Erro ao atualizar total:", e);
     }
 }
+
 //=========================================================
-// 10. PESQUISA
+// 8. PESQUISA
 //=========================================================
-
-function pesquisaProdutos(termo) {
-    termo = termo.toLowerCase();
-
-    const filtrados = produtosJSON.filter(p =>
-        p.nome.toLowerCase().includes(termo) ||
-        p.descricao.toLowerCase().includes(termo)
-    );
-
-    renderizaProdutos(filtrados);
-}
 
 function configurarBarraPesquisa() {
     const input = document.getElementById('searchInput');
-    if (!input) return;
+    if (!input) {
+        console.warn("Input de pesquisa não encontrado (verifique ID 'searchInput' no HTML).");
+        return;
+    }
 
-    input.addEventListener('keyup', e => pesquisaProdutos(e.target.value));
+    input.addEventListener('keyup', (e) => {
+        const termo = e.target.value.toLowerCase();
+        const filtrados = produtosJSON.filter(p =>
+            p.nome.toLowerCase().includes(termo) ||
+            p.descricao.toLowerCase().includes(termo)
+        );
+        renderizaProdutos(filtrados);
+    });
+    console.log("Pesquisa conectada!");
 }
 
 //=========================================================
-// 11. AUTH + LOGOUT
+// 9. MENU USUÁRIO
 //=========================================================
+
+function clicarBoneco() {
+    const token = localStorage.getItem('token');
+    const idCliente = localStorage.getItem('id_cliente');
+    const menu = document.getElementById('menuUsuario');
+
+    if (!token || !idCliente) {
+        window.location.href = '../Pg_registo/registerPage.html';
+        return;
+    }
+
+    if (menu) {
+        if (menu.style.display === 'block') {
+            menu.style.display = 'none';
+        } else {
+            menu.style.display = 'block';
+        }
+    } else {
+        console.error("Menu 'menuUsuario' não encontrado no HTML.");
+    }
+}
 
 function logout() {
     localStorage.removeItem('token');
-    window.location.href = '/web/Pg_login/loginPage.html';
+    localStorage.removeItem('nome_usuario');
+    localStorage.removeItem('id_cliente');
+    localStorage.removeItem('id_cesto');
+    window.location.href = '../Pg_login/loginPage.html';
 }
 
-//=========================================================
-// 12. EXPORTAR PARA O WINDOW (PARA HTML)
-//=========================================================
-
-window.adicionar = adicionar;
-window.substrair = substrair;
-window.voltar = voltar;
-window.incrementarValor = incrementarValor;
-window.addCarrinho = addCarrinho;
-window.sandToCarrinho = sandToCarrinho;
-window.filtroCategoria = filtroCategoria;
+// Exporta Logout para funcionar no HTML (onclick="logout()")
 window.logout = logout;
-// Envie aqui o conteúdo atual do seu arquivo .js para eu reescrever completamente.
-// Assim que você colar o código, substituirei tudo por uma versão nova, limpa e funcional.
