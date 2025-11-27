@@ -58,7 +58,7 @@ async function remover(codCesto,codProduto){
 
     const query = `DELETE * FROM DAROCA.PRODUTO_NO_CESTO WHERE COD_CESTO = @codCesto AND COD_PRODUTO = @codProduto`;
 
-    const result = pool.request()
+    const result = await pool.request()
         .input('codCesto', mssql.Int, codCesto)
         .input('codProduto', mssql.Int, codProduto)
         .query(query);
@@ -116,47 +116,46 @@ async function buscarprodutos(codCesto){
 }
 
 async function buscaPedidoUsuario (COD_CLIENTE){
-    if (!COD_CLIENTE) {
-        return { message: 'identidade do usuario nao fornecida'};
-    }
-    if (Number.isNaN(COD_CLIENTE)){
-        return { message: 'identidade do usuario invalida'};
-    }
+    if (!COD_CLIENTE) return { message: 'ID do usuário não fornecido'};
 
-    const pool= await mssql.connect();
+    console.log("Buscando histórico para ID:", COD_CLIENTE);
+
+    const pool = await mssql.connect();
 
     try{
+        
         const query = `
         SELECT
-        pc.SUBTOTAL,
-        pc.status,
-        pc.COD_PRODUTO,
-        pc.COD_CESTO,
-        pc.QUANTIDADE,
-        c.COD_USUARIO
+            pc.SUBTOTAL,
+            pc.[status],
+            pc.QUANTIDADE,
+            pc.COD_CESTO,
+            c.COD_USUARIO,
+            p.NOME,
+            p.IMAGEM_URL
         FROM DAROCA.PRODUTO_NO_CESTO pc
         INNER JOIN DAROCA.CESTO c ON pc.COD_CESTO = c.COD_CESTO
+        INNER JOIN DAROCA.PRODUTO p ON pc.COD_PRODUTO = p.COD_PRODUTO
         WHERE c.COD_USUARIO = @id_usuario
+        AND pc.[status] = 'Concluido'
         ORDER BY c.COD_CESTO DESC
         `; 
+        
         const result = await pool.request()
-        .input('id_usuario', mssql.Int, parseInt(id_usuario))
-        .query(query);
+            .input('id_usuario', mssql.Int, COD_CLIENTE) 
+            .query(query);
 
-        console.log('pedidos encontrados:', result.recordset.length);
         return result.recordset;
+
     } catch(error){
-        console.error('erro ao buscar pedidos:', error);
-        return{
-            message: 'erro ao buscar pedidos do usuario',
-            errorMessage: error.message || "mensagem de erro ausente",
-            error: error
-        };
+        console.error('Erro SQL:', error);
+        return { message: 'Erro ao buscar', error: error.message };
     }
+}
     
    
         
 
-}
+
 
 module.exports = {adicionar,remover,atualizar,buscarprodutos, buscaPedidoUsuario} ;

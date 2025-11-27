@@ -1,0 +1,149 @@
+/* Fundo geral da página (cinza claro) */
+body {
+    background-color: #eee8e8; /* A cor do fundo do seu desenho */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza tudo horizontalmente */
+    padding: 30px 20px;
+    margin: 0;
+    min-height: 100vh; /* Garante que ocupa a altura toda */
+}
+
+
+/* Cabeçalho */
+.pagina-header {
+    width: 100%;
+    max-width: 900px; 
+
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    margin-bottom: 25px;
+    position: relative; 
+
+}
+.btn-voltar {
+
+    position: absolute; 
+    left: 0;
+
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 16px;
+    background-color: #082e15;
+    padding: 10px;
+    width: 100px;
+    border-radius: 50px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3); /* Arrumei a sombra para aparecer melhor */
+}
+
+
+.titulo-principal {
+    font-size: 28px;
+    color: chocolate; /* Título branco para destacar no fundo cinza/rosado */
+    font-weight: bold;
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* Sombra leve no texto */
+    /* Se quiser o título escuro como no desenho, mude a cor para #333 */
+}
+
+/* A CAIXA BRANCA GIGANTE */
+.conteudo-box {
+    background-color: #fff;
+    width: 100%;
+    max-width: 900px; /* Largura máxima para não esticar demais */
+    min-height: 500px; /* Altura mínima para ficar grandona como no desenho */
+    padding: 40px;
+    border-radius: 20px; /* Bordas bem arredondadas */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Sombra suave para "flutuar" */
+    box-sizing: border-box;
+}
+
+/* Estilo do Erro para ficar bonito dentro da caixa nova */
+.erro {
+    text-align: left;
+    color: #333;
+}
+
+.erro h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pedido-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: relative; /* Para posicionar coisas absolutas se precisar */
+    display: flex;
+    flex-wrap: wrap; /* Permite que os detalhes caiam pra linha de baixo */
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.pedido-info {
+    flex-grow: 1;
+}
+
+.pedido-titulo {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.pedido-data {
+    color: #777;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Botão da Setinha */
+.btn-detalhes {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #013C31;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    padding: 0 10px;
+}
+
+/* Área Oculta (Detalhes) */
+.detalhes-pedido {
+    display: none; /* Começa escondido */
+    width: 100%;   /* Ocupa a linha toda abaixo do titulo */
+    margin-top: 15px;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Cada linha de produto na lista */
+.item-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #e0e0e0;
+    color: #555;
+    font-size: 14px;
+}
+
+.item-lista:last-child {
+    border-bottom: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

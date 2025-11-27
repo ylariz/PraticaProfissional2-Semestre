@@ -90,11 +90,16 @@ async function buscarProdutos(req, res) {
   }
 }
 
+//
 async function buscarPedidos(req, res){
     try{
-        console.log("Usuario autenticado:", req.id_cliente);
-        console.log("Buscando pedidos do usuario:", req.id_cliente.id)
-        const id_usuario=req.id_cliente.id;
+        console.log("Usuario autenticado:", req.usuario);
+        if (!req.usuario || !req.usuario.id) {
+            return res.status(401).json({ message: "ID do usuário não encontrado no token." });
+        }
+        const id_usuario=req.usuario.id;
+        
+        console.log("Buscando pedidos do usuario:", id_usuario);
         const pedidos = await pedidoModel.buscaPedidoUsuario(id_usuario);
 
 

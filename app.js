@@ -75,7 +75,7 @@ try{
     const pedidoRoutes = require('./Routes/pedidoRoutes');
     app.use('/pedido',pedidoRoutes);
 }catch(error){
-    console.error('Erro ao carregar as rotas de pedidos');
+    console.error('Erro ao carregar as rotas de pedidos', error);
     process.exit(1);
 }
 
