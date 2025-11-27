@@ -69,8 +69,8 @@ function exibirPedidos(pedidos) {
     if (pedidos.length === 0) {
         container.innerHTML = `
             <div class="vazio">
-                <h2>📭 Você ainda não tem produtos no cesto</h2>
-                <p>Adicione produtos ao seu cesto e eles aparecerão aqui!</p>
+                <h2> Você ainda não tem produtos no cesto</h2>
+                <p>Adicione produtos ao seu cesto e eles aparecerão aqui!!</p>
             </div>
         `;
         return;
@@ -94,7 +94,7 @@ function exibirPedidos(pedidos) {
     container.innerHTML = Object.values(cestos).map(cesto => {
         return `
             <div class="card-pedido">
-                <h3>🛒 Cesto #${cesto.cod}</h3>
+                <h3>Cesto #${cesto.cod}</h3>
                 <p><strong>Frequência:</strong> ${cesto.frequencia}</p>
                 <p><strong>Produtos no cesto:</strong> ${cesto.produtos.length}</p>
                 <p><strong>Valor total:</strong> R$ ${Number(cesto.total).toFixed(2)}</p>
